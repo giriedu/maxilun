@@ -685,7 +685,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <button type="button" class="badge" onclick="toggleCmdK()" style="cursor:pointer; display:flex; align-items:center; gap:5px; background:var(--surface-2); border-color:var(--primary); color:var(--ink);" title="Open Command Palette (Cmd+K / Ctrl+K)">
         <span style="color:var(--primary-ink); font-family:var(--font-mono); font-weight:700;">Ctrl/Cmd+K</span> Command Palette
       </button>
-      <span class="badge" id="ecosystem-count-badge" style="color:var(--success)">20 Specialists + 1 Orchestrator (27 Skills)</span>
+      <span class="badge" id="ecosystem-count-badge" style="color:var(--success)">20 Specialists + 1 Orchestrator (28 Skills)</span>
       <span class="badge">Linear · Railway Design MD Calibrated</span>
     </div>
   </header>
@@ -846,7 +846,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <!-- TAB: BENCHMARKS -->
   <div id="tab-benchmarks" role="tabpanel" aria-labelledby="tabbtn-benchmarks" style="display: none;">
     <div class="card">
-      <h2 style="font-size: 15px; margin-bottom: 8px;">Maxilun empirical engineering benchmarks</h2>
+      <h2 style="font-size: 15px; margin-bottom: 8px;">Maxilun rule-contract demo (hand-written samples, not model output)</h2>
       <div style="overflow-x: auto;">
         <table>
           <thead>

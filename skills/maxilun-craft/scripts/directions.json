@@ -1,0 +1,2076 @@
+{
+  "version": 1,
+  "notes": "Direction records for direction.py. Palette recipes state relationships and lightness structure, never fixed brand hex. Every direction carries a required top-level register (utility = quiet working surface, depth only from rules, tone steps and one-step elevation; showcase = staged, image-led or lit surface with a deliberate depth system) and showcase directions also carry register_notes, one line stating their depth rules. Every direction carries a required top-level ground (white-clinical, paper-warm, tinted-light, mid-tone, dark-ink, saturated-field) that says what the page itself is; candidates must differ in ground, no ground may appear on more than 10 directions and paper-warm on no more than 4. Network type pairs are candidates (open-licence families) and apply only when the Brief's Delivery line allows web fonts; otherwise use type.system. Device ids are defined in references/visual-devices.md; the first device is the primary one.",
+  "directions": [
+    {
+      "id": "buku-kas",
+      "name": "Buku kas",
+      "topology": "ledger",
+      "ground": "white-clinical",
+      "register": "utility",
+      "type": {
+        "system": "Georgia, 'Times New Roman', serif for headings and numerals; system-ui, 'Segoe UI', sans-serif for labels; tabular-nums on every figure",
+        "network": {
+          "display": "Source Serif 4",
+          "text": "Public Sans",
+          "mono": "IBM Plex Mono"
+        }
+      },
+      "palette": {
+        "temperature": "neutral",
+        "recipe": "Clean white page (chroma under 0.005) with near-black ink; ledger rules in a deep bookkeeper green (hue 150 to 160) at two tints, the same green marking totals and the primary action; one warm status colour only for overdue rows, always with a word; no cream or paper tint anywhere",
+        "lightness": "page L 0.99, ink L 0.18, rules L 0.55 to 0.85, green accent L 0.40"
+      },
+      "devices": [
+        "ledger-rules",
+        "rubber-stamp",
+        "margin-notes"
+      ],
+      "imagery": "none or a single photographed document; numbers are the picture",
+      "motion": "none except a 120ms row highlight; totals update in place",
+      "density": "dense",
+      "domain_affinity": [
+        "koperasi",
+        "keuangan",
+        "akuntansi",
+        "bendahara",
+        "kas",
+        "simpan pinjam",
+        "tabungan",
+        "pembukuan",
+        "umkm",
+        "bookkeeping",
+        "accounting",
+        "invoice",
+        "audit",
+        "finance",
+        "inventory",
+        "stok"
+      ],
+      "not_with": [
+        "struk-kasir",
+        "tabungan-angka"
+      ]
+    },
+    {
+      "id": "loket-antrian",
+      "name": "Loket antrian",
+      "topology": "queue-board",
+      "ground": "dark-ink",
+      "register": "utility",
+      "type": {
+        "system": "system-ui, 'Segoe UI', Arial, sans-serif at heavy weight for numbers; ui-monospace, Consolas, monospace for the display cell",
+        "network": {
+          "display": "Barlow Condensed",
+          "text": "Barlow",
+          "mono": "Martian Mono"
+        }
+      },
+      "palette": {
+        "temperature": "cool",
+        "recipe": "The whole page is a dark cool board (hue 240 to 260, chroma under 0.04); the live number is lit in a single warm signal hue at H+180 from the board; secondary counters in a desaturated cool tint; status never shares the signal hue; no pale surround, a light surface appears only as a ticket-sized exception",
+        "lightness": "page L 0.16, panel L 0.22, lit value L 0.85 or higher, secondary L 0.65"
+      },
+      "devices": [
+        "dot-matrix-display",
+        "wayfinding-signage",
+        "giant-numerals"
+      ],
+      "imagery": "none; pictograms from the icon family only for counters",
+      "motion": "value change cross-fades in 150ms; a chime option instead of flashing; no looping animation",
+      "density": "airy",
+      "domain_affinity": [
+        "antrian",
+        "loket",
+        "puskesmas",
+        "pelayanan publik",
+        "layanan",
+        "kantor",
+        "samsat",
+        "dukcapil",
+        "rumah sakit",
+        "queue",
+        "kiosk",
+        "customer service",
+        "bank",
+        "pelayanan"
+      ],
+      "not_with": [
+        "jam-papan",
+        "rambu-jalan"
+      ]
+    },
+    {
+      "id": "papan-pengumuman",
+      "name": "Papan pengumuman",
+      "topology": "notice-board",
+      "ground": "mid-tone",
+      "register": "utility",
+      "type": {
+        "system": "system-ui, 'Segoe UI', sans-serif; Georgia for note titles",
+        "network": {
+          "display": "Young Serif",
+          "text": "Atkinson Hyperlegible",
+          "mono": "Spline Sans Mono"
+        }
+      },
+      "palette": {
+        "temperature": "warm",
+        "recipe": "A mid-tone cork or clay board fills the whole page (hue 55 to 75, chroma 0.05 to 0.08); the cards stay near-white with a warm tint and carry all the text; pin accent in one saturated hue at H+150; category as a 4px top edge in three further tints at equal lightness",
+        "lightness": "board L 0.58 to 0.66, cards L 0.97, text on cards L 0.22, any text directly on the board L 0.12"
+      },
+      "devices": [
+        "pinboard",
+        "label-tape",
+        "cropped-photo-slot"
+      ],
+      "imagery": "real event photos in slots, one per pinned note at most; honest placeholders until supplied",
+      "motion": "new notices settle in with a 200ms drop; none otherwise",
+      "density": "regular",
+      "domain_affinity": [
+        "sekolah",
+        "pengumuman",
+        "desa",
+        "kelurahan",
+        "rt rw",
+        "masjid",
+        "komunitas",
+        "paroki",
+        "pesantren",
+        "karang taruna",
+        "classifieds",
+        "community",
+        "notice",
+        "bulletin"
+      ],
+      "not_with": [
+        "kartu-indeks",
+        "karcis-acara"
+      ]
+    },
+    {
+      "id": "rapor-kertas",
+      "name": "Rapor kertas",
+      "topology": "sheet",
+      "ground": "white-clinical",
+      "register": "utility",
+      "type": {
+        "system": "Georgia, 'Times New Roman', serif for titles; system-ui for the form text; tabular-nums for scores",
+        "network": {
+          "display": "Literata",
+          "text": "Source Sans 3",
+          "mono": "Courier Prime"
+        }
+      },
+      "palette": {
+        "temperature": "neutral",
+        "recipe": "Bright white page and near-black ink (chroma under 0.005); one blue-ink accent at hue 250 used like a pen colour for entries and teacher marks; ruled lines in a pale blue-grey; no cream tint, no paper texture colour",
+        "lightness": "page L 0.995, ink L 0.2, accent L 0.45 for AA, rules L 0.88"
+      },
+      "devices": [
+        "form-boxes",
+        "ruled-paper",
+        "margin-notes"
+      ],
+      "imagery": "none in working views; a school photo slot only on the public landing",
+      "motion": "none; focus rings carry the feedback",
+      "density": "regular",
+      "domain_affinity": [
+        "sekolah",
+        "rapor",
+        "ujian",
+        "cbt",
+        "nilai",
+        "siswa",
+        "guru",
+        "akademik",
+        "ppdb",
+        "madrasah",
+        "smp",
+        "sma",
+        "sd",
+        "lms",
+        "school",
+        "grades",
+        "kelas",
+        "absensi"
+      ],
+      "not_with": [
+        "buku-kas",
+        "layanan-formulir"
+      ]
+    },
+    {
+      "id": "stempel-dinas",
+      "name": "Stempel dinas",
+      "topology": "directory",
+      "ground": "saturated-field",
+      "register": "utility",
+      "type": {
+        "system": "system-ui, 'Segoe UI', Arial, sans-serif; Georgia for the masthead only",
+        "network": {
+          "display": "Libre Franklin",
+          "text": "Noto Sans",
+          "mono": "Noto Sans Mono"
+        }
+      },
+      "palette": {
+        "temperature": "duo",
+        "recipe": "A full-bleed institutional field in one deep saturated hue (hue 250 to 265, chroma 0.12 to 0.16) for the masthead, side rail and page edge; content sits on a neutral near-white panel inset from the field; one stamp-ink accent at hue 25 shared by seal and status; the saturated hue never sits behind running text",
+        "lightness": "field L 0.32, panel L 0.98, accent L 0.45, text on field L 0.97"
+      },
+      "devices": [
+        "seal-mark",
+        "spine-index",
+        "cropped-photo-slot"
+      ],
+      "imagery": "real photo slots for the office or place; no portraits of officials unless supplied; seal is a labelled sample until the real emblem file arrives",
+      "motion": "none; focus rings and visited-link colour carry the feedback",
+      "density": "regular",
+      "domain_affinity": [
+        "pemerintah",
+        "dinas",
+        "kabupaten",
+        "kota",
+        "kementerian",
+        "perizinan",
+        "surat",
+        "arsip",
+        "publik",
+        "birokrasi",
+        "government",
+        "municipal",
+        "regulation",
+        "peraturan",
+        "layanan publik"
+      ],
+      "not_with": [
+        "rambu-jalan",
+        "layanan-formulir"
+      ]
+    },
+    {
+      "id": "peta-lahan",
+      "name": "Peta lahan",
+      "topology": "map-first",
+      "ground": "mid-tone",
+      "register": "utility",
+      "type": {
+        "system": "system-ui, 'Segoe UI', sans-serif; ui-monospace for plot ids and coordinates",
+        "network": {
+          "display": "Bitter",
+          "text": "Karla",
+          "mono": "DM Mono"
+        }
+      },
+      "palette": {
+        "temperature": "neutral",
+        "recipe": "Mid-tone sage-grey or concrete map ground (hue 130 to 160, chroma 0.02 to 0.035) with contour lines in a darker tint of the ground; every text run sits on a pale label plate; one clay-red accent around hue 40 for the selected plot; secondary values in an ochre two steps from it; no saturated leaf green",
+        "lightness": "ground L 0.70, contour lines L 0.55, label plates L 0.96, accent L 0.45 on plates"
+      },
+      "devices": [
+        "contour-lines",
+        "map-grid-coords",
+        "label-tape"
+      ],
+      "imagery": "contour field drawn from real plot geometry; aerial photo slot optional and labelled",
+      "motion": "selection pans the map in 250ms; nothing loops",
+      "density": "regular",
+      "domain_affinity": [
+        "pertanian",
+        "petani",
+        "kopi",
+        "kebun",
+        "lahan",
+        "perkebunan",
+        "panen",
+        "tani",
+        "kelompok tani",
+        "agriculture",
+        "farm",
+        "plantation",
+        "wisata alam",
+        "logistik",
+        "peta",
+        "gapoktan",
+        "perikanan",
+        "nelayan"
+      ],
+      "not_with": [
+        "cetak-biru",
+        "rambu-jalan"
+      ]
+    },
+    {
+      "id": "lembar-spesimen",
+      "name": "Lembar spesimen",
+      "topology": "catalog",
+      "ground": "white-clinical",
+      "register": "utility",
+      "type": {
+        "system": "Georgia for the showcased face; system-ui for annotations; ui-monospace for measures",
+        "network": {
+          "display": "Gloock",
+          "text": "Hanken Grotesk",
+          "mono": "Azeret Mono"
+        }
+      },
+      "palette": {
+        "temperature": "neutral",
+        "recipe": "Pure white page and pure ink with chroma under 0.005 and no paper tint; a single signal accent at hue 30 used only for the selected specimen and annotations",
+        "lightness": "page L 1.0, ink L 0.15, annotations L 0.45"
+      },
+      "devices": [
+        "specimen-sheet",
+        "ruler-scale",
+        "tab-dividers"
+      ],
+      "imagery": "type itself; no stock imagery",
+      "motion": "weight and size sliders respond live; no entrance animation",
+      "density": "regular",
+      "domain_affinity": [
+        "typography",
+        "font",
+        "katalog",
+        "portfolio",
+        "branding",
+        "desain",
+        "studio",
+        "percetakan",
+        "tipografi",
+        "design studio",
+        "agency",
+        "katalog produk",
+        "specimen",
+        "printing"
+      ],
+      "not_with": [
+        "angka-raksasa",
+        "tabungan-angka"
+      ]
+    },
+    {
+      "id": "angka-raksasa",
+      "name": "Angka raksasa",
+      "topology": "poster-blocks",
+      "ground": "saturated-field",
+      "register": "utility",
+      "type": {
+        "system": "system-ui, 'Segoe UI Variable', Arial, sans-serif at heavy weight for the numeral; the same family at regular weight for notes",
+        "network": {
+          "display": "Archivo",
+          "text": "Archivo",
+          "mono": "Commit Mono"
+        }
+      },
+      "palette": {
+        "temperature": "duo",
+        "recipe": "The page is a full-bleed saturated warm field (hue 40 to 60) at about 65 percent of the mass beside a deep cool block (hue 255) at 35 percent; text takes paper or ink by contrast with each block; tables sit on a small neutral near-white inset; no third hue",
+        "lightness": "warm field L 0.72 with ink text, cool block L 0.22 with paper text, inset L 0.98"
+      },
+      "devices": [
+        "giant-numerals",
+        "split-poster-blocks",
+        "ruler-scale"
+      ],
+      "imagery": "none; the numeral is the image",
+      "motion": "the numeral counts up once in 600ms on first view, off for reduced motion",
+      "density": "airy",
+      "domain_affinity": [
+        "fintech",
+        "kpi",
+        "statistik",
+        "laporan",
+        "analytics",
+        "pendanaan",
+        "investasi",
+        "saham",
+        "pinjaman",
+        "dashboard",
+        "metrics",
+        "report",
+        "ringkasan",
+        "keuangan",
+        "bank",
+        "pembayaran"
+      ],
+      "not_with": [
+        "lembar-spesimen",
+        "jam-papan"
+      ]
+    },
+    {
+      "id": "cetak-riso",
+      "name": "Cetak riso",
+      "topology": "long-scroll-editorial",
+      "ground": "tinted-light",
+      "register": "utility",
+      "type": {
+        "system": "Georgia, serif for headlines at tight leading; system-ui for body; ui-monospace for captions",
+        "network": {
+          "display": "Bricolage Grotesque",
+          "text": "Newsreader",
+          "mono": "Overpass Mono"
+        }
+      },
+      "palette": {
+        "temperature": "duo",
+        "recipe": "Two inks chosen as a warm and a cool at near-equal lightness that multiply to a darker third; the page is a pale tint of one ink (chroma 0.03 to 0.05), clearly coloured and not cream or white; text stays in plain ink, never in an ink layer",
+        "lightness": "inks L 0.55 to 0.65, overprint L under 0.4, tinted ground L 0.93"
+      },
+      "devices": [
+        "riso-duotone",
+        "halftone-dots",
+        "cropped-photo-slot"
+      ],
+      "imagery": "real photos reduced to grayscale and printed in one ink; slots with honest placeholders",
+      "motion": "a one-off misregistration settle of 300ms on headings; scroll-linked effects only on images",
+      "density": "airy",
+      "domain_affinity": [
+        "editorial",
+        "majalah",
+        "zine",
+        "musik",
+        "budaya",
+        "komunitas",
+        "festival",
+        "seni",
+        "kolektif",
+        "media",
+        "newsletter",
+        "podcast",
+        "magazine",
+        "culture",
+        "berita",
+        "blog"
+      ],
+      "not_with": [
+        "terminal-log",
+        "jam-papan"
+      ]
+    },
+    {
+      "id": "karcis-acara",
+      "name": "Karcis acara",
+      "topology": "stage",
+      "ground": "saturated-field",
+      "register": "showcase",
+      "register_notes": "Staging comes from scale and flat colour mass, not shadow: the ticket is the single raised object (one 1px edge, one 12px soft shadow), the field stays flat, and no glow or blur appears anywhere.",
+      "type": {
+        "system": "system-ui, 'Segoe UI', Arial Black, sans-serif for headings; ui-monospace for ids",
+        "network": {
+          "display": "Anybody",
+          "text": "Instrument Sans",
+          "mono": "Fragment Mono"
+        }
+      },
+      "palette": {
+        "temperature": "warm",
+        "recipe": "A full-bleed hot red-orange field (hue 30 to 40) with near-black warm ink; the ticket body and stub are a pale neutral panel that reads as the ink inverted, never a lighter shade of the field; one acid yellow-green accent at hue 110 spent only on the live ticket",
+        "lightness": "field L 0.60, ink L 0.15, ticket panel L 0.97, accent L 0.88"
+      },
+      "devices": [
+        "ticket-stub",
+        "cropped-glyph",
+        "marquee-ticker"
+      ],
+      "imagery": "oversized cropped glyph from the event name; performer or venue photo slot only when real",
+      "motion": "stub tear micro-interaction on purchase, 200ms; none otherwise",
+      "density": "regular",
+      "domain_affinity": [
+        "event",
+        "acara",
+        "konser",
+        "festival",
+        "tiket",
+        "seminar",
+        "bioskop",
+        "booking",
+        "pameran",
+        "tiket event",
+        "reservasi",
+        "undangan",
+        "wisuda",
+        "pernikahan",
+        "wedding",
+        "conference"
+      ],
+      "not_with": [
+        "papan-pengumuman",
+        "struk-kasir"
+      ]
+    },
+    {
+      "id": "kartu-indeks",
+      "name": "Kartu indeks",
+      "topology": "index-cards",
+      "ground": "paper-warm",
+      "register": "utility",
+      "type": {
+        "system": "Georgia, serif for titles; ui-monospace for call numbers; system-ui for notes",
+        "network": {
+          "display": "Spectral",
+          "text": "Work Sans",
+          "mono": "Courier Prime"
+        }
+      },
+      "palette": {
+        "temperature": "warm",
+        "recipe": "Cream-to-buff card stock (hue 85 to 95) with a rule colour at the ink hue; category colours as four edge tints at the same lightness spread at 90 degrees of hue, kept small; accent only on the active card",
+        "lightness": "card L 0.96, drawer ground L 0.88, edge tints L 0.62"
+      },
+      "devices": [
+        "index-card-stack",
+        "tab-dividers",
+        "margin-notes"
+      ],
+      "imagery": "scans of the actual card or document as image slots; no illustration",
+      "motion": "card lift and flip on selection, 180ms",
+      "density": "regular",
+      "domain_affinity": [
+        "perpustakaan",
+        "library",
+        "riset",
+        "arsip",
+        "museum",
+        "katalog",
+        "catatan",
+        "knowledge base",
+        "glosarium",
+        "referensi",
+        "penelitian",
+        "research",
+        "notes",
+        "dokumentasi koleksi",
+        "koleksi"
+      ],
+      "not_with": [
+        "papan-pengumuman",
+        "kolase-potong"
+      ]
+    },
+    {
+      "id": "cetak-biru",
+      "name": "Cetak biru",
+      "topology": "split",
+      "ground": "dark-ink",
+      "register": "utility",
+      "type": {
+        "system": "ui-monospace, 'Cascadia Mono', Consolas, monospace for labels and dimensions; system-ui for prose",
+        "network": {
+          "display": "Big Shoulders Display",
+          "text": "IBM Plex Sans",
+          "mono": "IBM Plex Mono"
+        }
+      },
+      "palette": {
+        "temperature": "cool",
+        "recipe": "Deep cool blueprint ground (hue 250 to 260) with pale line work is the default page; a pale print theme with one cool ink for lines exists only as a secondary theme, never mixed into the same view; one warm correction mark at H+180 for revisions and the selected part",
+        "lightness": "ground L 0.28 with lines L 0.92; print theme ground L 0.97 with lines L 0.35"
+      },
+      "devices": [
+        "blueprint-lines",
+        "ruler-scale",
+        "spine-index"
+      ],
+      "imagery": "line drawing of the real object built as inline SVG; no renders, no photos",
+      "motion": "lines draw in once with stroke-dashoffset, 500ms, off for reduced motion",
+      "density": "dense",
+      "domain_affinity": [
+        "engineering",
+        "konstruksi",
+        "manufaktur",
+        "iot",
+        "hardware",
+        "arsitektur",
+        "infrastruktur",
+        "teknik",
+        "pabrik",
+        "mesin",
+        "kontraktor",
+        "firmware",
+        "pcb",
+        "sipil",
+        "proyek konstruksi"
+      ],
+      "not_with": [
+        "peta-lahan",
+        "kartu-indeks"
+      ]
+    },
+    {
+      "id": "terminal-log",
+      "name": "Terminal log",
+      "topology": "master-detail",
+      "ground": "dark-ink",
+      "register": "utility",
+      "type": {
+        "system": "ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace for data; system-ui for chrome and prose",
+        "network": {
+          "display": "Spline Sans Mono",
+          "text": "Hanken Grotesk",
+          "mono": "Victor Mono"
+        }
+      },
+      "palette": {
+        "temperature": "neutral",
+        "recipe": "Graphite scale with chroma under 0.01 and exactly one accent for the active line and the primary action; status colours confined to the level column; dark is the default page and a light theme must also work",
+        "lightness": "default ground L 0.15 to 0.18, text L 0.9, level colours L 0.7; light theme ground L 0.98, text L 0.2, level colours L 0.42"
+      },
+      "devices": [
+        "terminal-log",
+        "tab-dividers",
+        "giant-numerals"
+      ],
+      "imagery": "none; screenshots only as real captured output",
+      "motion": "streamed lines append without animation; 100ms highlight on new errors",
+      "density": "dense",
+      "domain_affinity": [
+        "developer",
+        "devtools",
+        "api",
+        "devops",
+        "cli",
+        "log",
+        "ci",
+        "deploy",
+        "monitoring",
+        "observability",
+        "sdk",
+        "engineer",
+        "programmer",
+        "developer tool",
+        "debug",
+        "security",
+        "keamanan"
+      ],
+      "not_with": [
+        "cetak-riso",
+        "warung-markisa"
+      ]
+    },
+    {
+      "id": "stiker-kemasan",
+      "name": "Stiker kemasan",
+      "topology": "gallery-wall",
+      "ground": "mid-tone",
+      "register": "utility",
+      "type": {
+        "system": "system-ui, 'Segoe UI', Arial Rounded MT Bold, sans-serif at heavy weight for stickers; same family regular for body",
+        "network": {
+          "display": "Rubik",
+          "text": "Albert Sans",
+          "mono": "Red Hat Mono"
+        }
+      },
+      "palette": {
+        "temperature": "duo",
+        "recipe": "Kraft-board mid-tone ground (hue 60 to 75, chroma 0.04 to 0.06) like shipping cardboard, not paper-white; three flat sticker fills drawn from a warm pair and one cool at equal chroma around 0.14; outlines in the darkest tint of the cool; product images sit on white sticker plates; one fill per product category, assigned once",
+        "lightness": "ground L 0.66, fills L 0.80 to 0.90 with ink text, plates L 0.98"
+      },
+      "devices": [
+        "sticker-sheet",
+        "cropped-photo-slot",
+        "split-poster-blocks"
+      ],
+      "imagery": "real product photos in cut-out slots; honest placeholders show the required pack shot",
+      "motion": "stickers peel and settle on hover, 150ms; reduced motion removes tilt changes",
+      "density": "regular",
+      "domain_affinity": [
+        "ecommerce",
+        "toko online",
+        "umkm",
+        "kemasan",
+        "fashion",
+        "merchandise",
+        "produk",
+        "marketplace",
+        "retail",
+        "olshop",
+        "belanja",
+        "oleh-oleh",
+        "brand lokal",
+        "shop",
+        "store"
+      ],
+      "not_with": [
+        "buku-kas",
+        "stempel-dinas"
+      ]
+    },
+    {
+      "id": "struk-kasir",
+      "name": "Struk kasir",
+      "topology": "strip-feed",
+      "ground": "mid-tone",
+      "register": "utility",
+      "type": {
+        "system": "ui-monospace, 'Courier New', Consolas, monospace for the slip; system-ui for the surrounding list",
+        "network": {
+          "display": "Courier Prime",
+          "text": "Libre Franklin",
+          "mono": "Courier Prime"
+        }
+      },
+      "palette": {
+        "temperature": "neutral",
+        "recipe": "A mid grey counter desk fills the page (chroma under 0.01); the thermal slip is the only near-white thing on screen; ink near-black with a faint warm cast; one accent only for the confirmed total or the pay action",
+        "lightness": "desk L 0.58, slip L 0.99, ink L 0.2, text directly on the desk L 0.1"
+      },
+      "devices": [
+        "thermal-receipt",
+        "label-tape",
+        "giant-numerals"
+      ],
+      "imagery": "none; a logo mark in monochrome at slip top",
+      "motion": "lines feed in from the top at 80ms steps when an order is added; off for reduced motion",
+      "density": "regular",
+      "domain_affinity": [
+        "kasir",
+        "pos",
+        "warung",
+        "restoran",
+        "cafe",
+        "kafe",
+        "order",
+        "pesanan",
+        "pembayaran",
+        "f&b",
+        "kuliner",
+        "makanan",
+        "minuman",
+        "invoice",
+        "point of sale",
+        "toko"
+      ],
+      "not_with": [
+        "buku-kas",
+        "karcis-acara"
+      ]
+    },
+    {
+      "id": "tenun-ragam",
+      "name": "Tenun ragam",
+      "topology": "split",
+      "ground": "paper-warm",
+      "register": "utility",
+      "type": {
+        "system": "Georgia, serif for titles; system-ui for body",
+        "network": {
+          "display": "Gelasio",
+          "text": "Nunito Sans",
+          "mono": "Source Code Pro"
+        }
+      },
+      "palette": {
+        "temperature": "warm",
+        "recipe": "Natural-dye palette: an indigo-leaning dark (hue 265), a madder-red (hue 25), and an undyed cotton ground (hue 85); bands in at most two of them; no neon, no gradients; contrast checked on the cotton ground",
+        "lightness": "ground L 0.95, dark L 0.25, madder L 0.48"
+      },
+      "devices": [
+        "tenun-repeat",
+        "cropped-photo-slot",
+        "spine-index"
+      ],
+      "imagery": "real photographs of the cloth and its makers, supplied with consent and credit; generic geometric band only for ornament",
+      "motion": "bands slide in once at 400ms; nothing loops",
+      "density": "airy",
+      "domain_affinity": [
+        "budaya",
+        "kerajinan",
+        "batik",
+        "tenun",
+        "wisata",
+        "pariwisata",
+        "museum",
+        "fashion",
+        "kriya",
+        "souvenir",
+        "heritage",
+        "craft",
+        "tourism",
+        "wastra",
+        "kain",
+        "pengrajin"
+      ],
+      "not_with": [
+        "peta-lahan",
+        "warung-markisa"
+      ]
+    },
+    {
+      "id": "garis-paranada",
+      "name": "Garis paranada",
+      "topology": "timeline",
+      "ground": "tinted-light",
+      "register": "utility",
+      "type": {
+        "system": "Georgia, serif italic for event titles; system-ui for notes; tabular-nums for dates",
+        "network": {
+          "display": "Crimson Pro",
+          "text": "Figtree",
+          "mono": "Overpass Mono"
+        }
+      },
+      "palette": {
+        "temperature": "cool",
+        "recipe": "A light page clearly tinted blue-violet (hue 255, chroma 0.03 to 0.04), not white or cream, with staff lines at a mid tint; event notes in ink; one accent at hue 20 for the focused period; groups distinguished by shape, not hue",
+        "lightness": "page L 0.93, lines L 0.62, ink L 0.2"
+      },
+      "devices": [
+        "staff-lines-timeline",
+        "cropped-glyph",
+        "margin-notes"
+      ],
+      "imagery": "dated photos and documents in slots aligned to their events",
+      "motion": "scroll scrubs along the staff; the focused period expands in 200ms",
+      "density": "regular",
+      "domain_affinity": [
+        "sejarah",
+        "riwayat",
+        "rekam medis",
+        "musik",
+        "roadmap",
+        "proyek",
+        "perjalanan",
+        "itinerary",
+        "kronologi",
+        "history",
+        "timeline",
+        "biografi",
+        "linimasa",
+        "jadwal",
+        "riwayat pasien"
+      ],
+      "not_with": [
+        "rapor-kertas",
+        "klinik-skala"
+      ]
+    },
+    {
+      "id": "rambu-jalan",
+      "name": "Rambu jalan",
+      "topology": "directory",
+      "ground": "saturated-field",
+      "register": "utility",
+      "type": {
+        "system": "system-ui, 'Segoe UI', Arial, Helvetica, sans-serif at bold weight; no italics",
+        "network": {
+          "display": "Public Sans",
+          "text": "Public Sans",
+          "mono": "Overpass Mono"
+        }
+      },
+      "palette": {
+        "temperature": "duo",
+        "recipe": "Sign colours as a code: a full-bleed field in one saturated signage hue (transport green near hue 160 or sign blue near hue 255, chosen once) for frame and page edge, a neutral white panel for timetables, one high-chroma warm signal for the current destination, one extra hue per zone at equal lightness; the active band is the only inverted one",
+        "lightness": "field L 0.38, panel L 0.98, signal L 0.85, zone bands L 0.45 with paper text"
+      },
+      "devices": [
+        "wayfinding-signage",
+        "map-grid-coords",
+        "marquee-ticker"
+      ],
+      "imagery": "no photos; schematic route diagram as inline SVG",
+      "motion": "the active band slides in 180ms; the ticker is optional and pausable",
+      "density": "regular",
+      "domain_affinity": [
+        "transport",
+        "stasiun",
+        "bandara",
+        "terminal",
+        "rumah sakit",
+        "kampus",
+        "mal",
+        "parkir",
+        "bus",
+        "kereta",
+        "jadwal bus",
+        "navigasi",
+        "wayfinding",
+        "directory",
+        "direktori",
+        "travel",
+        "logistik"
+      ],
+      "not_with": [
+        "stempel-dinas",
+        "loket-antrian",
+        "peta-lahan"
+      ]
+    },
+    {
+      "id": "galeri-kliping",
+      "name": "Galeri kliping",
+      "topology": "gallery-wall",
+      "ground": "mid-tone",
+      "register": "showcase",
+      "register_notes": "Photography is the depth: oversized, bleeding frames with captions on solid plates; no shadows, blur or gradient overlays beyond a single scrim under overlaid caption text.",
+      "type": {
+        "system": "Georgia, serif for captions and titles; system-ui for navigation; ui-monospace for credits",
+        "network": {
+          "display": "Cormorant Garamond",
+          "text": "Jost",
+          "mono": "Courier Prime"
+        }
+      },
+      "palette": {
+        "temperature": "neutral",
+        "recipe": "Image-first mid-grey gallery wall (chroma under 0.01) chosen so photos lead; captions on small pale plates, never loose on the wall; one accent used for the active frame and nothing else; never tint photos",
+        "lightness": "wall L 0.55 to 0.62, caption plates L 0.96 with text L 0.2"
+      },
+      "devices": [
+        "cropped-photo-slot",
+        "margin-notes",
+        "spine-index"
+      ],
+      "imagery": "real photography is the content; slots with required subject, ratio and focal point; placeholders labelled",
+      "motion": "images fade in on load, 200ms; hover reveals captions; no parallax",
+      "density": "airy",
+      "domain_affinity": [
+        "fotografi",
+        "portfolio",
+        "restoran",
+        "hotel",
+        "arsitek",
+        "travel",
+        "wedding",
+        "galeri",
+        "studio foto",
+        "villa",
+        "fotografer",
+        "gallery",
+        "photography",
+        "hospitality",
+        "resort",
+        "homestay"
+      ],
+      "not_with": [
+        "kolase-potong",
+        "cetak-biru"
+      ]
+    },
+    {
+      "id": "kolase-potong",
+      "name": "Kolase potong",
+      "topology": "collage-board",
+      "ground": "saturated-field",
+      "register": "utility",
+      "type": {
+        "system": "system-ui, 'Segoe UI', Arial Black, sans-serif at heavy weight for headings; Georgia for notes",
+        "network": {
+          "display": "Bagel Fat One",
+          "text": "Quicksand",
+          "mono": "Sometype Mono"
+        }
+      },
+      "palette": {
+        "temperature": "duo",
+        "recipe": "A full-bleed field in one bold primary (the cool one, around hue 260, chroma 0.16) behind everything; cut shapes in a warm primary and a pale paper at equal chroma overlap hard with a flat ink shadow; data sits on a plain neutral paper panel, never directly on the field",
+        "lightness": "field L 0.45, shapes L 0.75 to 0.88, ink L 0.2, data panel L 0.98"
+      },
+      "devices": [
+        "cut-paper-collage",
+        "cropped-glyph",
+        "halftone-dots"
+      ],
+      "imagery": "children's or members' real work as cut-out photos in slots; shapes from fixed polygon list",
+      "motion": "shapes shift 4px on hover, 150ms; page-level entrance at most once",
+      "density": "airy",
+      "domain_affinity": [
+        "anak",
+        "tk",
+        "paud",
+        "kreatif",
+        "komunitas",
+        "seni",
+        "workshop",
+        "kelas kreatif",
+        "mainan",
+        "startup",
+        "children",
+        "kids",
+        "creative",
+        "playgroup",
+        "taman bacaan",
+        "pendidikan anak",
+        "sekolah"
+      ],
+      "not_with": [
+        "galeri-kliping",
+        "kartu-indeks"
+      ]
+    },
+    {
+      "id": "klinik-skala",
+      "name": "Klinik skala",
+      "topology": "master-detail",
+      "ground": "white-clinical",
+      "register": "utility",
+      "type": {
+        "system": "system-ui, 'Segoe UI', Arial, sans-serif with generous x-height; ui-monospace for readings",
+        "network": {
+          "display": "Atkinson Hyperlegible",
+          "text": "Atkinson Hyperlegible",
+          "mono": "IBM Plex Mono"
+        }
+      },
+      "palette": {
+        "temperature": "cool",
+        "recipe": "Clinical cool-white surfaces (hue 215, chroma 0.01) with one teal-to-blue accent at hue 200 for selection and action; reference ranges as a tint of the accent; abnormal values flagged by a warm status colour plus a word",
+        "lightness": "surface L 0.98, text L 0.22, reference band L 0.9"
+      },
+      "devices": [
+        "ruler-scale",
+        "ruled-paper",
+        "tab-dividers"
+      ],
+      "imagery": "no stock people; diagrams as inline SVG; any patient image is a supplied, consented slot",
+      "motion": "none beyond focus and selection; no animated numbers",
+      "density": "dense",
+      "domain_affinity": [
+        "kesehatan",
+        "klinik",
+        "puskesmas",
+        "apotek",
+        "laboratorium",
+        "dokter",
+        "pasien",
+        "rekam medis",
+        "posyandu",
+        "farmasi",
+        "health",
+        "clinic",
+        "medical",
+        "rumah sakit",
+        "bidan",
+        "gizi"
+      ],
+      "not_with": [
+        "garis-paranada",
+        "loket-antrian"
+      ]
+    },
+    {
+      "id": "buku-manual",
+      "name": "Buku manual",
+      "topology": "manual",
+      "ground": "paper-warm",
+      "register": "utility",
+      "type": {
+        "system": "Georgia, serif for body at 17px; system-ui for navigation; ui-monospace for code and commands",
+        "network": {
+          "display": "Literata",
+          "text": "Literata",
+          "mono": "Cascadia Code"
+        }
+      },
+      "palette": {
+        "temperature": "neutral",
+        "recipe": "Warm paper-neutral ground (hue 85, chroma 0.012) with ink at warm black; one link-and-selection accent at hue 255; code blocks on a sunken tint of the ground, never a dark panel in a light page",
+        "lightness": "ground L 0.97, ink L 0.2, sunken L 0.93, accent L 0.45"
+      },
+      "devices": [
+        "margin-notes",
+        "spine-index",
+        "terminal-log"
+      ],
+      "imagery": "diagrams as inline SVG from feature-illustration.md; screenshots only when real",
+      "motion": "anchor scroll with 150ms offset; none otherwise",
+      "density": "regular",
+      "domain_affinity": [
+        "dokumentasi",
+        "docs",
+        "sop",
+        "panduan",
+        "manual",
+        "tutorial",
+        "wiki",
+        "pedoman",
+        "petunjuk",
+        "handbook",
+        "kebijakan",
+        "knowledge",
+        "dokumen",
+        "help center",
+        "bantuan"
+      ],
+      "not_with": [
+        "rapor-kertas",
+        "kolase-potong"
+      ]
+    },
+    {
+      "id": "jam-papan",
+      "name": "Jam papan",
+      "topology": "command-center",
+      "ground": "dark-ink",
+      "register": "utility",
+      "type": {
+        "system": "system-ui, 'Segoe UI', Arial, sans-serif; ui-monospace for readings and the ticker",
+        "network": {
+          "display": "Chakra Petch",
+          "text": "Barlow",
+          "mono": "Azeret Mono"
+        }
+      },
+      "palette": {
+        "temperature": "duo",
+        "recipe": "Deep cool ground (hue 250) with a warm signal at H+180 for the single active alert; normal state in desaturated cool tints, so alerts are the only warm element on screen",
+        "lightness": "ground L 0.19, panel L 0.25, normal L 0.7, alert L 0.82"
+      },
+      "devices": [
+        "dial-gauges",
+        "marquee-ticker",
+        "dot-matrix-display"
+      ],
+      "imagery": "none; live schematic as inline SVG",
+      "motion": "needles ease 300ms; alerts pulse twice then hold; reduced motion holds still",
+      "density": "dense",
+      "domain_affinity": [
+        "monitoring",
+        "logistik",
+        "fleet",
+        "dispatch",
+        "operasional",
+        "energi",
+        "scada",
+        "pabrik",
+        "armada",
+        "kendaraan",
+        "pengiriman",
+        "control room",
+        "operations",
+        "ruang kendali",
+        "trading",
+        "listrik"
+      ],
+      "not_with": [
+        "loket-antrian",
+        "angka-raksasa",
+        "cetak-riso"
+      ]
+    },
+    {
+      "id": "warung-markisa",
+      "name": "Warung markisa",
+      "topology": "catalog",
+      "ground": "paper-warm",
+      "register": "utility",
+      "type": {
+        "system": "Georgia, serif bold for the menu; system-ui for prices; tabular-nums on prices",
+        "network": {
+          "display": "Gloock",
+          "text": "Albert Sans",
+          "mono": "DM Mono"
+        }
+      },
+      "palette": {
+        "temperature": "warm",
+        "recipe": "Warm paper ground with one awning accent around hue 30 (stripe, prices, active tab) and a deep ink; at most one second hue for status; no green by default",
+        "lightness": "ground L 0.96, awning L 0.55, ink L 0.2"
+      },
+      "devices": [
+        "awning-stripes",
+        "cropped-glyph",
+        "label-tape"
+      ],
+      "imagery": "real menu photos in slots, one dish per slot; labelled placeholders showing the shot required",
+      "motion": "add-to-order bumps the count 120ms; nothing else",
+      "density": "regular",
+      "domain_affinity": [
+        "f&b",
+        "kuliner",
+        "restoran",
+        "cafe",
+        "kafe",
+        "bakery",
+        "warung",
+        "makanan",
+        "minuman",
+        "menu",
+        "katering",
+        "pasar",
+        "delivery",
+        "toko roti",
+        "kedai",
+        "food"
+      ],
+      "not_with": [
+        "terminal-log",
+        "tenun-ragam"
+      ]
+    },
+    {
+      "id": "layanan-formulir",
+      "name": "Layanan formulir",
+      "topology": "form-flow",
+      "ground": "tinted-light",
+      "register": "utility",
+      "type": {
+        "system": "system-ui, 'Segoe UI', Arial, sans-serif at 16px minimum; ui-monospace for ids",
+        "network": {
+          "display": "Hanken Grotesk",
+          "text": "Hanken Grotesk",
+          "mono": "IBM Plex Mono"
+        }
+      },
+      "palette": {
+        "temperature": "cool",
+        "recipe": "A pale ink-blue tinted page (hue 250, chroma 0.025 to 0.035) with white field boxes sitting on it; one deep ink-blue accent at hue 250 for the active step and the action; error and success only in the message line with words; numbered steps in ink, not colour",
+        "lightness": "page L 0.94, field boxes L 1.0, ink L 0.2, accent L 0.42"
+      },
+      "devices": [
+        "form-boxes",
+        "seal-mark",
+        "giant-numerals"
+      ],
+      "imagery": "none in the flow; one confirmation illustration at the end, line drawn",
+      "motion": "step transitions slide 160ms; validation errors appear without animation",
+      "density": "regular",
+      "domain_affinity": [
+        "pendaftaran",
+        "registrasi",
+        "ppdb",
+        "kyc",
+        "perizinan",
+        "asuransi",
+        "pinjaman",
+        "onboarding",
+        "formulir",
+        "pengajuan",
+        "klaim",
+        "form",
+        "application",
+        "daftar",
+        "pajak",
+        "tax",
+        "fintech"
+      ],
+      "not_with": [
+        "rapor-kertas",
+        "stempel-dinas"
+      ]
+    },
+    {
+      "id": "tabungan-angka",
+      "name": "Tabungan angka",
+      "topology": "ledger",
+      "ground": "tinted-light",
+      "register": "utility",
+      "type": {
+        "system": "system-ui, 'Segoe UI Variable', Arial, sans-serif with tabular-nums; Georgia for the single large balance",
+        "network": {
+          "display": "Newsreader",
+          "text": "Schibsted Grotesk",
+          "mono": "Martian Mono"
+        }
+      },
+      "palette": {
+        "temperature": "cool",
+        "recipe": "A light page tinted teal-mint (hue 190 to 200, chroma 0.03 to 0.04), clearly coloured and not white; graphite ink and a single deep teal-black accent at hue 195 for the primary action; debit and credit distinguished by sign and position, not red and green",
+        "lightness": "page L 0.95, ink L 0.2, accent L 0.4"
+      },
+      "devices": [
+        "giant-numerals",
+        "ruler-scale",
+        "tab-dividers"
+      ],
+      "imagery": "none; charts are line drawings with direct labels",
+      "motion": "none except an in-place balance update",
+      "density": "regular",
+      "domain_affinity": [
+        "fintech",
+        "tabungan",
+        "dompet digital",
+        "e-wallet",
+        "bank",
+        "rekening",
+        "saldo",
+        "transaksi",
+        "investasi",
+        "pembayaran",
+        "payment",
+        "wallet",
+        "neobank",
+        "personal finance",
+        "keuangan pribadi"
+      ],
+      "not_with": [
+        "buku-kas",
+        "angka-raksasa"
+      ]
+    },
+    {
+      "id": "papan-tulis",
+      "name": "Papan tulis",
+      "topology": "lesson-board",
+      "ground": "dark-ink",
+      "register": "utility",
+      "type": {
+        "system": "Trebuchet MS, 'Segoe UI', sans-serif for headings; system-ui for body at 17px or larger; tabular-nums on scores",
+        "network": {
+          "display": "Bricolage Grotesque",
+          "text": "Atkinson Hyperlegible",
+          "mono": "JetBrains Mono"
+        }
+      },
+      "palette": {
+        "temperature": "duo",
+        "recipe": "The page is a deep slate-green blackboard (hue 170 to 190, chroma 0.03 to 0.05); chalk text in a warm off-white, one warm chalk yellow at H+180 for the lesson in focus, one cool chalk blue for secondary marks; no pure white, no pure black; coloured chalk never carries body text",
+        "lightness": "board L 0.22, chalk text L 0.92, yellow chalk L 0.85, blue chalk L 0.75"
+      },
+      "devices": [
+        "cropped-glyph",
+        "ruler-scale",
+        "tab-dividers"
+      ],
+      "imagery": "chalk-style diagrams and one oversized cropped letter or digit per lesson; no stock classroom photos",
+      "motion": "a 200ms chalk-wipe reveal on lesson change; reduced-motion swaps instantly",
+      "density": "airy",
+      "domain_affinity": [
+        "sekolah",
+        "belajar",
+        "bimbel",
+        "kursus",
+        "les",
+        "pelatihan",
+        "kelas",
+        "guru",
+        "materi",
+        "lms",
+        "e-learning",
+        "kuliah",
+        "tutor",
+        "bimbingan belajar",
+        "education"
+      ],
+      "not_with": [
+        "kartu-indeks"
+      ]
+    },
+    {
+      "id": "kedai-malam",
+      "name": "Kedai malam",
+      "topology": "night-menu",
+      "ground": "dark-ink",
+      "register": "showcase",
+      "register_notes": "One amber light source only: a static radial pool behind the focused row or hero photo plus a hairline edge light; no blur filters, no second glow, ticker stops under reduced motion.",
+      "type": {
+        "system": "Georgia, 'Times New Roman', serif for dish and event names; system-ui, 'Segoe UI', sans-serif for details and prices",
+        "network": {
+          "display": "Fraunces",
+          "text": "DM Sans",
+          "mono": "DM Mono"
+        }
+      },
+      "palette": {
+        "temperature": "warm",
+        "recipe": "A deep warm near-black page (hue 40 to 60, chroma under 0.03) lit by one amber lamp hue around 70 used for prices, the open-now marker and the primary action; text in a soft warm off-white; secondary lines in a muted tint of the lamp; no second saturated hue",
+        "lightness": "page L 0.15, raised panel L 0.21, text L 0.92, lamp accent L 0.80"
+      },
+      "devices": [
+        "marquee-ticker",
+        "label-tape",
+        "cropped-photo-slot"
+      ],
+      "imagery": "dim, warm, close-cropped food and room photography, oversized and bleeding off the page; never bright stock shots",
+      "motion": "a slow ticker for tonight's specials; a 150ms lamp-glow on the focused row; reduced-motion stops the ticker",
+      "density": "balanced",
+      "domain_affinity": [
+        "kafe",
+        "cafe",
+        "kedai kopi",
+        "bar",
+        "nongkrong",
+        "live music",
+        "malam",
+        "menu",
+        "kuliner",
+        "f&b",
+        "angkringan",
+        "restoran",
+        "hiburan",
+        "konser",
+        "event",
+        "musik",
+        "warung makan"
+      ],
+      "not_with": [
+        "terminal-log"
+      ]
+    },
+    {
+      "id": "poster-posyandu",
+      "name": "Poster posyandu",
+      "topology": "campaign-poster",
+      "ground": "saturated-field",
+      "register": "utility",
+      "type": {
+        "system": "system-ui, 'Segoe UI', Arial, sans-serif at 18px or larger for body, heavy weight for headings; tabular-nums on measurements",
+        "network": {
+          "display": "Lexend",
+          "text": "Nunito Sans",
+          "mono": "Red Hat Mono"
+        }
+      },
+      "palette": {
+        "temperature": "cool",
+        "recipe": "A full-bleed saturated health-teal field (hue 185 to 200, chroma 0.10 to 0.13) that carries the headline and page edge; the working content sits on a neutral near-white panel; one warm coral at H+180 for the child or visit that needs follow-up, always with a word; the teal never sits behind running text",
+        "lightness": "field L 0.48, panel L 0.98, text on field L 0.98, coral accent L 0.58 with ink text"
+      },
+      "devices": [
+        "sticker-sheet",
+        "cropped-glyph",
+        "halftone-dots"
+      ],
+      "imagery": "flat illustrated figures and big cropped letters or numbers on the field; stickers as earned badges for completed visits; no clinical stock photos",
+      "motion": "a 160ms sticker press-in when a visit is recorded; no looping animation",
+      "density": "airy",
+      "domain_affinity": [
+        "posyandu",
+        "kesehatan",
+        "puskesmas",
+        "imunisasi",
+        "kader",
+        "balita",
+        "ibu hamil",
+        "gizi",
+        "stunting",
+        "kampanye kesehatan",
+        "penyuluhan",
+        "bidan",
+        "vaksin",
+        "kia"
+      ],
+      "not_with": [
+        "klinik-skala"
+      ]
+    },
+    {
+      "id": "karung-goni",
+      "name": "Karung goni",
+      "topology": "weigh-station",
+      "ground": "mid-tone",
+      "register": "utility",
+      "type": {
+        "system": "'Segoe UI', system-ui, sans-serif with tabular-nums for weights; Rockwell, 'Roboto Slab', serif for headings",
+        "network": {
+          "display": "Zilla Slab",
+          "text": "Work Sans",
+          "mono": "IBM Plex Mono"
+        }
+      },
+      "palette": {
+        "temperature": "warm",
+        "recipe": "A mid-tone jute or burlap page (hue 70 to 85, chroma 0.04 to 0.06) like a sack, never cream; weight and quantity slips sit on near-white plates; one deep indigo accent at H+180 for confirmed weighings and the primary action; text only on plates or in ink at 7:1 on the page",
+        "lightness": "page L 0.64, plates L 0.97, ink L 0.15, indigo accent L 0.35"
+      },
+      "devices": [
+        "label-tape",
+        "ruler-scale",
+        "tab-dividers"
+      ],
+      "imagery": "photographs of sacks, scales and stacked crates at ground level; weights are the headline, never a smiling-farmer stock shot",
+      "motion": "a 120ms tick on the ruler when a weight changes; nothing else moves",
+      "density": "balanced",
+      "domain_affinity": [
+        "koperasi",
+        "gudang",
+        "timbangan",
+        "penimbangan",
+        "sembako",
+        "distribusi",
+        "hasil bumi",
+        "pasar tani",
+        "bumdes",
+        "toko tani",
+        "stok",
+        "inventory",
+        "pengepul",
+        "koperasi unit desa"
+      ],
+      "not_with": [
+        "kartu-indeks"
+      ]
+    },
+    {
+      "id": "etalase-pastel",
+      "name": "Etalase pastel",
+      "topology": "storefront-rail",
+      "ground": "tinted-light",
+      "register": "utility",
+      "type": {
+        "system": "system-ui, 'Segoe UI Variable', Arial, sans-serif; heavier weight for product names; tabular-nums on prices",
+        "network": {
+          "display": "Outfit",
+          "text": "Figtree",
+          "mono": "Geist Mono"
+        }
+      },
+      "palette": {
+        "temperature": "warm",
+        "recipe": "A light page clearly tinted blush-coral (hue 20 to 30, chroma 0.03 to 0.045), not cream and not white; product plates in pure white lift off it; one deep berry accent at hue 5 for price, cart and the primary action; discount marks in the berry, never a second red",
+        "lightness": "page L 0.94, plates L 1.0, ink L 0.2, berry accent L 0.42"
+      },
+      "devices": [
+        "split-poster-blocks",
+        "spine-index",
+        "label-tape"
+      ],
+      "imagery": "product-on-colour shots cropped tight, one dominant image per category rail; no lifestyle stock photos",
+      "motion": "a 140ms lift on product-plate hover and focus; the cart count updates in place",
+      "density": "balanced",
+      "domain_affinity": [
+        "ecommerce",
+        "toko online",
+        "olshop",
+        "marketplace",
+        "retail",
+        "produk",
+        "fashion",
+        "belanja",
+        "brand lokal",
+        "umkm",
+        "katalog produk",
+        "dropship",
+        "shop",
+        "store",
+        "kosmetik",
+        "skincare"
+      ],
+      "not_with": [
+        "kartu-indeks"
+      ]
+    },
+    {
+      "id": "panggung-biru",
+      "name": "Panggung biru",
+      "topology": "staged-panel",
+      "ground": "saturated-field",
+      "register": "showcase",
+      "register_notes": "Depth is two layers only: a flat saturated backdrop with at most three soft shapes built from gradients (no blur filter), and one light panel with a single large soft shadow; every card inside the panel is flat with a hairline, never a second shadow tier.",
+      "type": {
+        "system": "system-ui, 'Segoe UI Variable', Arial, sans-serif; semibold for panel titles and file names; tabular-nums on sizes and counts",
+        "network": {
+          "display": "Plus Jakarta Sans",
+          "text": "Inter",
+          "mono": "Geist Mono"
+        }
+      },
+      "palette": {
+        "temperature": "cool",
+        "recipe": "A saturated electric-blue backdrop (hue 255 to 265, chroma 0.19 to 0.24) fills the viewport; two or three soft organic shapes in lighter and deeper steps of that same hue sit partly off-canvas behind the working panel; the panel is near-white with a faint cool tint (chroma under 0.01) and carries every line of text; file-type and status colours are a closed set of five hues at one shared lightness and chroma; the primary action reuses the backdrop blue, never a second blue",
+        "lightness": "backdrop L 0.50 to 0.56, shapes L 0.42 to 0.68, panel L 0.99, ink L 0.20, file tiles L 0.55 at chroma 0.15"
+      },
+      "devices": [
+        "staged-backdrop-blobs",
+        "file-type-icons",
+        "avatar-stack"
+      ],
+      "imagery": "no photography required: file-type tiles carry the colour and one small flat SVG illustration sits in the upgrade or empty-state card; avatars are real consented photos or initials on token fills, never generated faces; any photo slot is a square thumbnail with an honest placeholder",
+      "motion": "panel and shapes are static; a 160ms lift on file cards (translateY -2px, one shadow step); shapes may drift over 24s only under no-preference reduced motion, transform only, otherwise at rest",
+      "density": "regular",
+      "domain_affinity": [
+        "dashboard produk",
+        "file manager",
+        "penyimpanan",
+        "storage",
+        "cloud",
+        "dokumen",
+        "drive",
+        "workspace",
+        "kolaborasi",
+        "saas",
+        "startup",
+        "backup",
+        "manajemen file",
+        "aplikasi tim"
+      ],
+      "not_with": [
+        "petak-info"
+      ]
+    },
+    {
+      "id": "konsol-kaca",
+      "name": "Konsol kaca",
+      "topology": "console-rail",
+      "ground": "dark-ink",
+      "register": "showcase",
+      "register_notes": "Three elevation tiers by tone and edge light (base, raised, overlay); only the overlay tier may use backdrop blur, at most three blurred surfaces in view, always with an opaque fallback; one neon selected state per screen.",
+      "type": {
+        "system": "system-ui, 'Segoe UI Variable', Arial, sans-serif; semibold uppercase labels at 12px with 0.06em tracking; tabular-nums on scores and prices",
+        "network": {
+          "display": "Chakra Petch",
+          "text": "Inter Tight",
+          "mono": "JetBrains Mono"
+        }
+      },
+      "palette": {
+        "temperature": "cool",
+        "recipe": "A deep navy base (hue 255 to 270, chroma 0.03 to 0.05) with surfaces stepping lighter in three tones; text in cool off-white; one electric-blue accent at high chroma (hue 250 to 262) marks the selected rail icon, the active filter and the primary action; artwork supplies all other colour; no second accent hue, and status colours are muted and always carry a word",
+        "lightness": "base L 0.16, raised L 0.21, overlay L 0.26 at 70 to 80 percent alpha, text L 0.94, accent L 0.68 to 0.74"
+      },
+      "devices": [
+        "icon-rail-console",
+        "glass-panel-layers",
+        "chip-labels"
+      ],
+      "imagery": "portrait cover artwork cards at a fixed 3:4 or 16:9, real licensed key art supplied by the owner in named slots (cover-game, banner-turnamen); placeholders are flat plates with the title and ratio; sponsor strip uses supplied logos only, never invented partners",
+      "motion": "a 140ms selected-state change on rail and chips, a 180ms card lift with a brighter edge on focus and hover; no looping glow; reduced motion removes the lift and keeps the edge change",
+      "density": "dense",
+      "domain_affinity": [
+        "game",
+        "gaming",
+        "esports",
+        "e-sports",
+        "turnamen",
+        "dashboard gaming",
+        "streaming",
+        "streamer",
+        "launcher",
+        "gamer",
+        "top up game",
+        "voucher game",
+        "konsol",
+        "clan"
+      ],
+      "not_with": [
+        "kripto-neon"
+      ]
+    },
+    {
+      "id": "ruang-sunting",
+      "name": "Ruang sunting",
+      "topology": "editor-workspace",
+      "ground": "tinted-light",
+      "register": "showcase",
+      "register_notes": "Depth comes from three flat planes (workspace, canvas, panels) separated by tone and hairlines; only floating popovers and the dragged object cast a shadow, and no blur or gradient appears in the chrome.",
+      "type": {
+        "system": "system-ui, 'Segoe UI Variable', Arial, sans-serif at 13px for controls and 12px for property labels; tabular-nums on every value and timecode",
+        "network": {
+          "display": "Instrument Sans",
+          "text": "Inter",
+          "mono": "IBM Plex Mono"
+        }
+      },
+      "palette": {
+        "temperature": "cool",
+        "recipe": "A pale cool-grey workspace (hue 245 to 260, chroma 0.01 to 0.02) around a white canvas, with the inspector and strip on slightly lighter panels; one blue accent (hue 255) marks selection, handles, the playhead and the primary action; semantic colours appear only inside the canvas content or as small status dots; popovers are white with a hairline",
+        "lightness": "workspace L 0.95, canvas L 1.0, panels L 0.98, ink L 0.22, accent L 0.55"
+      },
+      "devices": [
+        "inspector-panel",
+        "thumbnail-scene-strip"
+      ],
+      "imagery": "the user's own project is the imagery: scene thumbnails are real frames, and an empty project shows a labelled placeholder canvas with the required aspect ratio; sample content is clearly marked as sample, never presented as a customer",
+      "motion": "120ms selection ring and handle response; popovers open in 120ms with an 8px offset; the playhead moves in real time only; reduced motion removes the popover offset animation",
+      "density": "dense",
+      "domain_affinity": [
+        "editor",
+        "aplikasi editor",
+        "editor video",
+        "video",
+        "editing",
+        "desain",
+        "canvas",
+        "presentasi",
+        "slide",
+        "animasi",
+        "kreator",
+        "konten",
+        "foto",
+        "podcast",
+        "studio kreator"
+      ],
+      "not_with": [
+        "konsol-kaca"
+      ]
+    },
+    {
+      "id": "banjir-warna",
+      "name": "Banjir warna",
+      "topology": "flood-hero",
+      "ground": "saturated-field",
+      "register": "showcase",
+      "register_notes": "Depth is layering by z-order, not effects: wordmark behind, cutout in front, one info card on top; a single contact shadow under the product, no glow, no blur, no gradient on the field.",
+      "type": {
+        "system": "system-ui, 'Segoe UI Variable', Arial Black, sans-serif at the heaviest weight for the wordmark; system-ui regular for the card; tabular-nums on prices",
+        "network": {
+          "display": "Bricolage Grotesque",
+          "text": "DM Sans",
+          "mono": "DM Mono"
+        }
+      },
+      "palette": {
+        "temperature": "warm",
+        "recipe": "The whole first screen is one saturated warm field (hue 40 to 55, chroma 0.17 to 0.21); the oversized wordmark is a cream tint of the page (hue 85 to 95, chroma under 0.03) so it reads tone-on-tone; the product keeps its own colours and is the only element allowed a dark; the info card is cream or near-black and carries the action; no second saturated hue",
+        "lightness": "field L 0.68 to 0.72, wordmark L 0.95, card L 0.97 or 0.18, ink L 0.18"
+      },
+      "devices": [
+        "oversize-wordmark-crop",
+        "product-cutout-slot"
+      ],
+      "imagery": "one real product cutout on a neutral shoot per hero (slot produk-utama, square or 4:5, alpha edge, consistent light from upper left); placeholder is a dashed silhouette with the shot brief; the page holds without it because the wordmark and card carry the screen",
+      "motion": "the product settles in over 400ms once on load (translateY and opacity only); the card follows 120ms later; nothing loops; reduced motion shows the final state",
+      "density": "airy",
+      "domain_affinity": [
+        "toko online",
+        "sepeda",
+        "landing page produk",
+        "olshop",
+        "e-commerce",
+        "ecommerce",
+        "produk",
+        "merek",
+        "brand",
+        "otomotif",
+        "sepatu",
+        "sneaker",
+        "helm",
+        "minuman",
+        "peluncuran produk",
+        "outdoor"
+      ],
+      "not_with": [
+        "senja-sinema"
+      ]
+    },
+    {
+      "id": "panggung-hitam",
+      "name": "Panggung hitam",
+      "topology": "black-stage",
+      "ground": "dark-ink",
+      "register": "showcase",
+      "register_notes": "The stage is true black with one metallic gradient word and one tilted object; depth is a single soft contact shadow and a rim light, no blur filters, and the accent colours stay flat and small.",
+      "type": {
+        "system": "system-ui, 'Segoe UI Variable', Arial, sans-serif at heavy weight for the display word; regular for the rest; tabular-nums on figures",
+        "network": {
+          "display": "Syne",
+          "text": "Hanken Grotesk",
+          "mono": "Geist Mono"
+        }
+      },
+      "palette": {
+        "temperature": "neutral",
+        "recipe": "A true neutral black stage (chroma under 0.01); the display word is a vertical metal gradient from near-white through a mid-grey band to a light reflection; two small flat accents, an electric blue (hue 262) for interactive states and a lime (hue 125) for one live or new marker, never used for fills larger than a pill; cards come in white, black and blue only",
+        "lightness": "stage L 0.10, metal L 0.96 to 0.45 to 0.82, text L 0.93, blue accent L 0.60, lime accent L 0.90"
+      },
+      "devices": [
+        "metallic-type-gradient",
+        "product-cutout-slot"
+      ],
+      "imagery": "one tilted device or product mockup cutout (slot mockup-utama, 6 to 12 degrees of tilt) supplied by the owner from real screens; placeholder is a flat device-shaped plate with 'screenshot nyata' written on it; no invented dashboards presented as the product",
+      "motion": "the display word has no animation; the mockup tilts 2 degrees toward the pointer within 200ms on hover-capable devices only; reduced motion keeps the resting tilt",
+      "density": "airy",
+      "domain_affinity": [
+        "ai",
+        "kecerdasan buatan",
+        "chatbot",
+        "saas",
+        "software",
+        "startup",
+        "agensi",
+        "agency",
+        "studio",
+        "produk digital",
+        "developer",
+        "teknologi",
+        "gadget",
+        "perangkat",
+        "portofolio",
+        "company profile"
+      ],
+      "not_with": [
+        "kripto-neon"
+      ]
+    },
+    {
+      "id": "senja-sinema",
+      "name": "Senja sinema",
+      "topology": "cinematic-portrait",
+      "ground": "mid-tone",
+      "register": "showcase",
+      "register_notes": "One warm light source: a static radial glow behind the subject plus a darkened vignette at the edges; the wordmark and portrait are layered by z-order, UI is small glass pills (opaque fallback, at most two blurred at once), and nothing flickers.",
+      "type": {
+        "system": "system-ui, 'Segoe UI Variable', Arial Black, sans-serif at heavy weight, tight tracking for the wordmark; system-ui regular for pills and captions",
+        "network": {
+          "display": "Anybody",
+          "text": "Albert Sans",
+          "mono": "Martian Mono"
+        }
+      },
+      "palette": {
+        "temperature": "warm",
+        "recipe": "A deep burnt red-orange page (hue 30 to 40, chroma 0.12 to 0.16) darkening toward the edges, with one brighter orange pool of light behind the subject; the wordmark is white at full opacity; pills are translucent white-on-warm with a hairline; no cool hue anywhere except neutral shadows",
+        "lightness": "edge L 0.22, mid field L 0.34, glow centre L 0.62, wordmark L 0.98, pill fill white at 12 to 18 percent alpha"
+      },
+      "devices": [
+        "glow-spotlight",
+        "oversize-wordmark-crop",
+        "chip-labels"
+      ],
+      "imagery": "one real portrait or performance cutout, shot or graded for warm key light (slot subjek-utama, 4:5, alpha edge); if the owner has only a rectangular photo, use it as a full-bleed crop with the wordmark above it; placeholder is a flat silhouette plate with the shot brief; never a generated person",
+      "motion": "a 600ms fade-in of the glow and portrait on load; the wordmark never moves; pills respond in 120ms; reduced motion shows the final state with no fade",
+      "density": "airy",
+      "domain_affinity": [
+        "musik",
+        "konser",
+        "penyanyi",
+        "band",
+        "artis",
+        "film",
+        "sinema",
+        "produksi",
+        "label musik",
+        "studio rekaman",
+        "fotografer",
+        "personal branding",
+        "portofolio",
+        "kreator",
+        "model"
+      ],
+      "not_with": [
+        "banjir-warna"
+      ]
+    },
+    {
+      "id": "kartu-miring",
+      "name": "Kartu miring",
+      "topology": "card-stack",
+      "ground": "white-clinical",
+      "register": "showcase",
+      "register_notes": "Depth is overlap and rotation (at most 6 degrees) with one soft shadow tier on the cards; the page stays flat white, nothing blurs, and the stack collapses to an unrotated column on small screens.",
+      "type": {
+        "system": "system-ui, 'Segoe UI Variable', Arial, sans-serif; heavy weight for the quote lead and the section headline; regular for attribution; tabular-nums on stats",
+        "network": {
+          "display": "Gabarito",
+          "text": "Onest",
+          "mono": "Spline Sans Mono"
+        }
+      },
+      "palette": {
+        "temperature": "duo",
+        "recipe": "A clean white page (chroma under 0.005) holding three card surfaces at deliberately different mass: white with a hairline, near-black, and one saturated blue (hue 262); a fresh yellow-green marker (hue 120) only for a rating or highlighted phrase; text follows the card, never the page",
+        "lightness": "page L 0.99, white card L 1.0 with ink L 0.18, black card L 0.14 with text L 0.96, blue card L 0.50 with text L 0.98, marker L 0.90"
+      },
+      "devices": [
+        "tilted-card-stack",
+        "chip-labels"
+      ],
+      "imagery": "no stock portraits: each card carries a real quote with the person's real name, role and consent, or a real result figure; initials on a token fill when no photo exists; with no real testimonials the section is omitted or shows a labelled sample, never fabricated",
+      "motion": "on hover-capable devices a card straightens and rises 8px in 220ms; focus-within does the same; nothing animates on scroll; reduced motion keeps the static tilt",
+      "density": "regular",
+      "domain_affinity": [
+        "bimbel",
+        "bimbingan belajar",
+        "les privat",
+        "pendidikan",
+        "edtech",
+        "kursus",
+        "kelas online",
+        "bootcamp",
+        "pelatihan",
+        "testimoni",
+        "komunitas",
+        "kreator",
+        "ai",
+        "marketing"
+      ],
+      "not_with": [
+        "petak-info"
+      ]
+    },
+    {
+      "id": "petak-info",
+      "name": "Petak info",
+      "topology": "bento-grid",
+      "ground": "mid-tone",
+      "register": "showcase",
+      "register_notes": "Depth is tile mass, not shadow: tiles are flat, same radius, one accent tile per screen, separated by a constant gap; no blur, glow or gradient, and any miniature chart inside a tile is flat fills.",
+      "type": {
+        "system": "system-ui, 'Segoe UI Variable', Arial, sans-serif; heavy weight for tile values at display size; 12px uppercase labels with 0.08em tracking; tabular-nums on every value",
+        "network": {
+          "display": "Schibsted Grotesk",
+          "text": "Public Sans",
+          "mono": "Red Hat Mono"
+        }
+      },
+      "palette": {
+        "temperature": "neutral",
+        "recipe": "A soft neutral stone page (chroma under 0.015) clearly darker than white, with tiles in white, a deeper stone and one saturated accent tile (a single hue of your choice, chroma 0.15 to 0.2); value text in ink on light tiles and paper on dark ones; chart fills use tints of the one accent plus ink, no rainbow",
+        "lightness": "page L 0.88, light tile L 0.985, stone tile L 0.80, accent tile L 0.50 with paper text, ink L 0.18"
+      },
+      "devices": [
+        "bento-info-tiles",
+        "chip-labels"
+      ],
+      "imagery": "tiles hold numbers, short labels and miniature flat charts; at most one tile holds a real photo or product screenshot in a named slot (tile-foto, 1:1 or 4:3) with an honest placeholder; no stock images and no invented metrics, every figure is real or marked sample",
+      "motion": "a 120ms tile hover edge change only on interactive tiles; values never count up on a loop; reduced motion removes the hover transform",
+      "density": "balanced",
+      "domain_affinity": [
+        "company profile",
+        "profil perusahaan",
+        "dashboard produk",
+        "dashboard admin",
+        "panel admin",
+        "analitik",
+        "analytics",
+        "studi kasus",
+        "fitur",
+        "ringkasan",
+        "startup",
+        "saas",
+        "portofolio",
+        "tentang kami"
+      ],
+      "not_with": [
+        "panggung-biru",
+        "kartu-miring"
+      ]
+    },
+    {
+      "id": "arena-skor",
+      "name": "Arena skor",
+      "topology": "illustrated-stats",
+      "ground": "tinted-light",
+      "register": "showcase",
+      "register_notes": "Depth is illustration overlap: art may break out of its card by up to 30 percent and cards carry one soft shadow tier; stat tiles stay flat, and the illustration is two to four flat primitives, never a scene.",
+      "type": {
+        "system": "system-ui, 'Segoe UI Variable', Arial, sans-serif; heavy rounded weight for scores; regular for names; tabular-nums on every score and time",
+        "network": {
+          "display": "Lexend",
+          "text": "Be Vietnam Pro",
+          "mono": "Azeret Mono"
+        }
+      },
+      "palette": {
+        "temperature": "duo",
+        "recipe": "A light page clearly tinted court-green (hue 150, chroma 0.03 to 0.045) with white cards; a deep forest ink; one warm yellow-lime accent (hue 115) for the live match and the primary action, plus one clay orange (hue 45) used only inside illustrations; scores and results always carry a word, never colour alone",
+        "lightness": "page L 0.94, card L 1.0, ink L 0.20, green accent L 0.45, yellow-lime accent L 0.88, clay L 0.62"
+      },
+      "devices": [
+        "illustration-promo-card",
+        "avatar-stack",
+        "chip-labels"
+      ],
+      "imagery": "flat SVG illustration of the sport's objects (racket, ball, court lines) in two to four primitives per feature-illustration rules; player photos only real and consented, otherwise initials; no stock athletes and no invented statistics",
+      "motion": "a 160ms lift on match cards; the live score updates in place with a 200ms highlight; reduced motion keeps the update highlight as a static outline for 1 second",
+      "density": "balanced",
+      "domain_affinity": [
+        "olahraga",
+        "sport",
+        "tenis",
+        "futsal",
+        "sepak bola",
+        "bulutangkis",
+        "kebugaran",
+        "gym",
+        "fitness",
+        "liga",
+        "klub",
+        "pertandingan",
+        "atlet",
+        "lari",
+        "yoga"
+      ],
+      "not_with": [
+        "kolase-potong"
+      ]
+    },
+    {
+      "id": "kripto-neon",
+      "name": "Kripto neon",
+      "topology": "glow-dashboard",
+      "ground": "dark-ink",
+      "register": "showcase",
+      "register_notes": "Dark glass with a single glow: one coloured light pool behind the hero chart or balance, glass cards over it (at most three blurred), a hairline edge light on each card; blur radius 16px at most, opaque fallback, and the glow is static.",
+      "type": {
+        "system": "system-ui, 'Segoe UI Variable', Arial, sans-serif; semibold for balances at display size; tabular-nums on every price and percentage",
+        "network": {
+          "display": "Sora",
+          "text": "Inter",
+          "mono": "Fira Code"
+        }
+      },
+      "palette": {
+        "temperature": "duo",
+        "recipe": "A near-black violet base (hue 285 to 295, chroma 0.03 to 0.05); one violet-magenta glow pool (hue 305) behind the hero and one cyan-teal accent (hue 195) for positive movement and the primary action; negative movement uses a warm red-pink with a minus sign and a word, never colour alone; cards are translucent over the glow with a hairline",
+        "lightness": "base L 0.13, card L 0.20 at 70 percent alpha, glow centre L 0.45, text L 0.94, cyan accent L 0.82"
+      },
+      "devices": [
+        "glass-panel-layers",
+        "glow-spotlight",
+        "chip-labels"
+      ],
+      "imagery": "no photography: coin or asset marks are supplied SVGs, the hero is a chart or balance, and any illustration is a flat abstract object; no invented prices, show real feeds or labelled sample data",
+      "motion": "the live price flashes its row for 400ms on change then returns to rest; the glow is static; chart lines draw once in 600ms on first view; reduced motion shows final state and replaces the flash with an arrow icon",
+      "density": "dense",
+      "domain_affinity": [
+        "kripto",
+        "crypto",
+        "blockchain",
+        "web3",
+        "nft",
+        "trading",
+        "exchange",
+        "wallet",
+        "dompet digital",
+        "aset digital",
+        "defi",
+        "investasi",
+        "saham"
+      ],
+      "not_with": [
+        "konsol-kaca",
+        "panggung-hitam"
+      ]
+    },
+    {
+      "id": "jelajah-kaca",
+      "name": "Jelajah kaca",
+      "topology": "immersive-photo",
+      "ground": "white-clinical",
+      "register": "showcase",
+      "register_notes": "Real photography is the depth: full-bleed images under small glass pills and one scrim at 40 percent; at most two blurred pills at once with an opaque fallback; panels are flat white, with no gradients or glow.",
+      "type": {
+        "system": "Georgia, 'Times New Roman', serif for destination and property names; system-ui, 'Segoe UI', sans-serif for pills and details; tabular-nums on prices and dates",
+        "network": {
+          "display": "Fraunces",
+          "text": "Hanken Grotesk",
+          "mono": "IBM Plex Mono"
+        }
+      },
+      "palette": {
+        "temperature": "warm",
+        "recipe": "A clean white page (chroma under 0.005) under full-bleed photography; one warm sand-terracotta accent (hue 45, chroma 0.12) for price, availability and the primary action; glass pills are white at 14 to 20 percent alpha with a hairline over photos and solid white elsewhere; text over photos sits on a scrim, never raw",
+        "lightness": "page L 0.99, ink L 0.18, accent L 0.52, scrim black at 35 to 45 percent alpha, pill text L 0.98"
+      },
+      "devices": [
+        "cropped-photo-slot",
+        "chip-labels"
+      ],
+      "imagery": "owner-supplied photography of the real place or property in named slots (hero-lokasi 16:9, 1920px wide, galeri-kamar 4:3); each slot lists subject, time of day and focal point; placeholders are flat plates with the shot brief; no stock destinations and no invented reviews",
+      "motion": "a 500ms opacity crossfade between hero photos, auto-advance off by default; pills respond in 120ms; reduced motion removes the crossfade and shows the first photo",
+      "density": "airy",
+      "domain_affinity": [
+        "travel",
+        "wisata",
+        "paket tour",
+        "destinasi",
+        "properti",
+        "real estate",
+        "perumahan",
+        "apartemen",
+        "villa",
+        "penginapan",
+        "interior",
+        "arsitektur",
+        "hotel"
+      ],
+      "not_with": [
+        "galeri-kliping"
+      ]
+    }
+  ]
+}

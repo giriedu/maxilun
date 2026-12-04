@@ -1,15 +1,15 @@
 /**
  * Maxilun Craft Primitives — Agency & Studio-Grade Micro-Interactions
  * Origin: skills/maxilun-craft/references/studio-craft-engine.md
- * Standards: Awwwards SOTD / Developer Award / WCAG AA/AAA
+ * Standards: WCAG 2.2 AA (>= 4.5:1 text, >= 3:1 UI; >= 7:1 sustained reading target)
  */
 
 /* ==========================================================================
    1. Global Text Selection & Measurement Invariants
    ========================================================================== */
 ::selection {
-  background: var(--color-accent-solid, oklch(0.28 0.04 250));
-  color: var(--color-accent-contrast, oklch(0.98 0.005 250));
+  background: var(--accent, oklch(0.28 0.04 250));
+  color: var(--accent-ink, oklch(0.98 0.005 250));
 }
 
 .tabular,
@@ -58,7 +58,7 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  border-radius: var(--radius-sm, 6px);
+  border-radius: var(--r, 6px);
   transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1),
               background-color 0.15s ease,
               border-color 0.15s ease;
@@ -83,7 +83,7 @@
    ========================================================================== */
 .craft-media-frame {
   overflow: hidden;
-  border-radius: var(--radius-md, 8px);
+  border-radius: var(--r-lg, var(--r, 8px));
   position: relative;
 }
 
@@ -92,40 +92,38 @@
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+  transition: transform var(--d-2, 0.24s) var(--ease-enter, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
-@media (hover: hover) {
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .craft-media-frame:hover img,
   .craft-media-frame:hover video {
-    transform: scale(1.04);
+    transform: scale(1.02);
   }
 }
 
 /* ==========================================================================
-   5. Progressive Scroll Blur Reveal (.craft-reveal)
-   Sleek entry: element rises 24px and unblurs as it enters viewport.
+   5. Progressive Scroll Reveal (.craft-reveal)
+   Dynamic will-change lifecycle: apply .is-entering only while animating.
    ========================================================================== */
 .craft-reveal {
   opacity: 0;
-  filter: blur(8px);
-  transform: translateY(24px);
-  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, filter, transform;
+  transform: translateY(16px);
+  transition: opacity var(--d-3, 0.28s) var(--ease-enter, cubic-bezier(0.16, 1, 0.3, 1)),
+              transform var(--d-3, 0.28s) var(--ease-enter, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.craft-reveal.is-entering {
+  will-change: opacity, transform;
 }
 
 .craft-reveal.is-revealed {
   opacity: 1;
-  filter: blur(0);
   transform: translateY(0);
 }
 
-/* Cleanup filter after transition finishes to conserve GPU memory */
+/* Cleanup GPU promotion after transition finishes */
 .craft-reveal.is-clean {
-  filter: none;
   will-change: auto;
 }
 
@@ -138,7 +136,7 @@
 }
 
 .hairline-border {
-  border: 1px solid var(--border-hairline, oklch(1 0 0 / 0.08));
+  border: 1px solid var(--line, oklch(1 0 0 / 0.08));
 }
 
 /* Strict prefers-reduced-motion safety: instant transitions, zero motion vertigo */

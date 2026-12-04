@@ -1,7 +1,10 @@
 # Maxilun Engineering Benchmarks & Verifiable Proof
 
-> **No Marketing Claims. Only Reproducible Artifacts.**  
-> This document demonstrates the concrete difference between **unconstrained AI output (Raw LLM)** and **Maxilun-governed output** across four real engineering domains, plus the measurable token efficiency of Maxilun v1.3.0's modular reference architecture.
+> **Read this first: what this document does and does not prove.**
+>
+> - **Proven by running code:** the size and file-count table in section 1 (recomputed from the repo), and the rule checks in section 3 (`scripts/test-suite.py`).
+> - **Not proven:** that a model using Maxilun produces better UI, copy, or code than the same model without it. The "Raw LLM" and "Maxilun" samples in section 2 and in `harness/benchmarks.py` were **written by hand** to illustrate the rules, then scored by Maxilun's own `PurityValidator`. A 100/100 there means "the sample written to satisfy the rules satisfies the rules". It is a contract demo, not a measurement of any model.
+> - **How to get a real measurement:** `python scripts/eval_runner.py --provider <name> --skill <skill> --judge` sends each skill's eval prompts to a live model with and without the skill and reports deterministic, judge, and ungraded results separately. No results from it are published here yet. When they are, they go in a new section with the model name, date, sample size, and raw output paths, including cases where Maxilun does not win.
 
 ---
 
@@ -15,19 +18,19 @@ Maxilun solves this by enforcing a **strict `≤ 300 line` ceiling on every `SKI
 
 | Specialist Skill | Active `SKILL.md` Size | On-Demand Bundled Corpus (`references/` & `scaffold/`) | What Loads Only When Needed |
 |---|---:|---|---|
-| `maxilun` (Orchestrator) | `254 lines` | `12 files` (`engines.md`, `discovery.md`, `purity-catalog.md`, `code-hygiene.md`, `surgical-discipline.md`, `routing.md`, +6) | Reversibility-gated triage, 4 engines detail, purity catalog, surgical discipline |
-| `maxilun-craft` | `263 lines` | **`132 files`** (`references/design-md/*.md` + `interface-engineering.md` + `component-mobile-patterns.md` + `brand-logo-guidelines.md`) | 100 real brand design analyses, mathematical radius/spacing tolerances, Hallmark themes, SVG logo & PDF guidelines |
-| `maxilun-architect` | `147 lines` | `5 files` (`api-distributed-patterns.md`, `migration-operations-playbook.md`, `architecture-think-protocol.md`, `data-ml-infra-patterns.md`, `index.md`) | Outbox/Saga, Strangler Fig, RLS Multi-Tenancy, DR RPO/RTO, Fitness Functions |
-| `maxilun-docsmith` | `107 lines` | `6 files` (`prd-rfc-specs.md`, `openapi-contracts.md`, `runbooks-adr.md`, `llms-txt-spec.md`, `business-reporting.md`, `index.md`) | Gherkin PRD/RFC templates, OpenAPI 3.1 + RFC 9457 `ProblemDetails`, production runbooks, `/llms.txt` |
-| `maxilun-scaffold` | `147 lines` | `5 files` (`prd-archetypes.md`, `doc-templates.md`, `context-maintenance-update.md`, `greenfield-templates.md`, `index.md`) | 5 domain archetypes (Fintech, B2B SaaS, DevTools, Commerce, Media) & 10 canonical `docs/` templates |
-| `maxilun-motion` | `151 lines` | `14 files` (`motion-components.md`, `choreography-styles.md`, `3d-scenes.md`, `visual-reference-workflow.md`, `ui-motion-recipes.md`, +9) | Analytical damped harmonic spring evaluator, 14 motion style signatures, 3D WebGL choreography, beat-grid math |
-| `maxilun-cinecode` | `113 lines` | `8 ref files` + **Full React/TS/FFmpeg `scaffold/`** | `<AbsoluteFill>`, `<Sequence>`, `<Spring>`, `interpolate`, headless frame capture, and studio video pipeline |
-| `maxilun-sentinel` | `150 lines` | `2 files` (`security-playbook.md`, `php2shell-advisory.md`) | 10 trust boundaries, 20+ security test patterns, Web Crypto/Argon2id/AES-256-GCM implementations |
-| `maxilun-knowledge-graph` | `165 lines` | `3 ref files` + **AST Scanners (`python`, `ts`, `generic`) + `cli.py` + `lens.html`** | Zero-dependency AST symbol indexer, `locate`/`diff` retrieval, & 3D WebGL / 2D Canvas visualizer |
+| `maxilun` (Orchestrator) | `144 lines` | `13 files` (`engines.md`, `discovery.md`, `purity-catalog.md`, `code-hygiene.md`, `surgical-discipline.md`, `routing.md`, +6) | Reversibility-gated triage, 4 engines detail, purity catalog, surgical discipline |
+| `maxilun-craft` | `257 lines` | **`167 files`** (`references/design-md/*.md` + `interface-engineering.md` + `component-mobile-patterns.md` + `brand-logo-guidelines.md`) | 100 real brand design analyses, mathematical radius/spacing tolerances, Hallmark themes, SVG logo & PDF guidelines |
+| `maxilun-architect` | `145 lines` | `5 files` (`api-distributed-patterns.md`, `migration-operations-playbook.md`, `architecture-think-protocol.md`, `data-ml-infra-patterns.md`, `index.md`) | Outbox/Saga, Strangler Fig, RLS Multi-Tenancy, DR RPO/RTO, Fitness Functions |
+| `maxilun-docsmith` | `106 lines` | `7 files` (`prd-rfc-specs.md`, `openapi-contracts.md`, `runbooks-adr.md`, `llms-txt-spec.md`, `business-reporting.md`, `index.md`) | Gherkin PRD/RFC templates, OpenAPI 3.1 + RFC 9457 `ProblemDetails`, production runbooks, `/llms.txt` |
+| `maxilun-scaffold` | `145 lines` | `5 files` (`prd-archetypes.md`, `doc-templates.md`, `context-maintenance-update.md`, `greenfield-templates.md`, `index.md`) | 5 domain archetypes (Fintech, B2B SaaS, DevTools, Commerce, Media) & 10 canonical `docs/` templates |
+| `maxilun-motion` | `154 lines` | `18 files` (`motion-components.md`, `choreography-styles.md`, `3d-scenes.md`, `visual-reference-workflow.md`, `ui-motion-recipes.md`, +9) | Analytical damped harmonic spring evaluator, 14 motion style signatures, 3D WebGL choreography, beat-grid math |
+| `maxilun-cinecode` | `116 lines` | `11 ref files` + `scripts/` + `examples/` | `<AbsoluteFill>`, `<Sequence>`, `<Spring>`, `interpolate`, headless frame capture, and studio video pipeline |
+| `maxilun-sentinel` | `149 lines` | `3 files` (`security-playbook.md`, `php2shell-advisory.md`) | 10 trust boundaries, 20+ security test patterns, Web Crypto/Argon2id/AES-256-GCM implementations |
+| `maxilun-knowledge-graph` | `163 lines` | `3 ref files` + **AST Scanners (`python`, `ts`, `generic`) + `cli.py` + `lens.html`** | Zero-dependency AST symbol indexer, `locate`/`diff` retrieval, & 3D WebGL / 2D Canvas visualizer |
 
 ---
 
-## 2. Side-by-Side Output Proof: Raw LLM vs. Maxilun
+## 2. Illustrative Contrast: Hand-Written Raw vs. Rule-Conforming Samples (not model output)
 
 ### Case A: Fintech Dashboard UI (`maxilun-craft` + `maxilun-content`)
 
@@ -108,9 +111,9 @@ Every commit and pull request in Maxilun is gated by `python scripts/test-suite.
 cd maxilun
 python scripts/test-suite.py
 ```
-1. **27-Skill Schema & Version Lock**: Verifies frontmatter, semantic version parity (`1.3.0`), and license across all 27 skills.
-2. **Byte-for-Byte `CORE-RULES` Drift Detection**: Guarantees the 4 quality engines are identical in all 27 skills.
-3. **Reference Path Resolution**: Parses every `` `references/*.md` `` and `` `../maxilun-*/references/*.md` `` token in all 27 skills and verifies the target file exists on disk.
+1. **27-Skill Schema & Version Lock**: Verifies frontmatter, semantic version parity (`1.3.0`), and license across all 28 skills.
+2. **Byte-for-Byte `CORE-RULES` Drift Detection**: Guarantees the 4 quality engines are identical in all 28 skills.
+3. **Reference Path Resolution**: Parses every `` `references/*.md` `` and `` `../maxilun-*/references/*.md` `` token in all 28 skills and verifies the target file exists on disk.
 4. **Cognitive Load & Zero-Ceremony Gate**: Enforces strict `≤ 300 lines` ceiling, sequential `1..N` spine order, and zero ceremonial HUD banners or self-checked `- [ ]` gates on every `SKILL.md`.
 5. **Security Scanner Compliance (`skills.sh`)**: Blocks any `curl/wget | sh/bash/python/node` pipe-to-interpreter pattern across all markdown files.
 6. **Functional AST Knowledge Graph Test**: Executes real Python and TypeScript AST parsing, relative import resolution, and call-graph construction in an isolated temp environment.

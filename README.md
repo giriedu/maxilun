@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="assets/banner.svg" alt="Maxilun — 27 Skills · 21 Autonomous Agents · Shared Agent Bus · Knowledge Graph MCP · Purity Gate" width="100%">
+<img src="assets/banner.svg" alt="Maxilun — 28 Skills · 21 Autonomous Agents · Shared Agent Bus · Knowledge Graph MCP · Purity Gate" width="100%">
 
 <br/>
 
@@ -12,7 +12,7 @@
 [![Agents](https://img.shields.io/badge/agents-21_autonomous-3b82f6?style=flat-square)](docs/AGENTS.md)
 [![License](https://img.shields.io/badge/license-Free_to_Use-22c55e?style=flat-square)](LICENSE)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub_Sponsors-ea4aaa?style=flat-square)](https://github.com/sponsors/giriedu)
-[![Platform](https://img.shields.io/badge/runs_on-Claude_·_Cursor_·_Codex_·_Antigravity_·_Zed_·_Termul-white?style=flat-square)](#platform-support)
+[![Platform](https://img.shields.io/badge/runs_on-Claude_·_Cursor_·_Codex_·_Antigravity_·_Zed_·_Troupe-white?style=flat-square)](#platform-support)
 [![skills.sh](https://skills.sh/b/giriedu/maxilun?style=flat-square)](https://skills.sh/giriedu/maxilun)
 
 <br/>
@@ -23,7 +23,7 @@
 
 ---
 
-**Maxilun** is an ecosystem of 27 AI skills for software engineering teams: one orchestrator and 26 specialists. Every skill carries the same **Core Rules** block, so the four quality engines travel with the skill instead of living in a separate folder. The orchestrator enforces reversibility-gated decision triage (act from repository evidence first; clarify only irreversible decisions), single-owner routing cohesion, wave coordination when genuinely multi-domain, and real execution proof without ceremonial HUD banners. Deeper material (engine detail, purity catalog, code hygiene, surgical engineering discipline, discovery, and reference corpora) lives in `references/` inside each skill and is loaded only when needed.
+**Maxilun** is an ecosystem of 28 AI skills for software engineering teams: one orchestrator and 27 specialists. Every skill carries the same **Core Rules** block, so the four quality engines travel with the skill instead of living in a separate folder. The orchestrator enforces reversibility-gated decision triage (act from repository evidence first; clarify only irreversible decisions), single-owner routing cohesion, wave coordination when genuinely multi-domain, and real execution proof without ceremonial HUD banners. Deeper material (engine detail, purity catalog, code hygiene, surgical engineering discipline, discovery, and reference corpora) lives in `references/` inside each skill and is loaded only when needed.
 
 ## Two Ways to Use Maxilun
 
@@ -47,11 +47,11 @@ python harness/cli.py chat --provider openrouter  # Claude 3.5 Sonnet
 ```
 
 ### Option B: Install as Skill Pack into your AI Editor
-Install all 27 skills into Claude Code, Cursor, Codex, OpenCode, Zed, or Antigravity:
+Install all 28 skills into Claude Code, Cursor, Codex, OpenCode, Zed, or Antigravity:
 ```bash
 npx skills add giriedu/maxilun
 ```
-> Track and explore all 27 skills on [skills.sh/giriedu/maxilun](https://skills.sh/giriedu/maxilun).  
+> Track and explore all 28 skills on [skills.sh/giriedu/maxilun](https://skills.sh/giriedu/maxilun).  
 > **Non-interactive**: `npx skills add giriedu/maxilun -y` (add `-g` for global availability across projects).  
 > **Native Installers**: Use `./scripts/install.sh` (Linux/macOS) or `.\scripts\install.ps1` (Windows) — see [docs/INSTALL.md](docs/INSTALL.md).
 
@@ -59,7 +59,7 @@ npx skills add giriedu/maxilun
 
 ## Why Engineers Choose Maxilun (Proof, Not Promises)
 
-Most AI skill repositories are thin text wrappers that repeat generic advice (*"write clean code, make it modern"*). Maxilun is built as **verifiable engineering infrastructure** — see full side-by-side code and UI comparisons in [**docs/BENCHMARKS.md**](docs/BENCHMARKS.md):
+Most AI skill repositories are thin text wrappers that repeat generic advice (*"write clean code, make it modern"*). Maxilun is built as **verifiable engineering infrastructure** — see illustrative side-by-side samples (hand-written, not measured model output) and what is and is not proven in [**docs/BENCHMARKS.md**](docs/BENCHMARKS.md):
 
 <p align="center">
   <img src="assets/raw-vs-maxilun-proof.svg" alt="Raw Unconstrained AI vs Maxilun v1.3.0 Production Engineering" width="100%">
@@ -71,7 +71,7 @@ Most AI skill repositories are thin text wrappers that repeat generic advice (*"
 | **Blind Multi-File Edits** (reading 20 whole files into context and breaking callers) | **Executable AST Knowledge Graph & 3D WebGL Lens** in [`skills/maxilun-knowledge-graph/`](skills/maxilun-knowledge-graph/SKILL.md) (`cli.py` + Python/TS/Polyglot AST scanners returning exact `file:line` `defOf:` / `callsIn:` in `< 1s`) |
 | **Vulnerable Auth & Webhooks** (`!==` timing leaks, float currency drift, ad-hoc error JSON) | **Cryptographic & API Contract Playbooks** in [`maxilun-sentinel`](skills/maxilun-sentinel/references/security-playbook.md) & [`maxilun-docsmith`](skills/maxilun-docsmith/references/openapi-contracts.md) (`timingSafeEqual`, Argon2id, `BIGINT` minor units, OpenAPI 3.1 + RFC 9457 `application/problem+json`) |
 | **Stiff, Unreadable AI Videos** (CSS transition drift, tiny 14px fonts, 30-word paragraphs) | **5-Skill Programmatic Video Studio** in [`maxilun-cinecode`](skills/maxilun-cinecode/references/video-production-pipeline.md) + [`maxilun-motion`](skills/maxilun-motion/references/choreography-styles.md) (React frame compiler, analytical damped springs, 14 style signatures, 22 hooks, FFmpeg `yuv420p`) |
-| **Context Window Bloat & Prompt Ceremony** (2,000-line prompt files, emoji status banners, and single-template SaaS clones) | **Strict `≤ 300 Line` Cognitive Ceiling** across all 27 `SKILL.md` files, `/maxilun terse` ultra-compact mode, `OutputCompressor`, and zero self-checked HUD theater — verified on every commit by [`scripts/test-suite.py`](scripts/test-suite.py) |
+| **Context Window Bloat & Prompt Ceremony** (2,000-line prompt files, emoji status banners, and single-template SaaS clones) | **Strict `≤ 300 Line` Cognitive Ceiling** across all 28 `SKILL.md` files, `/maxilun terse` ultra-compact mode, `OutputCompressor`, and zero self-checked HUD theater — verified on every commit by [`scripts/test-suite.py`](scripts/test-suite.py) |
 
 ---
 
@@ -112,7 +112,7 @@ flowchart LR
 
 ---
 
-## 27 Skills: 1 Orchestrator + 26 Specialists
+## 28 Skills: 1 Orchestrator + 27 Specialists
 
 Structured by real-world software engineering lifecycle — from foundational architecture to production delivery:
 
@@ -145,12 +145,13 @@ Structured by real-world software engineering lifecycle — from foundational ar
 | 25 | `maxilun-hunt` | Offensive Vulnerability Audit — adversarial attack scenarios, IDOR/BOLA, SSRF, 7-Question Gate proof triage, reproducible PoC bundles | `/maxilun-hunt`, `/msal-hunt` |
 | 26 | `maxilun-n8n` | Workflow Automation & Event Integration — n8n v1 schema workflows, safe expressions, HMAC SHA-256 webhooks, JS/Python code nodes, AI Agent nodes | `/maxilun-n8n`, `/msal-n8n` |
 | 27 | `maxilun-figcraft` | Live Vector Canvas Engineering — FigCraft desktop MCP (`--attach 7979`), partitioned multi-agent batch mutations, Auto Layout precision | `/maxilun-figcraft`, `/msal-figcraft` |
+| 28 | `maxilun-100x` | Verified Prototype Runner — thin wrapper over the vendored 100x suite (`vendor/100x/`): brief to reviewed, evidence-reported prototype with block-level verification | `/maxilun-100x`, `/100x` |
 
 ---
 
 ## Four Always-On Quality Engines
 
-Embedded in all 27 skills as an identical `CORE-RULES` block, verified by CI:
+Embedded in all 28 skills as an identical `CORE-RULES` block, verified by CI:
 | Engine | Core Responsibility |
 |---|---|
 | **Focus & Agency Engine** | Repo-first execution, reversibility-gated clarification (max 1 batched turn for irreversible choices), max 3 active workstreams, zero HUD/checkbox theater |
@@ -186,12 +187,12 @@ Use `maxilun-knowledge-graph` for structural or multi-file code changes when its
 
 ## Maxilun Engineering Harness
 
-Maxilun ships with a complete built-in autonomous agent runtime, AST security inspector, and empirical benchmark suite in `harness/` (100% zero-dependency Python stdlib):
+Maxilun ships with a complete built-in autonomous agent runtime, AST security inspector, and a rule-contract demo suite in `harness/` (100% zero-dependency Python stdlib):
 
 ```bash
-# Inspect all 27 ecosystem skills (1 orchestrator + 26 specialists) and 21 autonomous agents:
+# Inspect all 28 ecosystem skills (1 orchestrator + 27 specialists) and 21 autonomous agents:
 python harness/cli.py skills
-# Run empirical benchmark suite (+55% quality improvement over Raw AI):
+# Run the rule-contract demo (hand-written samples scored by Maxilun's own validator; not a model benchmark):
 python harness/cli.py bench --view
 
 # Verify code with AST inspection & in-memory SQLite sandbox:
@@ -215,7 +216,7 @@ From the terminal:
 python -m harness.cli meeting "<agenda>" --with architect,coder-backend
 ```
 
-On OMP/Termul, the agents install to `~/.omp/agent/agents`.
+On OMP/Troupe, the agents install to `~/.omp/agent/agents`.
 
 ---
 
@@ -228,7 +229,7 @@ On OMP/Termul, the agents install to `~/.omp/agent/agents`.
 | Cursor | ✅ Full Native Support | `.cursor/skills/` |
 | OpenCode / Codex | ✅ Full Native Support | `.config/opencode/` & `.codex/` |
 | Zed Editor | ✅ Full Native Support | `.agents/skills/` (`npx skills add -a zed`) |
-| Termul (`termul.dev`) | ✅ Full Native Support | Workspace terminal manager for AI agents |
+| Troupe ([usetroupe.dev](https://usetroupe.dev/)) | ✅ Full Native Support | Workspace terminal manager for AI agents |
 
 ---
 
@@ -237,17 +238,16 @@ On OMP/Termul, the agents install to `~/.omp/agent/agents`.
 | Guide | Description |
 |---|---|
 | [docs/INSTALL.md](docs/INSTALL.md) | Comprehensive installation guides, one-line scripts & verification |
-| [docs/SKILLS.md](docs/SKILLS.md) | Triggers, capabilities, and parameters for all 27 skills |
+| [docs/SKILLS.md](docs/SKILLS.md) | Triggers, capabilities, and parameters for all 28 skills |
 | [docs/AGENTS.md](docs/AGENTS.md) | 21 autonomous agents (1 orchestrator + 20 specialists), tool permissions & subagent protocols |
 | [docs/ENGINES.md](docs/ENGINES.md) | Four Always-On Engines and three Operating Protocols |
 | [docs/EXAMPLES.md](docs/EXAMPLES.md) | Real-world engineering scenarios & multi-specialist Wave Patterns |
 | [docs/SKILL-CONTRACTS.md](docs/SKILL-CONTRACTS.md) | Ownership, standalone behavior, inputs, outputs, and handoffs for every skill |
-| [docs/BENCHMARKS.md](docs/BENCHMARKS.md) | Side-by-side Raw LLM vs. Maxilun code/UI/video proofs & token efficiency metrics |
+| [docs/BENCHMARKS.md](docs/BENCHMARKS.md) | Skill size/file counts (recomputed), illustrative hand-written Raw vs. rule-conforming samples, and how to run the live eval (`scripts/eval_runner.py`) |
 | [docs/HARNESS.md](docs/HARNESS.md) | Automated evaluation, Purity Gate verification, and benchmark CLI harness |
 | [docs/ROUTING-MATRIX.md](docs/ROUTING-MATRIX.md) | Primary-owner routing and trigger collision boundaries |
 | [docs/PURITY-GATE.md](docs/PURITY-GATE.md) | Distribution-safe Purity Gate and evidence delivery rules |
 | [docs/RELEASE.md](docs/RELEASE.md) | Automated GitHub Releases, tag dispatch, and versioning protocols |
-| [CREDITS.md](CREDITS.md) | Open source design attributions & MIT compatibility receipts |
 | [CHANGELOG.md](CHANGELOG.md) | Semantic version release history |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution standards, test-suite validation, and code hygiene |
 
@@ -255,9 +255,9 @@ On OMP/Termul, the agents install to `~/.omp/agent/agents`.
 
 ## About Releases
 
-Maxilun follows [Semantic Versioning](https://semver.org/) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every release is validated against all 27 skills, 21 autonomous agents, Knowledge Graph scanners, UI Purity Linter, and harness integration tests via `python scripts/test-suite.py`.
+Maxilun follows [Semantic Versioning](https://semver.org/) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every release is validated against all 28 skills, 21 autonomous agents, Knowledge Graph scanners, UI Purity Linter, and harness integration tests via `python scripts/test-suite.py`.
 
-- **Latest Stable**: `v1.3.0` — see [CHANGELOG.md](CHANGELOG.md) for full release notes and `[Unreleased]` additions (`27` skills, `21` autonomous agents, Shared Agent Bus, `maxilun-kg` MCP, `OutputCompressor`, `/maxilun terse`, `icon_lookup.py`, `maxilun-n8n`, `maxilun-figcraft`, and component ecosystem vault).
+- **Latest Stable**: `v1.3.0` — see [CHANGELOG.md](CHANGELOG.md) for full release notes and `[Unreleased]` additions (`28` skills, `21` autonomous agents, Shared Agent Bus, `maxilun-kg` MCP, `OutputCompressor`, `/maxilun terse`, `icon_lookup.py`, `maxilun-n8n`, `maxilun-figcraft`, and component ecosystem vault).
 - **Release Pipeline**: See [docs/RELEASE.md](docs/RELEASE.md) and [GitHub Releases](https://github.com/giriedu/maxilun/releases).
 
 ---

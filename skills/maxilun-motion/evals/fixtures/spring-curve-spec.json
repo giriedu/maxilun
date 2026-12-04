@@ -1,0 +1,8 @@
+{
+  "token": "drawer-sheet",
+  "stiffness": 260,
+  "damping": 24,
+  "mass": 1,
+  "samples": 32
+}
+

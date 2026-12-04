@@ -1,6 +1,6 @@
 # Bento Dashboard Recipes: Production Asymmetric Grid Standards
 
-Operational blueprint for `maxilun-craft`, `maxilun-frontend`, and `maxilun-ui-designer`. Replaces generic AI dashboard slop (the symmetrical 4/5-card KPI strip `LAY-017`, the white-box admin monoculture `LAY-014`, and decorative pill badge proliferation `CMP-022`) with battle-tested, high-craft Asymmetric Bento Grids.
+Operational blueprint for `maxilun-craft`, `maxilun-frontend`, and `maxilun-ui-designer`. Replaces generic AI dashboard slop (the symmetrical 4/5-card KPI strip `LAY-017`, the white-box admin monoculture `LAY-014`, and decorative pill badge proliferation `CMP-022`). Bento is one topology among several (ledger, master-detail, one dominant region); the Brief chooses, and `references/craft-layers.md` 4.1 wins over this file. Section 3b is the light operator ledger for back-office use.
 
 ---
 
@@ -23,18 +23,21 @@ Operational blueprint for `maxilun-craft`, `maxilun-frontend`, and `maxilun-ui-d
 ```
 
 ### The 5 Structural Invariants
-1. **Asymmetric 8:4 or 7:5 Ratio**: Never slice the top row into 4 or 5 identical cards (`grid-cols-4` or `grid-cols-5`). The primary metric/trend receives a dominant 8-column Spotlight anchor with real visual data (AreaChart/BarChart).
+1. **Asymmetric 8:4 or 7:5 Ratio** (when bento is the chosen topology): Never slice the top row into 4 or 5 identical cards (`grid-cols-4` or `grid-cols-5`). The primary metric/trend receives a dominant 8-column Spotlight anchor with real visual data (AreaChart/BarChart).
 2. **Zero Decorative Pill Proliferation (`CMP-022`)**: Ban scattering 10+ `rounded-full` pills across the viewport (`[LIVE]`, `[HOST]`, `[AI]`, `[VALID]`). Status is conveyed by plain monochrome typography or a single `w-1.5 h-1.5` green/amber dot with text label.
 3. **Deep Surface Hierarchy (Anti-White Box `LAY-014`)**: Do not dump white `#ffffff` boxes on `#f8fafc`. Use a calibrated 3-step surface ramp (`bg-surface-base`, `bg-surface-elevated`, `bg-surface-subtle`) with `1px` neutral hairline borders (`oklch(0 0 0 / 0.08)` or `oklch(1 0 0 / 0.08)`).
-4. **Tabular Numerals & Monospace Metadata**: Every metric, percentage, score, and timestamp must carry `tabular-nums font-mono` to prevent layout shaking during live stream updates.
+4. **Tabular Numerals**: Every metric, percentage, score and timestamp carries `font-variant-numeric: tabular-nums` to prevent layout shake. A monospace face is a choice of the developer-tool register (section 2); in other registers keep the UI family and use tabular figures only, mono for IDs at most.
 5. **No Card Inside a Card**: Use spatial rhythm ($2\times$ spacing) and subtle border dividers instead of nesting card containers.
 
 ---
 
-## 2. Complete React + Tailwind Component Recipe
+## 2. Complete React + Tailwind Component Recipe (developer-tool register only)
+
+> **Register: developer-tool only.** This dark, all-mono example, including its cursor-following accent glow (the `radial-gradient` spotlight on the hero cell, an exception to the no-glow rule in `references/craft-layers.md` 4.4 that holds only in this register), fits developer tools, ops consoles and exam-proctoring consoles for technical operators. It is not the default for school, office, clinic or public-service products; for those start from section 3b or section 3. Mono on every number and timestamp belongs to this register, not to other themes. Its sample names and counts are placeholders (`contoh`).
+
 
 ```tsx
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 // Types
 interface ActivityItem {
@@ -57,8 +60,8 @@ interface MetricSummary {
 export function EduCoreDashboardView() {
   const [selectedRange, setSelectedRange] = useState<'today' | '7d' | '30d'>('7d');
   const [expandedRow, setExpandedRow] = useState<string | null>('SES-9482');
-  const [holdProgress, setHoldProgress] = useState<number>(0);
-  const [spotlight, setSpotlight] = useState({ x: 300, y: 120, active: false });
+  const spotlightRectRef = useRef<DOMRect | null>(null);
+  const rafRef = useRef<number | null>(null);
 
   const ranges: ('today' | '7d' | '30d')[] = ['today', '7d', '30d'];
   const activeRangeIdx = ranges.indexOf(selectedRange);
@@ -85,8 +88,8 @@ export function EduCoreDashboardView() {
       <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-stone-800">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs font-mono uppercase tracking-wider text-stone-400">SMA Negeri 1 EduCore Jakarta &bull; Node ID: CBT-JKT-01</span>
+            <span className="w-2 h-2 rounded-full bg-[var(--ok,#10b981)]" />
+            <span className="text-xs font-mono tracking-[0.03em] text-[var(--text-3,#a8a29e)]">SMA Negeri 1 EduCore Jakarta &bull; Node ID: CBT-JKT-01</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-stone-100 mt-1 text-balance">
             Pusat Kendali Asesmen & Administrasi
@@ -141,27 +144,43 @@ export function EduCoreDashboardView() {
       {/* 2. THE ASYMMETRIC BENTO GRID */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
-        {/* === CARD 1: THE SPOTLIGHT HERO (8 cols) with Specular Spotlight (ui-motion-recipes.md §4) === */}
+        {/* === CARD 1: THE SPOTLIGHT HERO (8 cols) with Zero-Rerender Pointer Var Spotlight === */}
         <section
-          onMouseMove={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect();
-            setSpotlight({ x: e.clientX - rect.left, y: e.clientY - rect.top, active: true });
+          onPointerEnter={(e) => {
+            if (e.pointerType !== 'mouse') return;
+            spotlightRectRef.current = e.currentTarget.getBoundingClientRect();
+            e.currentTarget.style.setProperty('--spot-op', '1');
           }}
-          onMouseLeave={() => setSpotlight((s) => ({ ...s, active: false }))}
-          className="relative overflow-hidden lg:col-span-8 rounded-xl bg-stone-800/60 border border-stone-800 p-6 flex flex-col justify-between"
+          onPointerMove={(e) => {
+            if (e.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const el = e.currentTarget;
+            const rect = spotlightRectRef.current ?? el.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            if (rafRef.current) cancelAnimationFrame(rafRef.current);
+            rafRef.current = requestAnimationFrame(() => {
+              el.style.setProperty('--mx', `${x}px`);
+              el.style.setProperty('--my', `${y}px`);
+            });
+          }}
+          onPointerLeave={(e) => {
+            if (rafRef.current) cancelAnimationFrame(rafRef.current);
+            spotlightRectRef.current = null;
+            e.currentTarget.style.setProperty('--spot-op', '0');
+          }}
+          className="relative overflow-hidden lg:col-span-8 rounded-[var(--r-lg,12px)] bg-[var(--surface,#292524)] border border-[var(--line,#44403c)] p-6 flex flex-col justify-between"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 transition-opacity duration-200"
+            className="pointer-events-none absolute inset-0 opacity-[var(--spot-op,0)] transition-opacity duration-200 motion-reduce:transition-none"
             style={{
-              opacity: spotlight.active ? 1 : 0,
-              background: `radial-gradient(400px circle at ${spotlight.x}px ${spotlight.y}px, rgba(16, 185, 129, 0.08), transparent 70%)`,
+              background: 'radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklch, var(--accent, #10b981) 12%, transparent), transparent 70%)',
             }}
           />
           <div>
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-xs font-mono uppercase text-stone-400">Throughput Ujian Real-Time</span>
+                <span className="text-xs font-mono text-[var(--text-3,#a8a29e)]">Throughput Ujian Real-Time</span>
                 <div className="flex items-baseline gap-3 mt-1">
                   <span className="text-4xl font-semibold font-mono tabular-nums text-stone-100">8,429</span>
                   <span className="text-xs font-mono text-emerald-400 font-medium">+14.2% dibanding sesi kemarin</span>
@@ -352,14 +371,14 @@ When designing light-theme dashboards for school administration, health clinics,
 
 ```html
 <!-- Light-Theme Swiss Technical Ledger Shell -->
-<div class="w-full bg-[#fcfbf9] text-[#1c1917] p-8 font-sans">
+<div class="w-full bg-[var(--bg,#fcfbf9)] text-[var(--text,#1c1917)] p-8 font-sans">
   <!-- Masthead -->
-  <header class="flex justify-between items-baseline border-b border-[#e7e5e4] pb-4 mb-8">
+  <header class="flex justify-between items-baseline border-b border-[var(--line,#e7e5e4)] pb-4 mb-8">
     <div>
-      <span class="text-xs font-mono uppercase tracking-widest text-[#78716c]">Arsip & Evaluasi Asesmen</span>
-      <h1 class="text-2xl font-serif text-[#1c1917] text-balance mt-1">SMA Negeri 1 EduCore Jakarta</h1>
+      <span class="text-xs font-mono tracking-[0.04em] text-[var(--text-3,#78716c)]">Arsip & Evaluasi Asesmen</span>
+      <h1 class="text-2xl font-serif text-[var(--text,#1c1917)] text-balance mt-1">SMA Negeri 1 EduCore Jakarta</h1>
     </div>
-    <div class="text-xs font-mono tabular-nums text-[#78716c]">
+    <div class="text-xs font-mono tabular-nums text-[var(--text-3,#78716c)]">
       2024/2025 &bull; Semester Genap
     </div>
   </header>
@@ -399,8 +418,8 @@ When designing light-theme dashboards for school administration, health clinics,
     </div>
 
     <!-- Asymmetric Rail -->
-    <div class="col-span-12 lg:col-span-4 border border-[#e7e5e4] bg-[#fafaf9] rounded-lg p-6">
-      <h3 class="text-xs font-mono uppercase tracking-wider text-[#78716c] text-balance">Antrean Pengawas Aktif</h3>
+    <div class="col-span-12 lg:col-span-4 border border-[var(--line,#e7e5e4)] bg-[var(--surface,#fafaf9)] rounded-[var(--r,8px)] p-6">
+      <h3 class="text-xs font-mono tracking-[0.03em] text-[var(--text-3,#78716c)] text-balance">Antrean Pengawas Aktif</h3>
       <!-- Rail List -->
       <ul class="divide-y divide-[#e7e5e4] mt-4 text-xs">
         <li class="py-3 flex justify-between">
@@ -419,10 +438,70 @@ When designing light-theme dashboards for school administration, health clinics,
 
 ---
 
-## 4. Mechanical Review Checklist for Dashboards
-- [ ] Are KPI metrics presented in an asymmetric grid ($8:4$ or $7:5$) rather than a symmetrical $4/5$ card strip?
-- [ ] Is there an AreaChart, BarChart, or Operational Table taking up the primary Spotlight area?
-- [ ] Are all numbers, timestamps, and percentages formatted with `tabular-nums`?
-- [ ] Are decorative pill badges (`rounded-full`) restricted to $\le 2$ functional status tags per screen?
-- [ ] Is the masthead free of fake breadcrumbs (`HDR-001`) and floating pill tagline capsules (`CMP-015`)?
+## 3b. Light Operator Ledger (school and office back-office)
+
+For registrars, bendahara, TU staff and wali kelas who sit in front of the screen for hours on an ordinary PC or phone. No glow, no mono-everywhere, no dark theme by default: a dense table is the lead region and one summary band states what needs attention. Fonts come from the Brief's Delivery line; offline means the system stack shown here. All values come from the `:root` token block (`references/tokens.md`); the hex fallbacks exist only so the fragment renders standalone. Data below is sample (`contoh`), replace it with the real schema.
+
+```html
+<!-- Light operator ledger: summary band + dense table, no glow, no cards -->
+<div style="background:var(--bg,#faf9f6);color:var(--text,#24211d);font-family:var(--font-ui,system-ui,'Segoe UI',Roboto,sans-serif);padding:var(--s-6,24px)">
+  <header style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line,#ddd8d0);padding-bottom:var(--s-3,12px)">
+    <h1 style="font-size:var(--t-xl,24px);margin:0">Pembayaran SPP, kelas X-B</h1>
+    <span style="font-size:var(--t-sm,13px);color:var(--text-2,#5a554d)">Data contoh</span>
+  </header>
+
+  <!-- One summary band: three facts in a row of text, not three cards -->
+  <p style="margin:var(--s-4,16px) 0;font-size:var(--t-md,16px);display:flex;gap:var(--s-8,32px);flex-wrap:wrap">
+    <span><strong style="font-size:var(--text-display,32px);font-variant-numeric:tabular-nums">7</strong> siswa belum lunas</span>
+    <span style="color:var(--text-2,#5a554d)">Rp 3.150.000 tertunggak</span>
+    <span style="color:var(--text-2,#5a554d)">Jatuh tempo terdekat 10 Des 2026</span>
+  </p>
+
+  <table style="width:100%;border-collapse:collapse;font-size:var(--t-sm,14px)">
+    <caption style="text-align:left;color:var(--text-2,#5a554d);padding-bottom:var(--s-2,8px)">7 dari 36 siswa</caption>
+    <thead>
+      <tr style="background:var(--sunken,#f1efea);text-align:left">
+        <th scope="col" style="padding:var(--s-2,8px)">Nama</th>
+        <th scope="col" style="padding:var(--s-2,8px)">NISN</th>
+        <th scope="col" style="padding:var(--s-2,8px);text-align:right">Tunggakan</th>
+        <th scope="col" style="padding:var(--s-2,8px)">Status</th>
+        <th scope="col" style="padding:var(--s-2,8px)"><span class="sr-only">Tindakan</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-top:1px solid var(--line,#ddd8d0)">
+        <td style="padding:var(--s-2,8px)">Ayu Lestari</td>
+        <td style="padding:var(--s-2,8px);font-variant-numeric:tabular-nums">0081234567</td>
+        <td style="padding:var(--s-2,8px);text-align:right;font-variant-numeric:tabular-nums">450.000</td>
+        <td style="padding:var(--s-2,8px)">Terlambat 2 bulan</td>
+        <td style="padding:var(--s-2,8px)"><a href="/pembayaran/catat?nisn=0081234567">Catat pembayaran</a></td>
+      </tr>
+      <tr style="border-top:1px solid var(--line,#ddd8d0)">
+        <td style="padding:var(--s-2,8px)">Bima Pratama</td>
+        <td style="padding:var(--s-2,8px);font-variant-numeric:tabular-nums">0081234890</td>
+        <td style="padding:var(--s-2,8px);text-align:right;font-variant-numeric:tabular-nums">450.000</td>
+        <td style="padding:var(--s-2,8px)">Terlambat 1 bulan</td>
+        <td style="padding:var(--s-2,8px)"><a href="/pembayaran/catat?nisn=0081234890">Catat pembayaran</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+Rules for this variant: no period control (one period shown; add one only when the data spans two or more); one row separator style; the summary band is text with one Spotlight number, not tiles; the table gets its own loading skeleton, filtered-empty and error states; on a 360px phone each row stacks into a block of name, amount and action (`references/patterns.md`, Data table).
+
+---
+
+## 4. Dashboard Verification Gates (Evidence-Gated)
+
+Every check below requires tool or browser probe output (`[CONFIRMED]` or `[UNVERIFIED]`), not manual assertion:
+
+| Gate | Requirement | Verification |
+|---|---|---|
+| Asymmetric Anchor (bento only) | When the Brief chose a bento topology: primary KPI/chart card anchored in `8:4` or `7:5` rather than a symmetrical `grid-cols-4`/`5` strip (`LAY-017`). Other topologies (ledger, master-detail) are checked against their own anchor | DOM grid template inspection + `render.py` desktop screenshot |
+| Visual Anchor & Ledger | Real SVG AreaChart/BarChart or Operational Table occupies the Spotlight region | SVG geometry + non-empty child elements check |
+| Tabular Numerals | All metrics, timestamps, and percentages apply `font-variant-numeric: tabular-nums` | Computed style / class audit |
+| Pill Restraint | Max 2 `rounded-full` functional status indicators per viewport (`CMP-022`) | `slopscan` / DOM pill count |
+| Masthead Purity | Zero fake breadcrumbs (`HDR-001`) and zero bulleted pill taglines (`CMP-015`) | DOM inspection + `ui-purity-linter` |
+| 6-State Completeness | Every dynamic region (not every page) implements idle, loading skeleton, populated, empty + CTA, pending/mutating and error + recovery; a static region needs only the states its interactive parts have | State fixture render check per region |
 

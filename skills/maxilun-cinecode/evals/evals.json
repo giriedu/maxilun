@@ -4,7 +4,10 @@
     {
       "id": 1,
       "prompt": "Buat komposisi Remotion React untuk video pengenalan produk durasi 30 detik (900 frame @ 30fps).",
-      "expected_output": "Composition definition with fps 30, durationInFrames 900, width 1920, height 1080; Sequence hierarchy; kinetic text.",
+      "files": [
+        "evals/fixtures/bad-composition.tsx"
+      ],
+      "expected_output": "Composition definition with fps 30, durationInFrames 900, width 1920, height 1080; Sequence hierarchy; deterministic useCurrentFrame() motion passing cinecode_check.py.",
       "assertions": [
         "defines Remotion Composition",
         "deterministic frame math",

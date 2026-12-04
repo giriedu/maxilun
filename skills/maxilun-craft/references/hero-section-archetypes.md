@@ -2,7 +2,6 @@
 
 > **Status**: Reference Document (Mandatory Load for Landing Page, First-Fold & UI Redesign)  
 > **Specialists**: `maxilun-craft`, `maxilun-motion`, & `maxilun-content`  
-> **Source Attribution**: Synthesized from First Fold architectures (`first-fold.pages.dev`) and Framer Motion React Orchestration (`sami12344/framer-motion`, see `CREDITS.md`)
 
 The First Fold (the viewport area visible without scrolling) dictates over 80% of landing page and portal engagement. Generic AI hero layouts—centered headline (`LAY-018`), floating `rounded-full` pill tagline capsule (`CMP-015`), gray subtext, and twin competing solid buttons (`LAY-010`)—fail the 3-second comprehension test. This guide binds every product domain to an asymmetric, interactive First-Fold Hero architecture.
 
@@ -41,7 +40,7 @@ Every project or redesign MUST declare and implement one of these 5 canonical ID
 ### `HERO-SAAS-02`: Asymmetric Command Workbench
 - **Target Domain**: B2B SaaS, Multi-Tenant Operations, HRIS, ERP, Project Workbenches.
 - **Visual Motif**: Asymmetric 12-column split (6 columns value proposition / 6 columns interactive dual-pane telemetry workbench) on an Obsidian or Technical Stone surface ramp.
-- **Interactive Centerpiece**: Interactive telemetry card with **Framer Motion `when: "beforeChildren"` staggered metrics**, bounded draggable inspector pod (`dragConstraints`), and live range switcher.
+- **Interactive Centerpiece**: Interactive telemetry card with **`motion/react` `LazyMotion` (`m.*`) `when: "beforeChildren"` staggered metrics**, bounded draggable inspector pod (`dragConstraints`, `domMax`), and live range switcher.
 
 ### `HERO-LEDGER-03`: High-Density Tabular Masthead
 - **Target Domain**: Administrative Portals, Financial Ledgers, Cashier / POS, Treasury, Public Sector Data.
@@ -96,7 +95,8 @@ const SESSIONS: Record<"pagi" | "siang" | "susulan", ExamSessionRow[]> = {
 export function EdTechAcademicLedgerHero() {
   const [activeTab, setActiveTab] = React.useState<"pagi" | "siang" | "susulan">("pagi");
   const [selectedCode, setSelectedCode] = React.useState<string>("CBT-MAT-12A");
-  const [spotlight, setSpotlight] = React.useState({ x: 240, y: 120, active: false });
+  const spotRectRef = React.useRef<DOMRect | null>(null);
+  const rafRef = React.useRef<number | null>(null);
 
   const tabs: { id: "pagi" | "siang" | "susulan"; label: string; time: string }[] = [
     { id: "pagi", label: "Sesi 01 Pagi", time: "07:30 WIB" },
@@ -170,24 +170,36 @@ export function EdTechAcademicLedgerHero() {
           {/* Right Column (6 cols): Living Interactive Academic Ledger Centerpiece */}
           <div className="lg:col-span-6">
             <div
-              onMouseMove={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                setSpotlight({
-                  x: e.clientX - rect.left,
-                  y: e.clientY - rect.top,
-                  active: true,
+              onPointerEnter={(e) => {
+                if (e.pointerType !== "mouse") return;
+                spotRectRef.current = e.currentTarget.getBoundingClientRect();
+                e.currentTarget.style.setProperty("--spot-op", "1");
+              }}
+              onPointerMove={(e) => {
+                if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                const el = e.currentTarget;
+                const rect = spotRectRef.current ?? el.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                if (rafRef.current) cancelAnimationFrame(rafRef.current);
+                rafRef.current = requestAnimationFrame(() => {
+                  el.style.setProperty("--mx", `${x}px`);
+                  el.style.setProperty("--my", `${y}px`);
                 });
               }}
-              onMouseLeave={() => setSpotlight((s) => ({ ...s, active: false }))}
-              className="relative overflow-hidden rounded-xl border border-stone-800 bg-stone-900/80 p-5"
+              onPointerLeave={(e) => {
+                if (rafRef.current) cancelAnimationFrame(rafRef.current);
+                spotRectRef.current = null;
+                e.currentTarget.style.setProperty("--spot-op", "0");
+              }}
+              className="relative overflow-hidden rounded-[var(--r-lg,12px)] border border-[var(--line)] bg-[var(--surface)] p-5"
             >
               {/* Specular Cursor Spotlight */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 transition-opacity duration-200"
+                className="pointer-events-none absolute inset-0 opacity-[var(--spot-op,0)] transition-opacity duration-200 motion-reduce:transition-none"
                 style={{
-                  opacity: spotlight.active ? 1 : 0,
-                  background: `radial-gradient(380px circle at ${spotlight.x}px ${spotlight.y}px, rgba(16, 185, 129, 0.08), transparent 70%)`,
+                  background: "radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklch, var(--accent) 12%, transparent), transparent 70%)",
                 }}
               />
 
@@ -291,15 +303,15 @@ export function EdTechAcademicLedgerHero() {
 
 ---
 
-## 4. Blueprint B (`HERO-SAAS-02`): Framer Motion Orchestrated Command Workbench Hero
+## 4. Blueprint B (`HERO-SAAS-02`): `motion/react` `LazyMotion` Orchestrated Command Workbench Hero
 
-Integrates the 6 Framer Motion mechanics synthesized from `sami12344/framer-motion` (`variants` with `when: "beforeChildren"` parent-child stagger, `custom={index}`, bounded `dragConstraints` on the interactive centerpiece pod, `layoutId` sliding mode switcher, and `useReducedMotion()` guard):
+Uses `LazyMotion` (`domMax` locally scoped for bounded drag) + `m.*` (`variants` with `when: "beforeChildren"` parent-child stagger, `custom={index}`, bounded `dragConstraints` on the interactive centerpiece pod, `layoutId` sliding mode switcher, and `useReducedMotion()` guard):
 
 ```tsx
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion, Variants } from "framer-motion";
+import { LazyMotion, domMax, m as motion, useReducedMotion, type Variants } from "motion/react";
 
 const heroContainerVariants: Variants = {
   hidden: { opacity: 0, y: 14 },
@@ -334,7 +346,8 @@ export function SaaSWorkbenchHero() {
   const [mode, setMode] = React.useState<"trace" | "latency" | "policy">("trace");
 
   return (
-    <section className="relative overflow-hidden pt-20 pb-20 md:pt-28 md:pb-24 bg-neutral-950 text-neutral-100 border-b border-neutral-800">
+    <LazyMotion features={domMax} strict>
+      <section className="relative overflow-hidden pt-20 pb-20 md:pt-28 md:pb-24 bg-[var(--bg,#0a0a0a)] text-[var(--text,#f5f5f5)] border-b border-[var(--line,#262626)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={heroContainerVariants}
@@ -443,6 +456,11 @@ export function SaaSWorkbenchHero() {
             </div>
           </motion.div>
         </motion.div>
+      </div>
+    </section>
+    </LazyMotion>
+  );
+}
       </div>
     </section>
   );

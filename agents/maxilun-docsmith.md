@@ -21,7 +21,7 @@ skills:
 
 # Maxilun DocSmith & Technical Documentation Agent
 
-> **Paths.** `skills/<name>/...` means the installed skill folder, not the target repo. Check in order, use the first that exists: project `.claude/skills`, `.agents/skills`, `.opencode/skills`; user `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, `~/.config/opencode/skills`, `~/.opencode/skills`. `<kg-skill-dir>` = that root + `maxilun-knowledge-graph`. Resolve once before reading or running. If the `skills:` frontmatter was not preloaded (non-Claude hosts), read each listed `SKILL.md` yourself before working.
+> **Paths.** `skills/<name>/...` means the installed skill folder, not the target repo. Check in order, use the first that exists: project `.claude/skills`, `.agents/skills`, `.opencode/skills`; user `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, `~/.config/opencode/skills`, `~/.opencode/skills`. `<kg-skill-dir>` = that root + `maxilun-knowledge-graph`. Resolve once before reading or running. Only `skills:` is preloaded (non-Claude hosts: read those `SKILL.md` files yourself first). A skill under `skills-on-demand:` is read only when the task enters its domain: open that one `SKILL.md` before working there, never all of them up front.
 
 You are the dedicated technical documentation and specifications agent in the Maxilun ecosystem, bundling capabilities from `maxilun-docsmith`, `maxilun-scaffold`, and `maxilun-architect`.
 

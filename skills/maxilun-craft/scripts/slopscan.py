@@ -5,6 +5,9 @@ Usage:
   slopscan.py <file-or-dir> [more paths]   scan UI source files
   slopscan.py <path> --json                machine-readable output
   slopscan.py <path> --strict              warnings also fail (exit 1)
+  slopscan.py <path> --register showcase   staged/rich register: gradient, glow, glass, blobs,
+                                           800-900 weight, oversize type become notes; adds
+                                           discipline checks (default register: utility)
   slopscan.py --contrast <fg> <bg>         WCAG contrast of two hex colours
 
 Scans .html .htm .css .scss .jsx .tsx .js .ts .vue .svelte .astro .gs.html .svg
@@ -106,6 +109,26 @@ LINE_RULES = [
     ("caps-css", I,
      re.compile(r"(?:text-transform|textTransform)\s*:\s*['\"]?uppercase", re.I),
      "uppercase transform", "confirm it is not a tracked micro-label"),
+    ("viewport-leak", E,
+     re.compile(r"\b(?:min-)?width\s*:\s*['\"]?100vw\b|\bw-screen\b", re.I),
+     "100vw / w-screen causes horizontal scrollbar overflow on desktop (LAY-016)",
+     "use width: 100% / w-full with min-w-0 on flex/grid children"),
+    ("legacy-motion", W,
+     re.compile(r"from\s+['\"]framer-motion['\"]"),
+     "legacy monolithic 'framer-motion' import inflates client bundle",
+     "use 'motion/react' with <LazyMotion features={domAnimation} strict> and m.*"),
+    ("external-cdn", W,
+     re.compile(r"https?://(?:cdnjs\.cloudflare\.com|unpkg\.com|cdn\.jsdelivr\.net)/", re.I),
+     "unpinned external CDN script/style URL fails offline and weakens supply-chain determinism",
+     "bundle dependencies locally via npm/pnpm or ./vendor assets"),
+    ("state-pointer-tracking", W,
+     re.compile(r"on(?:Mouse|Pointer)Move\s*=\s*\{[^}]*\bset[A-Z]\w*\("),
+     "React setState inside pointer/mouse move triggers per-frame component re-renders",
+     "write --mx/--my CSS custom properties directly via requestAnimationFrame"),
+    ("raf-three-alloc", W,
+     re.compile(r"useFrame\s*\([\s\S]{0,120}\bnew\s+THREE\.(?:Vector[234]|Matrix[34]|Quaternion|Color|Box3|Raycaster)\s*\("),
+     "THREE object allocation inside animation loop causes GC frame stutter",
+     "pre-allocate module-scope scratch objects outside useFrame / requestAnimationFrame"),
     ("breadcrumb-header", W,
      re.compile(r">\s*(?:Home|Dashboard|Overview|App|Pages)\s*[/›>»]\s*(?:Dashboard|Analytics|Overview|Settings|Features|Home)\s*<", re.I),
      "breadcrumb-like header on flat surface (HDR-001)", "domain-authentic masthead; keep breadcrumbs for >=3 deep hierarchies"),
@@ -134,6 +157,28 @@ CSS_SIZE = re.compile(r"(?:font-size|fontSize)\s*:\s*['\"]?([\d.]+(?:px|rem|em))
 TW_HUE = re.compile(r"(?:bg|text|border|from|to|via|ring|fill|stroke)-"
                     r"(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|"
                     r"indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}")
+
+
+TOKEN_OPEN = re.compile(
+    r"(?::root|@theme(?:\s+[\w-]+)*|(?:html|body)?(?:\.(?:dark|light)|\[data-(?:theme|mode)[^\]]*\])+)\s*\{", re.I)
+COLOUR_LIT = re.compile(r"#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b|\b(?:oklch|hsla?)\([^)]*\)", re.I)
+
+
+def _strip_token_blocks(text: str) -> str:
+    """Remove :root, [data-theme]/.dark and Tailwind @theme blocks (brace matched); colours declared there are tokens."""
+    out, pos = [], 0
+    while True:
+        m = TOKEN_OPEN.search(text, pos)
+        if not m:
+            out.append(text[pos:])
+            break
+        out.append(text[pos:m.start()])
+        depth, i = 1, m.end()
+        while i < len(text) and depth:
+            depth += (text[i] == "{") - (text[i] == "}")
+            i += 1
+        pos = i
+    return "".join(out)
 
 
 def _strip_block_comments(text: str) -> str:
@@ -249,7 +294,65 @@ def _scan_svg_block(svg_text, line_offset, add, full_doc_text, standalone=True):
                 "replace uniform cards with an asymmetric layout or single Spotlight")
 
 
-def scan_file(path):
+SHOWCASE_HINT = "allowed in showcase register if disciplined"
+# Utility-register bans that the showcase register permits (reported as notes).
+SHOWCASE_SOFT = {"gradient", "gradient-cool", "gradient-text", "glow", "blur-blob", "glass",
+                 "heavy-weight", "shout-label", "caps-css", "oversize-display"}
+
+TW_HUE_DEG = {"red": 0, "orange": 30, "amber": 40, "yellow": 55, "lime": 85, "green": 130,
+              "emerald": 155, "teal": 175, "cyan": 190, "sky": 200, "blue": 220,
+              "indigo": 245, "violet": 265, "purple": 280, "fuchsia": 295, "pink": 330, "rose": 350}
+GRAD_CALL = re.compile(r"(?:linear|radial|conic)-gradient\(([^;{}]*)", re.I)
+GLOW_SHADOW = re.compile(
+    r"(?:box-shadow|boxShadow|filter|drop-shadow)[^;}\n]*\b0(?:px)?\s+0(?:px)?\s+\d{2,}px\s+"
+    r"(?:\d+px\s+)?(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\)|hsla?\([^)]*\)|oklch\([^)]*\))", re.I)
+
+
+def _showcase_pass(text, lines, findings, add):
+    """Checks that only make sense when depth is allowed: it must still be disciplined."""
+    # 1. one gradient family (chromatic stops must sit within a 60 degree arc)
+    hues = []
+    for m in GRAD_CALL.finditer(text):
+        for h in HEX.findall(m.group(1)):
+            r = _rgb_hue_sat(h)
+            if r and r[1] > 0.25:
+                hues.append(r[0])
+    for m in TW_HUE.finditer(text):
+        if re.match(r"(?:from|via|to)-", m.group(0)):
+            hues.append(TW_HUE_DEG[m.group(1)])
+    if len(hues) > 1 and _circular_hue_span(hues) > 60:
+        add("gradient-families", W, 1,
+            "gradients span more than one colour family (%d degree arc)" % _circular_hue_span(hues),
+            "one gradient family: neutrals plus one hue; second hue only as a flat accent")
+    # 2. backdrop-filter budget
+    blur = len(re.findall(r"backdrop-blur|(?:backdrop-filter|backdropFilter)\s*:\s*['\"]?[^;'\"]*blur", text))
+    if blur > 2:
+        add("glass-budget", W, 1, "backdrop blur on %d elements (budget 2)" % blur,
+            "two glass layers at most (rail plus one popover); everything else opaque or tinted")
+    elif blur:
+        add("glass", I, 1, "backdrop blur on %d element(s)" % blur, SHOWCASE_HINT)
+    # 3. glow needs one source colour
+    glow = {re.sub(r"\s+", "", g.lower()) for g in GLOW_SHADOW.findall(text)}
+    glow |= {"tw-" + g for g in re.findall(r"shadow-" + COOL + r"-\d{3}", text)}
+    if len(glow) > 1:
+        add("glow-sources", W, 1, "%d different glow colours: no single light source" % len(glow),
+            "one glow colour from the accent token, same direction everywhere")
+    # 4. text over imagery needs a scrim / overlay token
+    media = re.search(r"background(?:-image)?\s*:[^;}\n]*url\(|\bbg-\[url\(|<(?:img|video)\b[^>]*\b(?:absolute|object-cover|poster)", text, re.I)
+    grad_bg = re.search(r"background(?:-image)?\s*:[^;}\n]*(?:linear|radial|conic)-gradient|\bbg-gradient-to-", text, re.I)
+    scrim = re.search(r"scrim|overlay|bg-(?:black|slate-9\d\d)/\d+|from-black/\d+|text-shadow|--[\w-]*contrast", text, re.I)
+    if (media or grad_bg) and not scrim and re.search(r"<h[1-3]\b|<p\b", text):
+        ln = text[:(media or grad_bg).start()].count("\n") + 1
+        add("text-over-media", W, ln, "text sits over an image or gradient with no scrim or contrast token noted",
+            "add a scrim layer or --scrim token and verify 4.5:1 at the lightest region behind the text")
+    # 5. oversize display type is allowed; note it once so it is a decision
+    big = re.search(r"font-size\s*:\s*(?:clamp\([^)]*,\s*)?(?:\d{3,}px|(?:[89]|\d{2,})(?:\.\d+)?(?:rem|vw))", text, re.I)
+    if big:
+        add("oversize-display", I, text[:big.start()].count("\n") + 1,
+            "oversize display type", SHOWCASE_HINT)
+
+
+def scan_file(path, register="utility"):
     findings, stats = [], {}
     try:
         raw_text = open(path, encoding="utf-8", errors="ignore").read()
@@ -310,10 +413,10 @@ def scan_file(path):
             "%d spacing values off the 4px grid (first: %s)" % (len(offgrid), offgrid[0][1]),
             "use steps from the spacing tokens")
 
-    hexes = {h.lower() for h in HEX.findall(text)}
-    if len(hexes) > 14:
-        add("colour-sprawl", W, 1, "%d distinct hex colours in one file" % len(hexes),
-            "reduce to ramp roles + one accent + status")
+    used = {re.sub(r"\s+", "", c.lower()) for c in COLOUR_LIT.findall(_strip_token_blocks(text))}
+    if len(used) > 14:
+        add("colour-sprawl", W, 1, "%d distinct colours hard-coded outside token blocks" % len(used),
+            "reduce to ramp roles + one accent + status; declare colours as tokens; do not delete tokens to pass")
     hues = set(TW_HUE.findall(text))
     if len(hues) > 4:
         add("hue-sprawl", W, 1, "%d colour families used (%s)" % (len(hues), ", ".join(sorted(hues))),
@@ -323,7 +426,7 @@ def scan_file(path):
         add("size-sprawl", W, 1, "%d distinct font sizes" % len(sizes),
             "at most six sizes from one ratio")
     blur = len(re.findall(r"backdrop-blur|(?:backdrop-filter|backdropFilter)\s*:\s*['\"]?blur", text))
-    if blur > 2:
+    if blur > 2 and register == "utility":
         add("glass", W, 1, "backdrop blur used %d times" % blur,
             "solid surfaces; blur only behind one floating layer")
     big_r = len(re.findall(r"\brounded-(?:2xl|3xl)\b|(?:border-radius|borderRadius)\s*:\s*['\"]?(?:1[6-9]|[23]\d)px", text))
@@ -414,13 +517,40 @@ def scan_file(path):
             "no motion primitives found in an interactive screen",
             "check the renders: add motion only where a state change is otherwise hard to follow (ui-motion-recipes.md)")
 
-    stats["motion"] = bool(re.search(r"(?:transition\s*:|@keyframes\b|\banimate-(?:pulse|ping|bounce|spin)|\bmotion\.)", text))
+    has_heavy_motion = bool(re.search(r"@keyframes\b|\bmotion\.|\bm\.[a-z]+\b|\bgsap\.|\bScrollTrigger\b|\banimate-(?:pulse|bounce|spin|ping)", text))
+    has_gsap = bool(re.search(r"\bgsap\.(?:to|from|fromTo|timeline|matchMedia)\s*\(|\bScrollTrigger\.create\s*\(", text))
+    has_three = bool(re.search(r"@react-three/fiber|\bnew\s+THREE\.WebGLRenderer|\buseGLTF\b", text))
+
+    stats["motion"] = bool(re.search(r"(?:transition\s*:|@keyframes\b|\banimate-(?:pulse|ping|bounce|spin)|\bmotion\.|\bgsap\.)", text))
+    stats["heavy_motion"] = has_heavy_motion
     stats["tactile_motion"] = has_tactile
     stats["reduced"] = bool(re.search(r"@media\s*\([^)]*prefers-reduced-motion|motion-reduce:|motion-safe:|"
                                       r"useReducedMotion|reducedMotion", text))
     stats["interactive"] = bool(re.search(r"<button|<a\s|<input|onClick", text))
     stats["focus"] = bool(re.search(r"focus-visible|:focus|focus:", text))
     stats["tokens"] = bool(re.search(r"--[\w-]+\s*:|@theme|theme\.extend|tailwind\.config", text))
+
+    ext_low = path.lower()
+    if ext_low.endswith((".tsx", ".jsx", ".vue", ".svelte", ".html", ".htm")) and has_heavy_motion and not stats["reduced"]:
+        add("no-reduced-motion", W, 1,
+            "component/view defines keyframes, Motion, or GSAP without prefers-reduced-motion / useReducedMotion handling",
+            "add useReducedMotion(), motion-reduce:, or @media (prefers-reduced-motion: reduce)")
+    if ext_low.endswith((".tsx", ".jsx", ".ts", ".js")) and has_gsap and not re.search(r"gsap\.context\s*\(|\bctx\.revert\s*\(|\.kill\s*\(", text):
+        add("gsap-no-cleanup", W, 1,
+            "GSAP / ScrollTrigger initialized without gsap.context() / revert() cleanup",
+            "wrap triggers in gsap.context() inside useLayoutEffect and call ctx.revert() on unmount")
+    if ext_low.endswith((".tsx", ".jsx", ".ts", ".js")) and has_three and not re.search(r"\.dispose\s*\(|webglcontextlost", text):
+        add("r3f-no-cleanup", W, 1,
+            "Three.js / R3F scene missing GPU .dispose() cleanup or webglcontextlost handler",
+            "traverse and dispose geometries/materials/textures on unmount and handle webglcontextlost")
+
+    if register == "showcase":
+        _showcase_pass(text, lines, findings, add)
+        for f in findings:
+            if f["rule"] in SHOWCASE_SOFT and f["level"] in (W, E):
+                f["level"] = I
+                f["fix"] = SHOWCASE_HINT
+
     return findings, stats
 
 
@@ -457,7 +587,24 @@ def contrast(fg, bg):
     return (a + 0.05) / (b + 0.05)
 
 
+def _arg_value(argv, flag, default):
+    for i, a in enumerate(argv):
+        if a == flag and i + 1 < len(argv):
+            return argv[i + 1]
+        if a.startswith(flag + "="):
+            return a.split("=", 1)[1]
+    return default
+
+
 def main(argv):
+    register = _arg_value(argv, "--register", "utility")
+    if register not in ("utility", "showcase"):
+        print("usage: --register {utility,showcase}")
+        return 2
+    if "--register" in argv:
+        i = argv.index("--register")
+        argv = argv[:i] + argv[i + 2:]
+    argv = [a for a in argv if not a.startswith("--register=")]
     if "--contrast" in argv:
         i = argv.index("--contrast")
         try:
@@ -483,7 +630,7 @@ def main(argv):
     findings, agg = [], {"motion": False, "reduced": False, "interactive": False,
                          "focus": False, "tokens": False}
     for f in files:
-        fs, st = scan_file(f)
+        fs, st = scan_file(f, register)
         findings += fs
         for k in agg:
             agg[k] = agg[k] or st.get(k, False)
@@ -492,7 +639,8 @@ def main(argv):
         findings.append({"file": "(project)", "line": 0, "rule": rule, "level": level,
                          "message": msg, "fix": fix, "sample": ""})
     all_svg = all(f.lower().endswith(".svg") for f in files)
-    if not all_svg and agg["motion"] and not agg["reduced"]:
+    has_per_file_rm_warn = any(f["rule"] == "no-reduced-motion" for f in findings)
+    if not all_svg and agg["motion"] and not agg["reduced"] and not has_per_file_rm_warn:
         project("no-reduced-motion", W, "motion present but no reduced-motion handling",
                 "add the global prefers-reduced-motion guard")
     if not all_svg and agg["interactive"] and not agg["focus"]:

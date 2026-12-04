@@ -6,6 +6,9 @@ not finished. Add it when the static screen already works.
 Contents: the three questions · budget · tokens · CSS recipes ·
 when to use the Motion library · library recipes · performance · checklist
 
+> **Register.** The budget below (no decoration, no looping, 4-16px travel) is the `utility` register. The `showcase` register adds the posture in section Showcase motion; the three questions still apply, but staging a first view counts as answering question 1.
+
+
 ## The three questions
 
 An animation stays only if it answers one of these for the user:
@@ -106,8 +109,8 @@ cannot do the job cleanly:
 | Sequenced timeline across elements | Painful | `animate()` sequences |
 
 Do not add it to a project just to fade a card in. In plain HTML or Apps
-Script pages, the vanilla build is enough and loads from a CDN; pin the
-version.
+Script pages without a bundler, vendor a local ESM module (`./vendor/motion.esm.js`)
+or inline WAAPI keyframes rather than pulling unpinned remote CDNs at runtime.
 
 Install: `npm install motion`. React imports come from `motion/react`,
 vanilla from `motion`. The API below is stable across recent major versions;
@@ -128,29 +131,31 @@ import { MotionConfig } from "motion/react"
 </MotionConfig>
 ```
 
-**Exit animation.** The reason most projects need the library at all.
+**Exit animation.** Use `LazyMotion` + `m` (`domAnimation` subset) so animated panels do not ship unused drag/layout code.
 
 ```jsx
-import { AnimatePresence, motion } from "motion/react"
+import { LazyMotion, AnimatePresence, domAnimation, m } from "motion/react"
 
-<AnimatePresence>
-  {open && (
-    <motion.div
-      key="dialog"
-      initial={{ opacity: 0, y: 8, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 4, transition: { duration: 0.13 } }}
-    />
-  )}
-</AnimatePresence>
+<LazyMotion features={domAnimation} strict>
+  <AnimatePresence>
+    {open && (
+      <m.div
+        key="dialog"
+        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 4, transition: { duration: 0.13 } }}
+      />
+    )}
+  </AnimatePresence>
+</LazyMotion>
 ```
 
-**List that adds, removes and reorders.**
+**List that adds, removes and reorders.** Scope `domMax` to the list island for FLIP `layout`.
 
 ```jsx
 <AnimatePresence initial={false} mode="popLayout">
   {rows.map(r => (
-    <motion.li key={r.id} layout
+    <m.li key={r.id} layout
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
   ))}
 </AnimatePresence>
@@ -162,7 +167,7 @@ import { AnimatePresence, motion } from "motion/react"
 {tabs.map(t => (
   <button key={t.id} onClick={() => setActive(t.id)}>
     {t.label}
-    {active === t.id && <motion.span layoutId="tab-underline" className="underline" />}
+    {active === t.id && <m.span layoutId="tab-underline" className="underline" />}
   </button>
 ))}
 ```
@@ -171,16 +176,15 @@ import { AnimatePresence, motion } from "motion/react"
 look and how much they bounce; keep bounce at 0 for utility UI.
 
 ```jsx
-<motion.div drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.2}
+<m.div drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.2}
   transition={{ type: "spring", visualDuration: 0.3, bounce: 0 }} />
 ```
 
-**Vanilla, no framework** (plain HTML, Apps Script web app).
+**Vanilla, no framework** (plain HTML, offline starter, Apps Script web app).
 
 ```html
 <script type="module">
-  import { animate, stagger, inView }
-    from "https://cdn.jsdelivr.net/npm/motion@<pinned-version>/+esm"
+  import { animate, stagger } from "./vendor/motion.esm.js"
 
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches
   if (!still) {
@@ -210,13 +214,24 @@ look and how much they bounce; keep bounce at 0 for utility UI.
 - Test on a slow phone or with CPU throttling at 4×. If it stutters there,
   shorten or remove it.
 
-## Checklist
+## Verification Gates
 
-- [ ] Every animation answers one of the three questions
-- [ ] Durations and curves come from tokens; no `transition: all`
-- [ ] Exit is shorter than enter
-- [ ] No loop on anything that is not live or loading
-- [ ] No bounce on menus, dialogs, forms
-- [ ] Reduced-motion handled globally and verified
-- [ ] High-frequency interactions are instant
-- [ ] Library added only for a need in the table above
+| Gate | Requirement | Proof Signal |
+|---|---|---|
+| Motion justification | Every animation answers Purpose, Timing, or Continuity | Origin note in Craft Brief |
+| Token curves | Durations/easings come from `--d-*` / `--ease-*`; zero `transition: all` | `slopscan` 0 `transition-all` |
+| Asymmetric enter/exit | Exit duration shorter than enter (`<= 140ms`) | CSS/Motion config inspection |
+| Infinite loop discipline | No ambient `infinite` animations except live/loading indicators | `slopscan` 0 `loop-motion` |
+| Reduced motion | Global `@media (prefers-reduced-motion: reduce)` + `MotionConfig reducedMotion="user"` | `render.py --json` reduced-motion probe |
+| Zero permanent GPU locks | `will-change` applied only while animating and stripped on settle | `Animation.finished` / `transitionend` |
+
+## Showcase motion
+
+Only for the `showcase` register (`references/showcase-registers.md`). Seen once a visit, so it may be expressive; it stays compositor-only.
+
+- **Staged entrance.** One sequence per page load, three to five beats ordered by importance: ground, giant wordmark or headline, product or hero object, info card, chrome. Stagger 60-90ms, each beat 400-700ms, `--ease-enter`. The whole sequence finishes under 1.4s. Animate `opacity` and `transform` only.
+- **Parallax limits.** At most two layers move against scroll, 40-120px total across the hero, ratio 0.1-0.3 of scroll speed. Never move text that must be read mid-scroll, never parallax body copy, drive it from one rAF or `animation-timeline: scroll()` where supported, never `onScroll` + `setState`.
+- **Tilt hover.** Cards and device mockups may rotate up to 6 degrees on X/Y (`perspective: 900-1400px`) and lift from `--depth-2` to `--depth-3`; pointer position goes to CSS custom properties through rAF, with a 200-320ms ease-out return. Gate on `@media (hover: hover) and (pointer: fine)`.
+- **Idle drift.** Ground shapes may drift at most 24px over 18s or longer, `transform` only, paused when off-screen. The one allowed loop, for ground shapes only.
+- **Reduced motion.** Under `@media (prefers-reduced-motion: reduce)` the entrance becomes a single 120ms opacity fade (or none); parallax, tilt and drift are removed; every element renders in its final position and opacity. Never gate content visibility on an animation finishing.
+- **Cost.** Do not animate `backdrop-filter`, `filter: blur()` radius, or large shadows; fade or translate the element instead. `will-change` only while a beat runs.

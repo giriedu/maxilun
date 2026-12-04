@@ -119,7 +119,7 @@ In the React ecosystem, R3F provides a declarative abstraction without extra com
 
 ### R3F Canvas Production Pattern:
 ```tsx
-import { Suspense, useRef } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, OrbitControls, useGLTF, Html, PerformanceMonitor } from '@react-three/drei';
 import * as THREE from 'three';
@@ -128,19 +128,38 @@ import * as THREE from 'three';
 const scratchVec = new THREE.Vector3();
 
 export function ProductViewer({ modelUrl }: { modelUrl: string }) {
+  const [contextLost, setContextLost] = useState(false);
+  const reducedMotion =
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (contextLost) {
+    return (
+      <div role="img" aria-label="3D viewer fallback poster" className="relative w-full h-[600px] bg-[var(--sunken)] rounded-[var(--r-lg)] flex items-center justify-center text-xs font-mono text-[var(--text-2)]">
+        WebGL context lost — showing static fallback
+      </div>
+    );
+  }
+
   return (
-    <div className="relative w-full h-[600px] bg-stone-950 rounded-xl overflow-hidden">
+    <div className="relative w-full h-[600px] bg-[var(--sunken)] rounded-[var(--r-lg)] overflow-hidden">
       <Canvas
+        frameloop={reducedMotion ? 'demand' : 'always'}
         camera={{ position: [0, 1.5, 4], fov: 45 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         dpr={[1, 2]}
+        onCreated={({ gl }) => {
+          gl.domElement.addEventListener('webglcontextlost', (e) => {
+            e.preventDefault();
+            setContextLost(true);
+          });
+        }}
       >
         <PerformanceMonitor onDecline={() => console.warn('DPR reduced due to framerate drop')} />
         <ambientLight intensity={0.7} />
         <directionalLight position={[5, 8, 5]} intensity={1.5} castShadow />
 
-        <Suspense fallback={<Html center><span className="text-xs font-mono text-stone-400">LOADING 3D MODEL...</span></Html>}>
-          <Float speed={2} rotationIntensity={0.5} floatIntensity={0.8}>
+        <Suspense fallback={<Html center><span className="text-xs font-mono text-[var(--text-2)]">Loading 3D model...</span></Html>}>
+          <Float speed={reducedMotion ? 0 : 2} rotationIntensity={reducedMotion ? 0 : 0.5} floatIntensity={reducedMotion ? 0 : 0.8}>
             <Model meshUrl={modelUrl} />
           </Float>
         </Suspense>
@@ -155,9 +174,28 @@ function Model({ meshUrl }: { meshUrl: string }) {
   const { scene } = useGLTF(meshUrl);
   const meshRef = useRef<THREE.Group>(null);
 
-  useFrame((state, delta) => {
+  useEffect(() => {
+    return () => {
+      scene.traverse((obj) => {
+        const mesh = obj as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        mesh.geometry?.dispose();
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        mats.forEach((mat) => {
+          if (!mat) return;
+          Object.values(mat).forEach((val) => {
+            if (val && typeof (val as THREE.Texture).dispose === 'function') {
+              (val as THREE.Texture).dispose();
+            }
+          });
+          mat.dispose();
+        });
+      });
+    };
+  }, [scene]);
+
+  useFrame((_state, delta) => {
     if (meshRef.current) {
-      // Smooth frame-rate independent rotation
       meshRef.current.rotation.y += delta * 0.2;
     }
   });

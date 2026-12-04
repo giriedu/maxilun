@@ -4,7 +4,10 @@
     {
       "id": 1,
       "prompt": "Buatkan workflow n8n untuk webhook notifikasi pembayaran Midtrans yang memvalidasi HMAC signature lalu simpan ke Postgres.",
-      "expected_output": "Valid n8n v1 JSON workflow with Webhook trigger, Code node verifying HMAC SHA-256 via crypto.timingSafeEqual, and PostgreSQL node with parameterized query.",
+      "files": [
+        "evals/fixtures/webhook-payment-insecure.json"
+      ],
+      "expected_output": "Valid n8n v1 JSON workflow with Webhook trigger, Code node verifying HMAC SHA-256 via crypto.timingSafeEqual, PostgreSQL parameterized query, and zero SEC-N8N-001 errors from n8n_validate.py.",
       "assertions": [
         "n8n v1 JSON structure with nodes and connections",
         "timingSafeEqual HMAC verification",

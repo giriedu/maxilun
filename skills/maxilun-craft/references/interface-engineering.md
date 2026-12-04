@@ -98,8 +98,8 @@ Store text in natural characters and use real typographic punctuation:
 ### 2.4 Anti-Text-Gradient & Typeface Character Selection
 - **Hard Ban on Text Gradients**: Never use a rainbow text gradient effect (`bg-clip-text text-transparent bg-gradient-to-r ...`) on a hero headline. Titles must use solid ink with high contrast ($\ge 4.5:1$, on dark themes $\ge 7:1$). A text gradient is the signature of a cheap generic AI template and it hides weak typography.
 - **3-Layer Font Separation (Font Layering)**:
-  1. *Display / Headline Face*: A typeface with strong structural character (for example: *Geist*, *Cabinet Grotesk*, *Instrument Sans*, *Plus Jakarta Sans*, or *Manuka* for firm editorial) with tight negative tracking (`-0.02em` to `-0.04em`).
-  2. *Technical / Protocol Monospace*: A sharp monospace (for example: *JetBrains Mono*, *Geist Mono*, *Fira Code*) for protocol specifications, WebSocket state, JSON payloads, token IDs, and timestamps.
+  1. *Display / Headline Face*: A typeface with strong structural character (for example: *Bricolage Grotesque*, *Familjen Grotesk*, *Newsreader*, *Hanken Grotesk*, or *Unbounded*) with tight negative tracking (`-0.02em` to `-0.04em`).
+  2. *Technical / Protocol Monospace*: A sharp monospace (for example: *Commit Mono*, *IBM Plex Mono*, *Martian Mono*) for protocol specifications, WebSocket state, JSON payloads, token IDs, and timestamps.
   3. *Functional Sans*: A neutral sans for paragraphs, navigation, and buttons with proportional line-height (`1.5–1.6`).
 - **Eliminate the Hero Pill Capsule (`CMP-015`)**: Do not print an oval pill capsule (`rounded-full`) with `•` bullets (`• SIGNAL PROTOCOL TCP • ...`) above the H1. If you need a category marker, use plain text without a capsule (a small editorial eyebrow, spaced capitals, no box border) or merge it directly into the title sentence.
 
@@ -160,7 +160,7 @@ Use logical properties for every directional dimension:
      - *Messaging Gateway*: A real WhatsApp pairing terminal + live WebSocket JSON event stream with the `messages.upsert` event and p95 latency.
      - *Cloud / Developer Tools*: Switchable cURL / TypeScript SDK tabs + real JSON response output.
      - *Fintech / Ledger*: An interactive fee / transaction calculation card.
-  3. **Pure Editorial Eyebrow**: Category metadata appears as plain text without a rounded-full capsule, without a border, without `•` bullets (`font-mono text-xs uppercase tracking-wider text-muted`).
+  3. **Pure Editorial Eyebrow**: Category metadata appears as plain text without a rounded-full capsule, without a border, without `•` bullets (`font-mono text-xs tracking-[0.04em] text-[var(--text-3)]`).
   4. **Quick Install Copy (One-Click CLI)**: Beside the primary action button, include a compact terminal command copy block (`$ npx aetherlink@latest` or `$ docker run ...`) instead of a second button that competes for attention.
 
 ### 4.5 Responsive Navbar Standard & Mobile Ergonomics (Anti-Navbar Bloat `LAY-015` & `LAY-016`)
@@ -275,7 +275,7 @@ When the user asks for a **redesign**, the biggest AI model failure is *The Lega
    - *Required Action*: Update the component primitives to the exact concentric radius formula, transparent layered elevation (*layered box-shadow*), and the 1 primary action rule.
 
 4. **Typography Lock (`SYS-004`)**:
-   - *Form*: Font family pinned to a plain system sans or Inter with no display role with character, no `60–75ch` measure limit, and shaking digits without `tabular-nums`.
+   - *Form*: Font family pinned to a plain uncalibrated system stack or saturated default font (`SKILL.md §4.3`) with no display role with character, no `60–75ch` measure limit, and shaking digits without `tabular-nums`.
    - *Impact*: Flat reading hierarchy and visual fatigue for users.
    - *Required Action*: Pair a display typeface with domain character + a functional sans, set `text-wrap: balance` on titles, and require `font-variant-numeric: tabular-nums` on numbers.
 

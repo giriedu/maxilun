@@ -61,6 +61,7 @@ htmlcov/
 *.log
 .cinecode/
 out/
+agents.zip
 
 # Promo materials (local only)
 promosi/

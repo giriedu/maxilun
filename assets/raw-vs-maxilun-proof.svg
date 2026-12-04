@@ -51,7 +51,7 @@
   <text x="526" y="252" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" fill="#818cf8">AST GRAPH &amp; COGNITIVE BUDGET</text>
   <text x="526" y="278" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f4f4f5">One-Call Symbol Navigation</text>
   <text x="526" y="304" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#cbd5e1">kg_locate &amp; kg_diff_impact map callers first</text>
-  <text x="526" y="328" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#cbd5e1">All 27 SKILL.md kept &lt;= 300 lines</text>
+  <text x="526" y="328" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#cbd5e1">All 28 SKILL.md kept &lt;= 300 lines</text>
   <text x="526" y="352" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#cbd5e1">All 21 agents/*.md kept &lt;= 200 lines</text>
   <text x="526" y="376" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#94a3b8">Shared lessons in .maxilun/lessons.jsonl</text>
   <text x="526" y="400" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#818cf8">Single primary specialist per wave</text>

@@ -11,12 +11,16 @@
 | `soundtrack-audio-production.md` | Audio planning, score direction, narration, mix and timing | When the brief includes music, voice-over, or audio treatment |
 | `auto-clip-pipeline.md` | Long video to platform shorts: staged cached pipeline, highlight scoring, sentence-snapped clip edges, platform profile table, captions, cost control, output QA | When cutting one long source into short clips, captions, covers, or post copy |
 | `html-frame-rendering.md` | Deterministic capture of seekable HTML/CSS/JS animation: seek model, time virtualization, readiness gate, frame-exact video, capture and encode rules, determinism checks | When embedding foreign web animation (GSAP, WAAPI, Lottie, Three.js) into a render or auditing render determinism |
+| `motion-graphics-remotion.md` | Advanced Remotion package patterns (`@remotion/transitions`, `@remotion/paths`, `@remotion/three`, `@remotion/captions`, `@remotion/noise`) and SVG data provenance | When building scene transitions, vector path draws, 3D video canvases, or word-synced captions |
+| `component-registry-workflow.md` | Copy-in component registry adoption: project readiness, catalog selection, storyboard-first composition, release-note videos, upgrade tracking, licence hygiene | When building video from prebuilt Remotion components or adding a single animation/transition |
+| `generative-media-direction.md` | Routing between generative and programmatic paths, still-first prompting, image-to-video, social cutdowns, finishing, QA gates, provenance | When planning or checking AI-generated images, GIFs, or clips that feed a composition |
+| `scripts/cinecode_check.py` | Static Remotion determinism audit + `ffprobe` (`yuv420p`, frame count, duration) verification runner | Run before handing off any composition or rendered video |
 | `../maxilun-motion/references/choreography-styles.md` | Motion language, signature catalog, and frame choreography concepts | When a video needs authored motion direction |
 | `../maxilun-craft/references/design-md/index.md` | Brand and visual-system references | When supplied brand tokens/references do not cover the brief |
 
 ## Framework boundary
 
-- The `scaffold/` folder at this skill path is a legacy Maxilun frame renderer. Do not use it for a new video project.
+- New projects use the official `create-video` starter or the Remotion project already present in the target workspace (legacy homegrown renderers are retired).
 - New projects use the official `create-video` starter or the Remotion project already present in the target workspace.
 - Remotion is source-available under a proprietary license. See `remotion-workflow.md` and the current official license terms for eligibility.
 - Remotion composes and renders code-defined media. AI video footage must come from a separate generator or user-provided assets, then be edited and overlaid in Remotion.

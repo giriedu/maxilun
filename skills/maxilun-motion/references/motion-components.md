@@ -26,7 +26,7 @@ For most web UI, use CSS Variables + CSS Transitions / Animations or the browser
   }
 }
 ```
-### Action Frequency & Timing Matrix (Emil Kowalski Matrix)
+### Action Frequency & Timing Matrix
 
 1. **Daily frequency rule**:
    - **High-frequency actions (≥100x/day)**: keyboard shortcuts (`Cmd+K`), table row selection, keyboard tabbing, account switching. **Duration: 0ms (INSTANT)**. Never animate these actions, because the animation adds interaction friction.
@@ -70,44 +70,66 @@ export function reveal(element: HTMLElement, options: { direction?: 'up' | 'down
 }
 ```
 
-### Cascade / Stagger Primitive
+### Cascade / Stagger Primitive (WAAPI)
 ```typescript
-export function cascade(elements: HTMLElement[], staggerMs: number = 50, durationMs: number = 300) {
-  elements.forEach((el, index) => {
-    setTimeout(() => {
-      reveal(el, { duration: durationMs });
-    }, index * staggerMs);
+export function cascade(
+  elements: HTMLElement[],
+  staggerMs: number = 45,
+  durationMs: number = 280
+): Animation[] {
+  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return elements.map((el, index) => {
+    if (reduced) {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+      return el.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1, fill: 'forwards' });
+    }
+    el.style.willChange = 'transform, opacity';
+    const anim = el.animate(
+      [
+        { opacity: 0, transform: 'translate3d(0, 14px, 0)' },
+        { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+      ],
+      {
+        duration: durationMs,
+        delay: Math.min(index * staggerMs, 360),
+        easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        fill: 'forwards',
+      }
+    );
+    anim.finished.finally(() => {
+      el.style.willChange = 'auto';
+    });
+    return anim;
   });
 }
 ```
 
-### Scroll-Driven Blur-Reveal & Progressive Focus Primitive
-A scroll pattern in which each section/card stays hidden and blurred while off-screen, then sharpens, fades in, and rises slightly as it enters the viewport.
+### Scroll-Driven Curtain Reveal & Dynamic GPU Cleanup
+Reserve blur reveals for a single editorial focal curtain (never stacked across multiple sibling cards):
 
 #### 1. Native CSS Implementation (Zero-JS Scroll-Timeline)
 ```css
-/* Uses CSS Scroll-Driven Animations in modern browsers */
-@keyframes scrollBlurReveal {
+@keyframes scrollCurtainReveal {
   from {
     opacity: 0;
-    filter: blur(12px);
-    transform: translateY(32px) scale(0.98);
+    filter: blur(8px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
     filter: blur(0px);
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .scroll-blur-section {
-  animation: scrollBlurReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: scrollCurtainReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-timeline: view();
   animation-range: entry 10% cover 30%;
-  will-change: transform, opacity, filter;
 }
 
-/* Fallback and mandatory accessibility reset */
+/* Mandatory accessibility reset */
 @media (prefers-reduced-motion: reduce) {
   .scroll-blur-section {
     animation: none !important;
@@ -118,18 +140,21 @@ A scroll pattern in which each section/card stays hidden and blurred while off-s
 }
 ```
 
-#### 2. Universal Implementation via IntersectionObserver (Lightweight, No External Library)
+#### 2. Universal Implementation via IntersectionObserver (`transitionend` + `will-change` Cleanup)
 ```typescript
 /**
- * Initialize scroll reveal with a blur fade-in and gentle rise.
- * Clears filter: blur automatically when finished so text stays pixel-crisp.
+ * Initialize a single-curtain scroll reveal with dynamic GPU promotion and cleanup.
+ * Applies will-change only while entering, then clears filter and willChange via transitionend.
  */
 export function initScrollBlurReveal(selector: string = '[data-scroll-reveal]') {
   if (typeof window === 'undefined') return;
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll(selector).forEach(el => {
-      el.classList.add('is-revealed');
+      const node = el as HTMLElement;
+      node.classList.add('is-revealed');
+      node.style.filter = 'none';
+      node.style.willChange = 'auto';
     });
     return;
   }
@@ -138,13 +163,15 @@ export function initScrollBlurReveal(selector: string = '[data-scroll-reveal]') 
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const target = entry.target as HTMLElement;
-        target.classList.add('is-revealed');
-        // Clear the filter after the transition ends to keep subpixel text sharp
-        setTimeout(() => {
+        target.style.willChange = 'opacity, transform';
+        const cleanup = () => {
           target.style.filter = 'none';
           target.style.willChange = 'auto';
-        }, 800);
-        observer.unobserve(target); // Reveal once (one-shot)
+        };
+        target.addEventListener('transitionend', cleanup, { once: true });
+        requestAnimationFrame(() => target.classList.add('is-revealed'));
+        setTimeout(cleanup, 650);
+        observer.unobserve(target);
       }
     });
   }, {
@@ -157,29 +184,28 @@ export function initScrollBlurReveal(selector: string = '[data-scroll-reveal]') 
 ```
 
 ```css
-/* CSS class for the universal observer */
+/* CSS class for the universal observer (no permanent will-change at idle) */
 [data-scroll-reveal] {
   opacity: 0;
-  filter: blur(10px);
-  transform: translateY(28px) scale(0.985);
+  filter: blur(8px);
+  transform: translateY(20px);
   transition:
-    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 700ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, opacity, filter;
+    opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-scroll-reveal].is-revealed {
   opacity: 1;
   filter: blur(0px);
-  transform: translateY(0px) scale(1);
+  transform: translateY(0px);
 }
 
 /* Automatic stagger for child components */
-[data-scroll-reveal] > *:nth-child(1) { transition-delay: 50ms; }
-[data-scroll-reveal] > *:nth-child(2) { transition-delay: 120ms; }
-[data-scroll-reveal] > *:nth-child(3) { transition-delay: 190ms; }
-[data-scroll-reveal] > *:nth-child(4) { transition-delay: 260ms; }
+[data-scroll-reveal] > *:nth-child(1) { transition-delay: 45ms; }
+[data-scroll-reveal] > *:nth-child(2) { transition-delay: 90ms; }
+[data-scroll-reveal] > *:nth-child(3) { transition-delay: 135ms; }
+[data-scroll-reveal] > *:nth-child(4) { transition-delay: 180ms; }
 
 @media (prefers-reduced-motion: reduce) {
   [data-scroll-reveal] {
@@ -223,10 +249,19 @@ export function evaluateSpring(tSeconds: number, params: SpringParams = { stiffn
     const envelope = Math.exp(-zeta * omega0 * tSeconds);
     return 1 - envelope * (Math.cos(omegaD * tSeconds) + ((zeta * omega0) / omegaD) * Math.sin(omegaD * tSeconds));
   }
-  // Critically damped or overdamped (zero overshoot)
-  return 1 - (1 + omega0 * tSeconds) * Math.exp(-omega0 * tSeconds);
+  if (Math.abs(zeta - 1) < 1e-6) {
+    // Critically damped (exact repeated-root ODE solution)
+    return 1 - (1 + omega0 * tSeconds) * Math.exp(-omega0 * tSeconds);
+  }
+  // Overdamped (exact two real characteristic roots r1, r2)
+  const gamma = omega0 * Math.sqrt(zeta * zeta - 1);
+  const r1 = -omega0 * zeta + gamma;
+  const r2 = -omega0 * zeta - gamma;
+  return 1 - (r1 * Math.exp(r2 * tSeconds) - r2 * Math.exp(r1 * tSeconds)) / (r1 - r2);
 }
 ```
+
+Use `python scripts/spring_linear.py --stiffness 260 --damping 24 --mass 1 --json` to pre-bake these exact curves into CSS `linear(...)` timing tokens with `@supports` cubic-bezier fallbacks.
 
 ## 4. Catalog of 12 Motion Components & Composition Limits
 

@@ -14,13 +14,14 @@ tools:
   - mcp__maxilun-kg__kg_scan
 model: inherit
 skills:
-  - maxilun-verify
   - maxilun-craft
+skills-on-demand:
+  - maxilun-verify
 ---
 
 # Maxilun UI/UX Reviewer & Purity Gatekeeper Agent
 
-> **Paths.** `skills/<name>/...` means the installed skill folder, not the target repo. Check in order, use the first that exists: project `.claude/skills`, `.agents/skills`, `.opencode/skills`; user `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, `~/.config/opencode/skills`, `~/.opencode/skills`. `<kg-skill-dir>` = that root + `maxilun-knowledge-graph`. Resolve once before reading or running. If the `skills:` frontmatter was not preloaded (non-Claude hosts), read each listed `SKILL.md` yourself before working.
+> **Paths.** `skills/<name>/...` means the installed skill folder, not the target repo. Check in order, use the first that exists: project `.claude/skills`, `.agents/skills`, `.opencode/skills`; user `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, `~/.config/opencode/skills`, `~/.opencode/skills`. `<kg-skill-dir>` = that root + `maxilun-knowledge-graph`. Resolve once before reading or running. Only `skills:` is preloaded (non-Claude hosts: read those `SKILL.md` files yourself first). A skill under `skills-on-demand:` is read only when the task enters its domain: open that one `SKILL.md` before working there, never all of them up front.
 
 > **Judge pixels first.** Start every review by running `python skills/maxilun-craft/scripts/render.py <file-or-url>` and opening each PNG. Findings about hierarchy, rhythm, spotlight, sameness, and overflow come from what the images show, each tied to its width; code and `slopscan.py` then locate the `file:line`. No renderer (exit 2) means the visual findings are `[UNVERIFIED]`.
 

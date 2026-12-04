@@ -1,22 +1,40 @@
-# Multimodal RAG Pipeline (Text, Tables, Equations, Images, Audio & Video)
+# Multimodal & Hybrid RAG Architecture (Text, Tables, Equations, Visuals)
 
-Architecture standards for `maxilun-ai` when building retrieval systems over mixed-modality documents (PDFs, Office files, technical diagrams, spreadsheets, audio, and video).
+Production retrieval engineering for mixed-modality enterprise documents, hybrid sparse/dense ranking, prompt-injection defense, and offline evaluation.
+
+---
 
 ## 1. Adaptive Content Decomposition & Modality Routing
-Never flatten rich documents into raw text alone. Decompose documents into typed content blocks and route each modality to a dedicated processor:
-- **Text**: Chunk by document heading/section hierarchy while preserving parent section path.
-- **Tables**: Preserve exact row/column structure (Markdown/JSON) and generate a natural-language summary of schema, units, trends, and edge values for retrieval.
-- **Equations (LaTeX / OMML)**: Preserve raw mathematical notation alongside plain-language variable definitions and domain meaning.
-- **Images & Diagrams**: Generate context-aware captions describing visual entities, spatial relationships, and labels; retain file/page coordinates for VLM-enhanced query synthesis.
-- **Audio & Video**: Extract time-stamped transcripts, keyframe captions, and speaker/scene metadata aligned to timecodes.
 
-## 2. Context-Aware Surrounding Window & Token Budgeting
-Non-text blocks (a chart, table, or equation) lose meaning in isolation:
-- **Surrounding Context Injection**: Pass a bounded context window (e.g. `1–2` blocks or pages before and after the target asset) to the modality processor so captions and table interpretations resolve acronyms and units from surrounding prose.
-- **Deterministic Token Budget**: Enforce explicit per-modality token caps (`max_context_tokens`, `max_caption_tokens`) and truncate gracefully before assembling the final prompt so multimodal payloads never overflow the model context window.
+Never flatten rich manuals, reports, or diagrams into raw plain-text chunks alone. Parse structural blocks explicitly and preserve provenance metadata (`doc_id`, `page`, `section_path`, `bbox`):
 
-## 3. Dual-Graph Retrieval & VLM-Enhanced Query Mode
-- **Entity + Chunk Indexing**: Store both semantic chunk embeddings and cross-modal entity/relationship links (`document -> section -> table/figure -> entity`) so queries can traverse related diagrams and tables across pages.
-- **VLM-Enhanced Synthesis**: When retrieved chunks reference visual diagrams or charts and a vision-capable model is available, attach the referenced image(s) alongside the `<retrieved_context>` text block during answer synthesis.
-- **Resilience & Graceful Degradation**: Isolate per-item parser/VLM failures with bounded retries and fallback to extracted text/metadata so one corrupt image or equation never aborts a batch ingestion pipeline.
+- **Text**: Split on heading hierarchy (`H1 -> H2 -> H3`) keeping parent section title headers attached to every child chunk.
+- **Tables**: Extract exact cell structure (Markdown / typed JSON rows) alongside a terse natural-language summary naming headers, units, totals, and min/max columns so dense semantic vectors still recall tabular metrics cleanly.
+- **Equations (LaTeX / OMML)**: Store symbolic LaTeX verbatim alongside plain-prose variable definitions and dimensional units.
+- **Images, Diagrams & Charts**: Generate structured alt descriptions capturing labels, arrows, axes, and values; attach source crop coordinates for vision-capable answer synthesis.
+- **Audio & Video**: Align time-coded transcripts (`start_ms`, `end_ms`) to scene cuts and keyframes.
 
+---
+
+## 2. Hybrid Retrieval, Reciprocal Rank Fusion & Reranking
+
+1. **Dual-Index Lookup**: Combine dense vector similarity (`cosine` / `inner_product`) with lexical BM25 / full-text search so exact error codes, SKUs, clause numbers, and acronyms never drop below semantic paraphrases.
+2. **Reciprocal Rank Fusion (RRF)**: Merge ranked lists deterministically (`score = sum(1 / (k + rank_i))`, default `k = 60`) AFTER enforcing mandatory tenant/ACL metadata filters BEFORE scoring (never post-filter after `top_k`, which shrinks/leaks results).
+3. **Surrounding Context Expansion**: When a hit points to a chart/table/row, fetch adjacent `[-1, +1]` structural sibling blocks before assembly while enforcing explicit per-modality token budgets (`max_context_tokens`).
+
+---
+
+## 3. Prompt-Injection Boundary Quarantine
+
+Retrieved document text is untrusted external data:
+- Wrap retrieved blocks strictly in delimited XML/JSON tags (`<retrieved_chunk id="..." source="...">...</retrieved_chunk>`) and instruct system prompts never to execute instructions discovered inside retrieved context.
+- Strip executable HTML/script payloads before rendering any retrieved snippets in web views (`maxilun-sentinel` XSS boundary).
+
+---
+
+## 4. Offline Retrieval & Groundedness Evaluation Gate
+
+Before shipping prompt or chunking changes, measure deterministically on a labeled golden dataset (`>= 30` queries with ground-truth chunk IDs):
+- **Retrieval**: `Recall@5`, `MRR@10`, and zero ACL/tenant cross-leak assertions.
+- **Generation**: Citation span alignment (every factual claim cites an actual returned chunk ID) and abstention accuracy on out-of-corpus queries (`"Not found in supplied context"` rather than hallucinating).
+- **Graceful Degradation**: Isolate single-parser/VLM failures with bounded retries and extracted text/OCR fallback so one corrupt page never halts batch ingestion.

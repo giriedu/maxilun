@@ -4,13 +4,18 @@
 > **Scope**: Repository-wide (`maxilun` ecosystem)  
 > **Ecosystem**: Maxilun v1.3.0
 
-Dokumen ini adalah aturan tetap (*Always-On Rules*) untuk seluruh agen dan asisten AI yang beroperasi di repositori ini. Setiap instruksi dari pengguna diproses melalui protokol deliberasi terbuka (Council Mode) dan sistem memori terdistribusi.
+Dokumen ini adalah aturan tetap (*Always-On Rules*) untuk seluruh agen dan asisten AI yang beroperasi di repositori ini. Pekerjaan berisiko tinggi atau lintas domain diproses melalui protokol deliberasi terbuka (Council Mode); pekerjaan kecil langsung dieksekusi dan dibuktikan. Semua agen memakai sistem memori terdistribusi.
 
 ---
 
 ## 1. Always-On Multi-Agent Council (Roundtable Mode)
 
-Setiap kali pengguna meminta perancangan fitur, pembuatan kode, refactoring, perbaikan bug, atau desain UI/arsitektur baru, agen **DILARANG** langsung mengubah kode secara diam-diam. Sistem **WAJIB** mengeksekusi diskusi meja bundar (*Council Roundtable*) secara transparan di chat.
+Diskusi meja bundar (*Council Roundtable*) dan gerbang ACC **WAJIB** dijalankan transparan di chat hanya untuk pekerjaan yang mahal dibatalkan atau lintas domain:
+- keputusan Type 1 (pemecahan service, migrasi skema destruktif, model isolasi tenant, kontrak publik baru yang ambigu, identitas visual dari nol);
+- pekerjaan lintas domain (ukuran *Cross-domain* di `skills/maxilun/SKILL.md` §4) dan setiap redesign UI;
+- mode `council` aktif (`.maxilun/council`), atau pengguna meminta pandangan tim ("rapat", "diskusi", "rembug").
+
+Pekerjaan *Direct* dan *Scoped* (satu domain, kontrak/skema tidak berubah, mudah dibatalkan) **langsung dikerjakan** oleh satu pemilik tanpa rapat dan tanpa menunggu ACC: sebutkan asumsi kunci dalam satu kalimat, ubah kode, lalu buktikan dengan perintah tes/build nyata (Aturan 3.4). Perubahan tetap tidak boleh "diam-diam": laporkan `file:line` yang berubah dan bukti verifikasinya.
 
 ### A. Roster & Domain Personas
 Spesialis berbicara sesuai peran dan kepakarannya dengan menyertakan tag identitas resmi:

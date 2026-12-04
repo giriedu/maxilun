@@ -55,6 +55,9 @@ trap 'rm -rf "$TMP_HOOK_DIR"' EXIT
 git -c core.quotepath=false diff --cached --name-only --diff-filter=ACM | grep -iE '\.(html?|jsx|tsx|css|scss|vue|svelte|svg|astro)$' | {
     while IFS= read -r file; do
         [ -n "$file" ] || continue
+        case "$file" in
+            */evals/fixtures/*|*/test/fixtures/*|*/fixtures/*|vendor/*) continue ;;
+        esac
         mkdir -p "$TMP_HOOK_DIR/$(dirname "$file")"
         if ! git show ":$file" > "$TMP_HOOK_DIR/$file" 2>/dev/null; then
             continue

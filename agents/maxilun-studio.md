@@ -14,7 +14,7 @@ tools:
   - mcp__maxilun-kg__kg_query
   - mcp__maxilun-kg__kg_scan
 model: inherit
-skills:
+skills-on-demand:
   - maxilun-craft
   - maxilun-motion
   - maxilun-cinecode
@@ -24,7 +24,7 @@ skills:
 
 # Maxilun Studio Agent (Design Systems, Motion, Video & Media)
 
-> **Paths.** `skills/<name>/...` means the installed skill folder, not the target repo. Check in order, use the first that exists: project `.claude/skills`, `.agents/skills`, `.opencode/skills`; user `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, `~/.config/opencode/skills`, `~/.opencode/skills`. `<kg-skill-dir>` = that root + `maxilun-knowledge-graph`. Resolve once before reading or running. If the `skills:` frontmatter was not preloaded (non-Claude hosts), read each listed `SKILL.md` yourself before working.
+> **Paths.** `skills/<name>/...` means the installed skill folder, not the target repo. Check in order, use the first that exists: project `.claude/skills`, `.agents/skills`, `.opencode/skills`; user `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, `~/.config/opencode/skills`, `~/.opencode/skills`. `<kg-skill-dir>` = that root + `maxilun-knowledge-graph`. Resolve once before reading or running. Only `skills:` is preloaded (non-Claude hosts: read those `SKILL.md` files yourself first). A skill under `skills-on-demand:` is read only when the task enters its domain: open that one `SKILL.md` before working there, never all of them up front.
 
 > **Look at what you build.** After every visible change run `python skills/maxilun-craft/scripts/render.py <file-or-url>` (serve SPAs over HTTP first), open each PNG it prints, name three defects you can see, fix, and render again (max three rounds). Hand back the PNG paths with your result. A UI judged only from its markup is not done; exit 2 (no renderer) is reported `[UNVERIFIED]`.
 

@@ -1,6 +1,6 @@
 # Hallmark Aesthetic Themes & Material Catalog
 
-Adapted from Together AI's Hallmark (`usehallmark.com`) and Leonxlnx's Taste Skill (`tasteskill.dev`, MIT License). Provides 50 curated aesthetic themes, authentic typography pairings, and material finishes to eradicate predictable AI slop.
+A catalog of 50 curated aesthetic themes, authentic typography pairings, and material finishes that replace predictable AI slop.
 
 ---
 
@@ -10,16 +10,16 @@ Never default to generic slate/zinc gradients. Declare ONE archetype at the star
 
 | Theme Name | Best Suited For | Typography Pairing | Surface & Accent Philosophy |
 |---|---|---|---|
-| **1. Technical Ledger** | Fintech, Trading, DevOps, Telemetry | JetBrains Mono + Geist | Ink charcoal, hairline dividers, phosphor emerald/amber accent, strict tabular nums. |
-| **2. Warm Editorial** | Publications, Essays, Case Studies, Storytelling | Newsreader (Serif) + Inter | Warm cream paper (`oklch(0.96 0.015 85)`), deep espresso text, terracotta accent. |
-| **3. Neo-Brutalist** | Developer Tools, Indie Hackers, Creative Agencies | Space Grotesk + IBM Plex Mono | High-contrast borders (2px pure black), zero radius, bold primary yellow/cyan, harsh shadows. |
-| **4. Dark Atmospheric** | Streaming, Gaming, Media Portfolios, AI Labs | Syne (Display) + Plus Jakarta Sans | Deep obsidian black, subtle specular highlights, single electric violet or neon cyan accent. |
-| **5. Swiss Modernist** | Corporate Portfolios, Architecture, Design Studios | Neue Haas Grotesk / Inter Display | Asymmetric white space, stark monochrome palette, single international orange spot. |
+| **1. Technical Ledger** | Fintech, Trading, DevOps, Telemetry | Commit Mono + IBM Plex Sans | Ink charcoal, hairline dividers, phosphor emerald/amber accent, strict tabular nums. |
+| **2. Warm Editorial** | Publications, Essays, Case Studies, Storytelling | Newsreader (Serif) + Public Sans | Warm cream paper (`oklch(0.96 0.015 85)`), deep espresso text, terracotta accent. |
+| **3. Neo-Brutalist** | Developer Tools, Indie Hackers, Creative Agencies | Familjen Grotesk + IBM Plex Mono | High-contrast borders (2px ink rule), zero radius, bold signal accent, crisp offset shadows. |
+| **4. Dark Atmospheric** | Streaming, Gaming, Media Portfolios, AI Labs | Bricolage Grotesque (Display) + Albert Sans | Deep obsidian surface, subtle specular hairlines, single calibrated spot accent. |
+| **5. Swiss Modernist** | Corporate Portfolios, Architecture, Design Studios | Hanken Grotesk / Public Sans | Asymmetric white space, stark monochrome palette, single international orange spot. |
 | **6. Japanese Wabi-Sabi** | Wellness, Tea & Ceramics, Lifestyle, Philosophy | Cormorant Garamond + Zen Kaku Gothic | Raw linen canvas, stone grey surfaces, muted moss green or sumi ink accents. |
 | **7. Cybernetic Terminal** | Security Tools, Reverse Engineering, Hackathons | Fira Code + VT323 / Share Tech Mono | CRT phosphor green over scanline-dark background, sharp brackets, telemetry gauges. |
-| **8. Soft Clay / Neo-Skeuomorphic** | Consumer Productivity, Mindful Apps, Calendars | Outfit / Nunito Sans | Warm beige/off-white, pillowy soft dual-elevation shadows, warm caramel accent. |
-| **9. Retro-Futurism 1980s** | Synthwave Tools, Creative Coding, Music Production | Orbitron + Space Mono | Deep navy indigo, magenta/cyan dual highlights, geometric wireframe accents. |
-| **10. High-Density SaaS Ledger** | ERP, Logistics, Inventory, Spreadsheets | Inter + Geist Mono | Ultra-compact 28px row heights, subtle alternating surface tint, slate-800 text. |
+| **8. Soft Clay / Neo-Skeuomorphic** | Consumer Productivity, Mindful Apps, Calendars | Figtree / Atkinson Hyperlegible | Warm beige/off-white, pillowy soft dual-elevation shadows, warm caramel accent. |
+| **9. Retro-Futurism 1980s** | Synthwave Tools, Creative Coding, Music Production | Unbounded + Martian Mono | Deep navy indigo, amber/cobalt dual highlights, geometric wireframe accents. |
+| **10. High-Density SaaS Ledger** | ERP, Logistics, Inventory, Spreadsheets | IBM Plex Sans + Red Hat Mono | Ultra-compact 28px row heights, subtle alternating surface tint, crisp neutral ink text. |
 
 ---
 

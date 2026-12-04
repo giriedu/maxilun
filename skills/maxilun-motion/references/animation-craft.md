@@ -2,7 +2,6 @@
 
 > **Status**: Reference Document  
 > **Specialist**: `maxilun-motion` & `maxilun-craft`  
-> **Source Attribution**: Synthesized from modern animation craft principles (MIT License, see `CREDITS.md`)
 
 This document codifies the technical invariants, physics curves, and performance guardrails required to build software that feels organic, responsive, and tactile.
 

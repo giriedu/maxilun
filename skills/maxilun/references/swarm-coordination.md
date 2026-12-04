@@ -161,9 +161,9 @@ Agent count multiplies context cost before it multiplies output.
 
 ## 8. Autonomous Autoloop State Machine, Decision Cards & Routine Cycles
 
-Synthesized from production autonomous runtime paradigms (`agent-autoloop`, `AnyModelBot`, and `ai-employees`):
+Operating rules for long-running autonomous work:
 
-1. **Autoloop State Transitions (`agent-autoloop`)**:
+1. **Autoloop State Transitions**:
    - Background autonomous executions progress through an explicit state machine: `queued → claimed → done / nothing / cancelled`.
    - Temporary network or execution interruptions transition to `claimed → unknown`. An `unknown` state does not signify failure; late execution receipts are accepted, and new scheduled work may proceed without race conditions.
    - Run attempts are strictly bounded ($\le 10$ retry attempts with exponential backoff). Terminated runs cannot be re-queued without a fresh event.
@@ -181,11 +181,11 @@ Synthesized from production autonomous runtime paradigms (`agent-autoloop`, `Any
    - When an underlying provider returns a rate-limit or quota exhaustion error, the scheduler records a `limitedUntil` timestamp.
    - The coordinator suspends dispatches to that specific agent until the timestamp expires. No speculative token-burning retries are allowed during quota exhaustion.
 
-5. **Sandboxed Workspace Permission Boundaries (`AnyModelBot`)**:
+5. **Sandboxed Workspace Permission Boundaries**:
    - Each agent operates within a declared directory workspace (`cwd`).
    - Any proposed file mutation outside the active project root triggers an explicit confirmation gate. Secrets, auth tokens, and private keys are strictly scrubbed from agent logs and execution receipts (`SEC-BOT-001`).
 
-6. **Enterprise Operational Routine Contracts (`ai-employees`)**:
+6. **Enterprise Operational Routine Contracts**:
    - Scheduled autonomous work runs as defined routine contracts with standardized manifests (`WORK-CYCLE.md`, `SCHEDULE.md`, `ROLE.md`).
    - Covers 8 enterprise operational roles: Chief of Staff (fleet reconciliation, decision briefs), Ad Manager, Customer Satisfaction, GTM Engineer, Sales, SEO, Social Media, and Web Dev. Each routine defines inputs, invariants, output dossiers, and an automated verification exit code.
 

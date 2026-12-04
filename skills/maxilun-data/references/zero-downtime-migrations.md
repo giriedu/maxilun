@@ -1,47 +1,40 @@
 # Zero-Downtime Database Migrations: The Expand-Contract Pattern
 
-<!-- metadata:
-  version: "1.0.0"
-  sync_target: "skills/maxilun-data/SKILL.md"
-  origin: "Maxilun Data Engine"
--->
-
-How to change a production database schema with no service interruption (*zero-downtime migrations*) using the staged *Expand-Contract* pattern.
+How to evolve production database schemas with zero downtime and backward compatibility across `(N-1)` and `(N)` application instances.
 
 ---
 
 ## 1. The Four Phases of Expand-Contract
 
-Never ship a *breaking* schema change (such as renaming a column or moving a relation) in a single DDL transaction step. Use the 4-phase flow:
+Never ship a breaking rename, split, or constraint tightening in one DDL deployment:
 
 ```text
 [Phase 1: Expand] ──> [Phase 2: Dual Write] ──> [Phase 3: Backfill] ──> [Phase 4: Contract]
 ```
 
-1. **Phase 1: Expand (widen the schema)**:
-   - Add a new column or table that allows `NULL`, without modifying the old column.
-   - Example: add a `phone_e164` column next to the old `phone_number` column.
-2. **Phase 2: Dual Write**:
-   - Update the application code to write to both columns (old and new) while it still reads from the old column.
-3. **Phase 3: Backfill (historical data)**:
-   - Run a batched background worker (PK cursor: `WHERE id > $last_id ORDER BY id LIMIT 1000` with a $50\text{ms}$ pause) to copy data from the old column to the new one.
-   - Do not update millions of rows at once in one giant transaction, because that locks the table exclusively.
-4. **Phase 4: Contract (shrink the schema)**:
-   - Switch application reads entirely to the new column.
-   - Once it is stable under production observation, drop the old column or mark it `deprecated` in a separate migration.
+1. **Phase 1: Expand (additive only)**: Add nullable columns or new tables without altering existing columns (`N-1` code keeps running).
+2. **Phase 2: Dual Write**: Deploy application writers updating BOTH old and new structures atomically in the same transaction while reads still target the old field.
+3. **Phase 3: Idempotent Keyset Backfill**: Migrate historical rows in resumable chunks using monotonic PK cursors (`WHERE id > $cursor ORDER BY id LIMIT 1000`) with bounded pacing (`50ms`–`100ms` delay) and stored progress checkpoints. Never execute an unbounded table-wide `UPDATE`.
+4. **Phase 4: Cutover & Contract**: Flip reads (after verifying parity count/checksum between old and new columns), observe cleanly, then drop triggers/legacy columns in a separate migration after old app containers drain.
 
 ---
 
-## 2. Safe DDL Operation Invariants (PostgreSQL / MySQL)
+## 2. Lock-Safe DDL Rules (PostgreSQL, MySQL, SQLite)
 
-1. **Lock timeout**:
-   - Set `lock_timeout = '2s'` before executing DDL, so the migration fails automatically instead of blocking the production query queue:
+### PostgreSQL
+1. **Strict Lock & Statement Timeouts**: Wrap migrations with bounded timeouts so blocked DDL aborts cleanly instead of queuing production traffic behind `AccessExclusiveLock`:
    ```sql
    SET lock_timeout = '2s';
-   ALTER TABLE orders ADD COLUMN status_code VARCHAR(32);
+   SET statement_timeout = '30s';
    ```
-2. **Index creation without a table lock**:
-   - On PostgreSQL, always use `CREATE INDEX CONCURRENTLY`.
-   - On MySQL/InnoDB, use `ALGORITHM=INPLACE, LOCK=NONE`.
-3. **Adding a column with a default value**:
-   - On PostgreSQL 11+, adding a column with a constant `DEFAULT` does not rewrite the table (*zero rewrite*). On older versions, add the column as `NULL` first, then fill it in stages.
+2. **Concurrent Index Builds**: Always create or drop indexes outside transaction blocks with `CREATE INDEX CONCURRENTLY` / `DROP INDEX CONCURRENTLY`. Verify `pg_index.indisvalid = true` afterward; drop any invalid partial index before retrying.
+3. **Two-Step Constraints (`NOT VALID` -> `VALIDATE`)**: Add `CHECK` or `FOREIGN KEY` constraints with `NOT VALID` (instant metadata lock), then run `ALTER TABLE ... VALIDATE CONSTRAINT ...` (takes a `ShareUpdateExclusiveLock`, allowing concurrent reads and writes!):
+   ```sql
+   ALTER TABLE invoices ADD CONSTRAINT fk_tenant FOREIGN KEY (tenant_id) REFERENCES tenants(id) NOT VALID;
+   ALTER TABLE invoices VALIDATE CONSTRAINT fk_tenant;
+   ```
+4. **Volatile Defaults**: Constant defaults on PG 11+ require metadata only; volatile expressions (`uuid_generate_v4()` / triggers) rewrite rows unless added `NULL` first + backfilled.
+
+### MySQL / InnoDB & SQLite
+- **MySQL**: Prefer online DDL (`ALGORITHM=INPLACE, LOCK=NONE`) or external shadow-table cutover (`gh-ost` / `pt-online-schema-change`) for huge column type rewrites.
+- **SQLite (WAL Mode)**: Keep `PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;` enabled; perform table rebuilds inside `BEGIN IMMEDIATE` transactions with foreign-key verification (`PRAGMA foreign_key_check`) before commit.

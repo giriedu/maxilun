@@ -4,6 +4,14 @@ What makes a screen read as machine-averaged. `slopscan.py` finds the ones
 marked ⌕ automatically. The rest need you to look. Each tell has the reason
 it happens and the decision that replaces it.
 
+> **Register.** The ⌕ surface tells for gradients, glow, glass, blurred blobs,
+> 800-900 display weight, all-caps labels and oversize type are `utility`
+> register rules. In the `showcase` register (`references/showcase-registers.md`)
+> they are allowed when disciplined and `slopscan.py --register showcase` reports
+> them as notes. Always wrong in both: emoji icons, hype vocabulary, fake
+> metrics, failed contrast, horizontal overflow, dead links, and text on imagery
+> with no scrim.
+
 ## A. Surface
 
 | Tell | Why it appears | Replace with |

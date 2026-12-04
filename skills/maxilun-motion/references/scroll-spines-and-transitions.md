@@ -132,27 +132,34 @@ export function navigateWithTransition(url: string, updateDOM: () => Promise<voi
 ```
 
 ```css
-/* Soft transition rules between pages */
+/* Sharp GPU compositor route cross-fade & micro-slide (never blur root layer) */
 ::view-transition-old(root) {
-  animation: 250ms cubic-bezier(0.16, 1, 0.3, 1) both fade-out;
+  animation: 200ms cubic-bezier(0.4, 0, 1, 1) both fade-out;
 }
 ::view-transition-new(root) {
-  animation: 350ms cubic-bezier(0.16, 1, 0.3, 1) both fade-in;
+  animation: 260ms cubic-bezier(0.2, 0, 0, 1) both fade-in;
 }
 
 @keyframes fade-out {
-  from { opacity: 1; filter: blur(0); }
-  to { opacity: 0; filter: blur(4px); }
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 @keyframes fade-in {
-  from { opacity: 0; filter: blur(4px); transform: translateY(12px); }
-  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Shared-element rules: each simultaneous DOM element MUST have a unique view-transition-name */
+::view-transition-group(*) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 ```

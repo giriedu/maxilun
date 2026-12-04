@@ -11,7 +11,7 @@ for arg in "$@"; do
     esac
 done
 
-echo "🌑 Installing Maxilun ${VERSION} (27 skills + 21 autonomous agents)"
+echo "🌑 Installing Maxilun ${VERSION} (28 skills + 21 autonomous agents)"
 echo ""
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -22,7 +22,7 @@ fi
 AGENTS_SRC="${SCRIPT_DIR}/agents"
 expected_skill_count=$(find "$SKILLS_SRC" -maxdepth 2 -name "SKILL.md" 2>/dev/null | wc -l | tr -d ' ')
 if [ -z "$expected_skill_count" ] || [ "$expected_skill_count" -le 0 ]; then
-    expected_skill_count=27
+    expected_skill_count=28
 fi
 CURRENT_DIR="$(pwd)"
 
@@ -112,6 +112,14 @@ install_agents() {
                 fm && /^  - (Read|Grep|Glob|Bash|Write|Edit)[[:space:]]*$/ { sub(/- [A-Za-z]+/, "- " tolower($2)) }
                 { print }
             ' "$f" > "$dest" || { echo "❌ Failed to write ${dest}" >&2; exit 1; }
+        elif [ "$format" = portable ]; then
+            # Model aliases (haiku/sonnet) are Claude Code names; other hosts keep inheriting the session model.
+            awk '
+                NR == 1 && /^---/ { fm = 1; print; next }
+                fm && /^---/ { fm = 0 }
+                fm && /^model:/ { print "model: inherit"; next }
+                { print }
+            ' "$f" > "$dest" || { echo "❌ Failed to write ${dest}" >&2; exit 1; }
         else
             cp -- "$f" "$dest" || { echo "❌ Failed to copy ${f} to ${agents_dir}" >&2; exit 1; }
         fi
@@ -169,7 +177,10 @@ install_target() {
     [ -n "$legacy_rules_dir" ] && clean_legacy_rules "$legacy_rules_dir"
 
     if [ -n "$agents_dir" ]; then
-        install_agents "$platform_name" "$agents_dir"
+        case "$platform_name" in
+            *"[CC]"*) install_agents "$platform_name" "$agents_dir" ;;
+            *) install_agents "$platform_name" "$agents_dir" portable ;;
+        esac
     fi
 
     installed_to+=("$platform_name: $target_dir")
@@ -179,7 +190,7 @@ if [ "$PROJECT_MODE" = true ]; then
     CURRENT_DIR="$(pwd)"
     install_target "Universal / Antigravity / Zed (Project)" "${CURRENT_DIR}/.agents/skills" "${CURRENT_DIR}/.agents/rules" "${CURRENT_DIR}/.agents/agents"
     install_target "OpenCode (Project)" "${CURRENT_DIR}/.opencode/skills" "${CURRENT_DIR}/.opencode/rules" "${CURRENT_DIR}/.opencode/agents"
-    install_target "[CC] / Termul (Project)" "${CURRENT_DIR}/.claude/skills" "${CURRENT_DIR}/.claude/rules" "${CURRENT_DIR}/.claude/agents"
+    install_target "[CC] / Troupe (Project)" "${CURRENT_DIR}/.claude/skills" "${CURRENT_DIR}/.claude/rules" "${CURRENT_DIR}/.claude/agents"
     install_agents "OMP (Project)" "${CURRENT_DIR}/.omp/agents" omp
     [ -d "${CURRENT_DIR}/.cursor" ] && install_target "Cursor (Project)" "${CURRENT_DIR}/.cursor/skills"
     install_target "Trae (Project)" "${CURRENT_DIR}/.trae/skills"
@@ -189,7 +200,7 @@ else
     codex_home="${CODEX_HOME:-${HOME}/.codex}"
     xdg_config="${XDG_CONFIG_HOME:-${HOME}/.config}"
     install_target "Antigravity CLI/IDE & Zed" "${HOME}/.agents/skills" "${HOME}/.agents/rules" "${HOME}/.agents/agents"
-    install_target "[CC] & Termul" "${HOME}/.claude/skills" "${HOME}/.claude/rules" "${HOME}/.claude/agents"
+    install_target "[CC] & Troupe" "${HOME}/.claude/skills" "${HOME}/.claude/rules" "${HOME}/.claude/agents"
 
     if [ -d "${HOME}/.omp" ]; then
         install_agents "OMP" "${HOME}/.omp/agent/agents" omp

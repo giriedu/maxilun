@@ -2,7 +2,7 @@
 
 Simulates the Master Orchestrator decision logic:
 - Type 1 (Irreversible / High-Cost) vs Type 2 (Reversible / Low-Cost) classification
-- Single-owner routing across the 26 specialists (27 skills total)
+- Single-owner routing across the 27 specialists (28 skills total)
 - Conditional companion attachment at hard capability boundaries
 - Pre-flight Knowledge Graph inspection recommendation
 """
@@ -82,7 +82,7 @@ class MaxilunRouter:
                     return True
             return False
 
-        if match_tokens(["hunt", "bug bounty", "pentest", "uji penetrasi", "idor", "attack surface", "poc exploit", "dast", "audit kerentanan", "bounty", "vulnerability hunting"]):
+        if match_tokens(["hunt", "bug bounty", "pentest", "uji penetrasi", "idor", "attack surface", "poc exploit", "dast", "audit kerentanan", "bounty", "vulnerability hunting", "security gate", "release gate", "gerbang keamanan"]):
             owner = "maxilun-hunt"
             rationale = "Adversarial vulnerability hunting, attack surface verification, and 7-Question Gate proof triage."
             pre_flight = "Check target scope allowlist (zero out-of-scope invariant), non-destructive testing boundaries, and baseline auth sessions."
@@ -114,6 +114,12 @@ class MaxilunRouter:
             companions.append("maxilun-data")
             rationale = "Cryptographic webhook signature verification and idempotent payload mutation."
             pre_flight = "Check webhook replay window, raw body HMAC, and database idempotency table."
+
+        elif match_tokens(["100x", "verified prototype", "prototype terverifikasi"]):
+            owner = "maxilun-100x"
+            rationale = "Vendored 100x workflow: brief to verified, reviewed prototype."
+            pre_flight = "Read vendor/100x/skills/<mode>/SKILL.md and check Node >= 22 with the 100x CLI."
+            companions.append("maxilun-verify")
 
         elif match_tokens(["figcraft", "live canvas", "desain kanvas desktop", "kanvas live", "figcraft mcp", "figcraft swarm"]):
             owner = "maxilun-figcraft"

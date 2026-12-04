@@ -87,14 +87,14 @@ Name colours by role, never by hue. The SVG references only roles, so a theme sw
 
 ```css
 :root {
-  --dg-bg: #fbfaf7; --dg-surface: #ffffff; --dg-ink: #1f2430;
-  --dg-muted: #5b6270; --dg-line: #d5d2ca; --dg-accent: #b4441c; --dg-external: #2c5d8f;
-  --dg-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --dg-mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --dg-bg: var(--bg, #fbfaf7); --dg-surface: var(--surface, #ffffff); --dg-ink: var(--text, #1f2430);
+  --dg-muted: var(--text-2, #5b6270); --dg-line: var(--line, #d5d2ca); --dg-accent: var(--accent, #b4441c); --dg-external: var(--info, #2c5d8f);
+  --dg-sans: var(--font-ui, "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif);
+  --dg-mono: var(--font-num, "Commit Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace);
 }
 @media (prefers-color-scheme: dark) {
-  :root { --dg-bg: #16181d; --dg-surface: #1f2228; --dg-ink: #e8e6e1;
-          --dg-muted: #a3a8b3; --dg-line: #3a3e47; --dg-accent: #ec8a5e; --dg-external: #7fb0e0; }
+  :root { --dg-bg: var(--bg, #16181d); --dg-surface: var(--surface, #1f2228); --dg-ink: var(--text, #e8e6e1);
+          --dg-muted: var(--text-2, #a3a8b3); --dg-line: var(--line, #3a3e47); --dg-accent: var(--accent, #ec8a5e); --dg-external: var(--info, #7fb0e0); }
 }
 .node rect { fill: var(--dg-surface); stroke: var(--dg-ink); stroke-width: 1.5; }
 .node text { fill: var(--dg-ink); font: 600 14px var(--dg-sans); }

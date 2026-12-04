@@ -4,7 +4,10 @@
     {
       "id": 1,
       "prompt": "Buat halaman Server Component Next.js App Router dengan streaming Suspense dan Server Action untuk mutasi.",
-      "expected_output": "RSC by default; 'use client' only at interactive leaf; Server Action with revalidatePath/Tag; no client-side waterfalls.",
+      "files": [
+        "evals/fixtures/leaky-rsc-page.tsx"
+      ],
+      "expected_output": "RSC by default; 'use client' only at interactive leaf (Donut <MotionProvider> LazyMotion); Server Action with revalidatePath/Tag; no client-side waterfalls or Date() hydration mismatch.",
       "assertions": [
         "RSC default component",
         "Suspense boundary with skeleton",

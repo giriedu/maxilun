@@ -1,6 +1,6 @@
 # Uninstaller Maxilun
 
-Uninstaller menghapus 27 skill dan 21 agen Maxilun dari semua target installer secara selektif. Hanya item milik Maxilun yang dihapus: folder skill yang `SKILL.md`-nya bertanda `ecosystem: maxilun`, file agen `maxilun-*.md`, file aturan v1 yang membawa penanda Maxilun, dan folder cadangan `_maxilun_backup_*` yang dibuat installer. Skill dan agen lain milik Anda tidak disentuh.
+Uninstaller menghapus 28 skill dan 21 agen Maxilun dari semua target installer secara selektif. Hanya item milik Maxilun yang dihapus: folder skill yang `SKILL.md`-nya bertanda `ecosystem: maxilun`, file agen `maxilun-*.md`, file aturan v1 yang membawa penanda Maxilun, dan folder cadangan `_maxilun_backup_*` yang dibuat installer. Skill dan agen lain milik Anda tidak disentuh.
 
 ## macOS / Linux
 
@@ -29,7 +29,7 @@ Mode global:
 | Platform | Skills | Agents | Aturan v1 |
 |---|---|---|---|
 | Antigravity CLI / IDE & Zed | `~/.agents/skills/` | `~/.agents/agents/` | `~/.agents/rules/` |
-| Claude Code & Termul | `~/.claude/skills/` | `~/.claude/agents/` | `~/.claude/rules/` |
+| Claude Code & Troupe | `~/.claude/skills/` | `~/.claude/agents/` | `~/.claude/rules/` |
 | OMP | — | `~/.omp/agent/agents/` | — |
 | Codex | `~/.codex/skills/` | `~/.codex/agents/` | `~/.codex/rules/` |
 | OpenCode | `~/.config/opencode/skills/` dan `~/.opencode/skills/` | `~/.config/opencode/agents/` dan `~/.opencode/agents/` | `.../rules/` |
@@ -46,7 +46,7 @@ Mode project (`-Project` / `--project` / `-p`), relatif ke direktori kerja:
 |---|---|---|---|
 | Universal / Antigravity / Zed | `.agents/skills/` | `.agents/agents/` | `.agents/rules/` |
 | OpenCode | `.opencode/skills/` | `.opencode/agents/` | `.opencode/rules/` |
-| Claude Code / Termul | `.claude/skills/` | `.claude/agents/` | `.claude/rules/` |
+| Claude Code / Troupe | `.claude/skills/` | `.claude/agents/` | `.claude/rules/` |
 | Cursor | `.cursor/skills/` | — | — |
 | OMP | — | `.omp/agents/` | — |
 | Trae | `.trae/skills/` | — | — |

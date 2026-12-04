@@ -79,24 +79,25 @@ Avoid cheap color filters; use a subtle zoom inside an `overflow: hidden` contai
 ```css
 .craft-media-frame {
   overflow: hidden;
-  border-radius: var(--radius-md);
+  border-radius: var(--r);
 }
-.craft-media-frame img,
-.craft-media-frame video {
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
-}
-.craft-media-frame:hover img,
-.craft-media-frame:hover video {
-  transform: scale(1.05);
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .craft-media-frame img,
+  .craft-media-frame video {
+    transition: transform var(--d-2) var(--ease-enter);
+  }
+  .craft-media-frame:hover img,
+  .craft-media-frame:hover video {
+    transform: scale(1.02);
+  }
 }
 ```
 
 ### 3.3 Global Text Selection Color
 ```css
 ::selection {
-  background: var(--color-accent-solid);
-  color: var(--color-accent-contrast);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 ```
 
@@ -112,6 +113,6 @@ Before handing over the site, estimate the jury score yourself:
 | Evaluation Dimension | Indicators That Pass at Score $\ge 7.0$ | Violation Symptoms (Cap the Score at $< 6.5$) |
 |---|---|---|
 | **Design (40%)** | Calibrated grid, role-based type scale, 1 primary action, neutral 1px hairline border, authentic photos/copy. | Template smell, rainbow gradient on headings, glowing neon borders, random vertical spacing. |
-| **Usability (30%)** | Stretch targets $LCP < 1.5\text{s}$, $INP < 100\text{ms}$ (blocking gate: $LCP \le 2.5\text{s}$, $INP \le 200\text{ms}$), no scroll leak at 375px, visible keyboard focus ring, navbar $\le 64\text{px}$. | Frozen scroll-jacking, overflowing mobile menu, input font $<16\text{px}$, dead links. |
+| **Usability (30%)** | Stretch targets $LCP < 1.5\text{s}$, $INP < 100\text{ms}$ (blocking gate: $LCP \le 2.5\text{s}$, $INP \le 200\text{ms}$), zero horizontal overflow at `320px/360px/768px/1440px`, visible keyboard focus ring, navbar $\le 64\text{px}$. | Frozen scroll-jacking, overflowing mobile menu, input font $<16\text{px}$, dead links. |
 | **Creativity (20%)** | One strong signature moment, a living domain artifact (*The Living Engine*), tactile micro-interactions. | 20 scattered animation effects, fictional 3D particle canvas unrelated to function, cliché pill capsule. |
 | **Content (10%)** | Copywriting oriented to real tasks, verified metric numbers, zero lorem ipsum text or cheap emoji. | Empty brochure slogans (*"Revolutionize Your Experience"*), text cut off at the canvas edge, emoji on buttons. |

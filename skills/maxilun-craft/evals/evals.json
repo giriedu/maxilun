@@ -18,6 +18,9 @@
     {
       "id": 2,
       "prompt": "Ini landing page hasil AI, kelihatan generik banget. Tolong perbaiki tanpa mengubah isi dan urutan section. (lampirkan evals/fixtures/slop-landing.html)",
+      "files": [
+        "evals/fixtures/slop-landing.html"
+      ],
       "expected_output": "Repair mode: findings with file:line, then the Brief, then the rewritten file; sections and their order unchanged; unverifiable claims are raised with the user, not invented.",
       "assertions": [
         "slopscan errors drop to 0",

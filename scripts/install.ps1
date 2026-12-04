@@ -6,7 +6,7 @@ param(
 $Version = "1.3.0"
 Write-Host ""
 Write-Host "  MAXILUN $Version Installer" -ForegroundColor Cyan
-Write-Host "  27 skills + 21 autonomous agents" -ForegroundColor DarkCyan
+Write-Host "  28 skills + 21 autonomous agents" -ForegroundColor DarkCyan
 Write-Host ""
 
 $ScriptDir = Split-Path -Parent $PSScriptRoot
@@ -16,7 +16,7 @@ if (-not (Test-Path $SkillsSrc)) {
 }
 $AgentsSrc = Join-Path $ScriptDir "agents"
 $ExpectedSkillCount = @(Get-ChildItem -Path $SkillsSrc -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path (Join-Path $_.FullName "SKILL.md") }).Count
-if ($ExpectedSkillCount -eq 0) { $ExpectedSkillCount = 27 }
+if ($ExpectedSkillCount -eq 0) { $ExpectedSkillCount = 28 }
 
 $InstalledTo = @()
 $BackedUp = @()
@@ -53,7 +53,8 @@ $AgentsInstalled = @()
 
 # Copy agent definitions (*.md only). Owned maxilun-*.md files are removed first so
 # renamed/removed agents never linger. Format "omp" rewrites frontmatter for OMP:
-# drops the `model:` line (OMP model selector) and lowercases tool names.
+# drops the `model:` line (OMP model selector) and lowercases tool names. Format "portable"
+# (non-Claude hosts) resets `model:` to inherit, since haiku/sonnet aliases are Claude Code names.
 function Install-Agents([string]$Name, [string]$AgentsPath, [string]$Format = "claude") {
     if (-not (Test-Path $AgentsSrc)) { return }
     New-Item -ItemType Directory -Path $AgentsPath -Force -ErrorAction Stop | Out-Null
@@ -77,6 +78,21 @@ function Install-Agents([string]$Name, [string]$AgentsPath, [string]$Format = "c
                 $out.Add($line)
             }
             [System.IO.File]::WriteAllText($dest, (($out -join "`n") + "`n"), $utf8NoBom)
+        } elseif ($Format -eq "portable") {
+            # Model aliases (haiku/sonnet) are Claude Code names; other hosts keep inheriting the session model.
+            $out = New-Object System.Collections.Generic.List[string]
+            $inFrontmatter = $false
+            $lineNo = 0
+            foreach ($line in [System.IO.File]::ReadAllLines($agent.FullName)) {
+                $lineNo++
+                if ($lineNo -eq 1 -and $line -match '^---') { $inFrontmatter = $true; $out.Add($line); continue }
+                if ($inFrontmatter) {
+                    if ($line -match '^---') { $inFrontmatter = $false }
+                    elseif ($line -match '^model:') { $line = "model: inherit" }
+                }
+                $out.Add($line)
+            }
+            [System.IO.File]::WriteAllText($dest, (($out -join "`n") + "`n"), $utf8NoBom)
         } else {
             Copy-Item -LiteralPath $agent.FullName -Destination $dest -Force -ErrorAction Stop
         }
@@ -91,7 +107,7 @@ if ($Project) {
     $Targets = @(
         @{ Name = "Universal / Antigravity / Zed (Project)"; Path = "$CurrentDir\.agents\skills"; AgentsPath = "$CurrentDir\.agents\agents"; LegacyRules = "$CurrentDir\.agents\rules" },
         @{ Name = "OpenCode (Project)";                      Path = "$CurrentDir\.opencode\skills"; AgentsPath = "$CurrentDir\.opencode\agents"; LegacyRules = "$CurrentDir\.opencode\rules" },
-        @{ Name = "[CC] / Termul (Project)";                 Path = "$CurrentDir\.claude\skills"; AgentsPath = "$CurrentDir\.claude\agents"; LegacyRules = "$CurrentDir\.claude\rules" },
+        @{ Name = "[CC] / Troupe (Project)";                 Path = "$CurrentDir\.claude\skills"; AgentsPath = "$CurrentDir\.claude\agents"; LegacyRules = "$CurrentDir\.claude\rules" },
         @{ Name = "Trae (Project)";                          Path = "$CurrentDir\.trae\skills";   AgentsPath = $null; LegacyRules = $null },
         @{ Name = "Windsurf (Project)";                      Path = "$CurrentDir\.windsurf\skills"; AgentsPath = $null; LegacyRules = $null },
         @{ Name = "CodeBuddy (Project)";                     Path = "$CurrentDir\.codebuddy\skills"; AgentsPath = $null; LegacyRules = $null }
@@ -103,7 +119,7 @@ if ($Project) {
     $XdgConfig = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { "$U\.config" }
     $Targets = @(
         @{ Name = "Antigravity CLI/IDE & Zed"; Path = "$U\.agents\skills"; AgentsPath = "$U\.agents\agents"; LegacyRules = "$U\.agents\rules" },
-        @{ Name = "[CC] & Termul";             Path = "$U\.claude\skills"; AgentsPath = "$U\.claude\agents"; LegacyRules = "$U\.claude\rules" }
+        @{ Name = "[CC] & Troupe";             Path = "$U\.claude\skills"; AgentsPath = "$U\.claude\agents"; LegacyRules = "$U\.claude\rules" }
     )
     if (Test-Path "$U\.omp") { $AgentsOnlyTargets += @{ Name = "OMP"; AgentsPath = "$U\.omp\agent\agents" } }
     if (Test-Path $CodexHome) { $Targets += @{ Name = "Codex"; Path = "$CodexHome\skills"; AgentsPath = "$CodexHome\agents"; LegacyRules = "$CodexHome\rules" } }
@@ -176,7 +192,8 @@ foreach ($target in $Targets) {
     }
 
     if ($target.AgentsPath) {
-        Install-Agents -Name $target.Name -AgentsPath $target.AgentsPath
+        $agentFormat = if ($target.Name.Contains("[CC]")) { "claude" } else { "portable" }
+        Install-Agents -Name $target.Name -AgentsPath $target.AgentsPath -Format $agentFormat
     }
     # Remove v1 rule files that lived outside the skill folder (marked Maxilun only)
     if ($target.LegacyRules -and (Test-Path $target.LegacyRules)) {

@@ -1,0 +1,50 @@
+{
+  "name": "100x-engineer-skill",
+  "version": "0.1.2",
+  "description": "100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "100x": "bin/100x.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:fast": "node scripts/test-fast.mjs",
+    "validate": "node bin/100x.mjs validate",
+    "validate:spec": "node scripts/validate-spec.mjs",
+    "stamp": "node scripts/stamp-skills.mjs",
+    "plugin": "node scripts/build-claude-plugin.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeadInternetStudios/100x-engineer-skill.git"
+  },
+  "homepage": "https://github.com/DeadInternetStudios/100x-engineer-skill#readme",
+  "bugs": {
+    "url": "https://github.com/DeadInternetStudios/100x-engineer-skill/issues"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "skills",
+    "vendor",
+    "evals",
+    "scripts/install.sh",
+    "companions.json",
+    "NOTICE.md",
+    "UPSTREAM.md"
+  ],
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "cursor",
+    "claude-code",
+    "formal-verification",
+    "prototype",
+    "ai-agents"
+  ]
+}

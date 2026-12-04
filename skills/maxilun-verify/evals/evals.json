@@ -16,7 +16,12 @@
     {
       "id": 2,
       "prompt": "Cek apakah PR ini sudah siap merge atau masih ada regresi visual dan a11y.",
-      "expected_output": "Checks WCAG AA contrast (4.5:1), keyboard focus order, mobile 375px responsiveness, and runs linter; flags concrete failures with exact line numbers.",
+      "files": [
+        "evals/fixtures/clean-surface.html",
+        "evals/fixtures/reflow-overflow.html",
+        "evals/fixtures/render-probe-pass.json"
+      ],
+      "expected_output": "Checks WCAG AA contrast (4.5:1), keyboard focus order, 320/360/768/1440px viewport overflow via render.py --json + verify_engine.py; flags concrete failures with exact line numbers.",
       "assertions": [
         "verifies contrast ratio",
         "checks 375px viewport overflow",

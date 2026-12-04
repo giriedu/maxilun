@@ -1,6 +1,6 @@
 # Hue Brand-to-Token Ingestion Model & OKLCH Architecture
 
-Adapted from Dominik Martin's Hue framework (`hueapp.io`, MIT License). Automates the translation of brand identity into a complete, mathematically balanced design system (`design-model.yaml` or `docs/DESIGN.md`) using perceptual OKLCH color spaces.
+Automates the translation of brand identity into a complete, mathematically balanced design system (`design-model.yaml` or `docs/DESIGN.md`) using perceptual OKLCH color spaces.
 
 ---
 
@@ -24,9 +24,9 @@ brand:
   voice: ["authoritative", "precise", "restrained", "non-speculative"]
 
 typography:
-  display: "Geist, sans-serif"
-  body: "Geist, sans-serif"
-  mono: "JetBrains Mono, monospace"
+  display: "\"Bricolage Grotesque\", sans-serif"
+  body: "\"IBM Plex Sans\", sans-serif"
+  mono: "\"Commit Mono\", monospace"
   scale_ratio: 1.25 # Major Third
   base_size_px: 16
 

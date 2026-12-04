@@ -2,7 +2,6 @@
 
 > **Status**: Reference Document  
 > **Specialist**: `maxilun-game` & `maxilun-motion`  
-> **Source Attribution**: Synthesized from Game Feel Prompts (see `CREDITS.md`)
 
 "Juice" is the non-functional audiovisual feedback that gives digital interactions tangible weight, visceral satisfaction, and physical momentum. Without juice, mechanics feel dry, clinical, and unresponsive. This reference documents implementation recipes across Godot 4, Unity, and interactive WebGL/Canvas runtimes.
 

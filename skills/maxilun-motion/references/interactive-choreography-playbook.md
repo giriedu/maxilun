@@ -93,38 +93,41 @@ ScrollTrigger.matchMedia({
 
 ---
 
-## 2. Framer Motion (Motion): Interface Transitions & Semantic Layout
+## 2. Motion (`motion/react` `LazyMotion`): Interface Transitions & Semantic Layout
 
-Use Framer Motion for shared element transitions and gesture physics.
+Use `LazyMotion` (`domMax` locally scoped for shared `layoutId` or `drag`) + `m.*` rather than importing monolithic `framer-motion` bundles.
 
 ### A. Shared Element Transition via `layoutId`
-Move an element from a list to its detail view without a reload or visual jump:
+Move an element from a list to its detail view inside one `<LazyMotion features={domMax} strict>` boundary:
 ```tsx
-import { motion, AnimatePresence } from 'framer-motion';
+'use client';
+import { LazyMotion, domMax, m } from 'motion/react';
 
-export function CardItem({ item, isSelected, onSelect }: CardItemProps) {
+export function CardItem({ item, onSelect }: CardItemProps) {
   return (
-    <motion.div
-      layoutId={`card-container-${item.id}`}
-      onClick={onSelect}
-      className="p-6 bg-stone-900 border border-stone-800 rounded-xl cursor-pointer"
-      whileHover={{ y: -4 }}
-      transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-    >
-      <motion.div layoutId={`card-badge-${item.id}`} className="text-xs font-mono text-emerald-400">
-        {item.category}
-      </motion.div>
-      <motion.h3 layoutId={`card-title-${item.id}`} className="text-xl font-bold text-stone-100">
-        {item.title}
-      </motion.h3>
-    </motion.div>
+    <LazyMotion features={domMax} strict>
+      <m.div
+        layoutId={`card-container-${item.id}`}
+        onClick={onSelect}
+        className="p-6 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--r-lg)] cursor-pointer"
+        whileHover={{ y: -4 }}
+        transition={{ type: 'spring', stiffness: 350, damping: 25 }}
+      >
+        <m.div layoutId={`card-badge-${item.id}`} className="text-xs font-mono text-[var(--accent)]">
+          {item.category}
+        </m.div>
+        <m.h3 layoutId={`card-title-${item.id}`} className="text-xl font-semibold text-[var(--text)]">
+          {item.title}
+        </m.h3>
+      </m.div>
+    </LazyMotion>
   );
 }
 ```
 
 ### B. Drag Gesture & Critically Damped Spring (Zero Overshoot on High-Frequency)
 ```tsx
-<motion.div
+<m.div
   drag="x"
   dragConstraints={{ left: -100, right: 100 }}
   dragElastic={0.2}
@@ -135,10 +138,10 @@ export function CardItem({ item, isSelected, onSelect }: CardItemProps) {
     damping: 35,    // Critical damping suppresses excess oscillation
     mass: 1
   }}
-  className="w-full bg-stone-900 p-4 rounded-lg select-none"
+  className="w-full bg-[var(--surface)] border border-[var(--line)] p-4 rounded-[var(--r)] select-none"
 >
   Drag for quick actions
-</motion.div>
+</m.div>
 ```
 
 ---
@@ -159,42 +162,42 @@ Use state-machine vector animation when a graphic must react directly to pointer
 
 ---
 
-## 4. Smooth Page Transitions (Barba.js & View Transitions API)
+## 4. Smooth Page Transitions (MPA Cross-Document & SPA View Transitions API)
 
-Transition between pages without triggering a white-flash reload:
+Never replace whole DOM subtrees via raw `DOMParser().parseFromString()` + `.replaceWith()` (which strips attached event listeners and risks executing unvalidated markup). Use native cross-document View Transitions for MPAs or trigger `document.startViewTransition` / React 19 `<ViewTransition>` inside a typed client router:
 
-### Modern Native Approach (View Transitions API):
-```javascript
-// Navigate with a native transition and no extra dependency
-export function navigateWithTransition(url) {
-  if (!document.startViewTransition) {
-    window.location.href = url;
+### Native SPA & Cross-Document Approach:
+```typescript
+// Trigger atomic SPA state commit inside document.startViewTransition
+export function commitWithTransition(commitStateUpdate: () => Promise<void> | void) {
+  if (
+    !document.startViewTransition ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    commitStateUpdate();
     return;
   }
-
-  document.startViewTransition(async () => {
-    const res = await fetch(url);
-    const html = await res.text();
-    const newDoc = new DOMParser().parseFromString(html, 'text/html');
-
-    document.querySelector('#app-root').replaceWith(newDoc.querySelector('#app-root'));
-    document.title = newDoc.title;
-  });
+  document.startViewTransition(() => commitStateUpdate());
 }
 ```
 
-### CSS View Transition Companion:
 ```css
+/* Native same-origin MPA transition without JavaScript scraping */
+@view-transition {
+  navigation: auto;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 250ms;
+  animation-duration: 240ms;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 ```

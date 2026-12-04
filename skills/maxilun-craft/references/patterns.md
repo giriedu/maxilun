@@ -14,23 +14,34 @@ opened? A dashboard nobody acts on is a poster.
 
 - **One lead region** answering the Job (the trend, the queue, today's
   list). It takes the most area and the Spotlight.
-- **Supporting figures** as a compact strip: label, value, comparison with
-  its reference (`vs last month`, `dari 312 siswa`). Three to five. No icons,
-  no mini charts, no coloured tiles.
+- **Supporting figures**, only when the Job needs comparison numbers: label, value, comparison with
+  its reference (`vs last month`, `dari 312 siswa`), as a compact strip or as plain
+  facts beside the Spotlight number. Zero to five; a domain brief that bans tiles
+  wins over this default. No icons, no mini charts, no coloured tiles.
 - **A work list** (what needs attention) usually beats a second chart.
   People act on rows, not on bars.
 - Supporting regions differ in kind and size from the lead: chart + list,
   not chart + chart.
-- Page title is the scope and the period, with the period control next to it.
+- Page title is the scope. Add a period control next to it only when the
+  data has two or more periods to choose between; with one period, state it
+  in the title or subtitle and omit the control (no dead controls).
 - Filters live in one row above the content they filter.
+- Sample data is allowed when labelled as sample (`contoh`); never invent
+  policies, prices, legal facts, testimonials or metrics shown as real.
+
+Choose the topology from the Brief, per `references/craft-layers.md` 4.1;
+options include a ledger (dense rows plus one summary band), master-detail,
+one dominant region with a supporting list, a document-style layout, and an
+asymmetric bento. None is the default, and bento on every dashboard is
+itself a template (`LAY-013`). See `references/bento-dashboard-recipes.md`
+(bento, plus the light operator ledger in 3b) and
+`references/design-archetypes.md` for mastheads.
 
 Avoid: the 4-cards / 2-charts / 1-table stack, the symmetrical 3-card triad
 (`LAY-008`), the symmetrical 4/5 KPI metric strip (`LAY-017`), decorative pill badge
 proliferation (`CMP-022`), sterile white-card boxy admin monoculture (`LAY-014`), pastel rounded
 icon boxes (`CMP-021`), fake breadcrumb headers on flat pages (`HDR-001`), greeting
-headers, and floating bullet pills (`CMP-015`). Deploy the Asymmetrical Bento Grid (8:4
-anchor ratio) and Operational List Ledger from `references/bento-dashboard-recipes.md`
-and authentic mastheads from `references/design-archetypes.md`.
+headers, and floating bullet pills (`CMP-015`).
 
 ## Data table
 
@@ -83,8 +94,10 @@ and authentic mastheads from `references/design-archetypes.md`.
 - First screen states what it is, who it is for and the one action. If a
   visitor reads only the headline, they should be able to repeat what the
   product does.
-- Show the real thing: a product view built in code with plausible data, a
-  photo, or a real document from the Origin. One visual, given real size.
+- Show the real thing: a product view built in code with plausible sample
+  data (labelled `contoh`), a photo, or a real document from the Origin. One
+  visual, given real size. Never invent testimonials, prices, policies or
+  metrics presented as real.
 - Every section must earn its place by answering a question a visitor
   actually has: what is it, is it for me, how does it work, what does it
   cost, can I trust it, how do I start. Delete sections that answer none.
@@ -98,8 +111,9 @@ and authentic mastheads from `references/design-archetypes.md`.
 Common for school and office tools. Constraints: one HTML file, slow
 networks, old Android phones, users who are not technical.
 
-- System font stack or one self-hosted-size font; no icon font, inline the
-  few SVG icons used.
+- System font stack by default (no network, no CDN, one file); a web font
+  only when the Brief's Delivery line says network or self-hosted woff2 is
+  available. No icon font; inline the few SVG icons used.
 - All tokens in one `:root` block at the top of the `<style>`.
 - Design phone-first at 360px; most parents and teachers open it from a
   chat link.
@@ -115,7 +129,10 @@ networks, old Android phones, users who are not technical.
 
 ## States
 
-Design these for every data region, not only the full one.
+Design these for every dynamic region (a list, table, chart, form or live
+figure), not once per page and not only the full state. A static page needs
+only the states its interactive parts have: a form has idle, pending,
+success and error; a static article has none of the data states.
 
 | State | Must contain |
 |---|---|

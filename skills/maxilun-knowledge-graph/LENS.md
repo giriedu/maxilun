@@ -34,7 +34,7 @@ python path/to/maxilun-knowledge-graph/cli.py scan . --view --port 9000
 ```
 
 ### Official Output Directory: `maxilun-out/`
-Every `scan` automatically produces the artifact directory `maxilun-out/` at the project root:
+Every `scan` writes `maxilun-out/graph.json`; `scan --lens` also writes the visualizer and report:
 - **`maxilun-out/lens.html`**: Self-contained 3D Galaxy & 2D Force-Directed Matrix visualizer. Double-click it to open in any browser; no local server is required.
 - **`maxilun-out/graph.json`**: Structured node and edge graph data for AI agents and internal tooling.
 - **`maxilun-out/MAXILUN_REPORT.md`**: Architecture report covering Core Hubs (god nodes), flow coordinators, community clusters, and language statistics.

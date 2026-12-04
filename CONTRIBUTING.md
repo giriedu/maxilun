@@ -39,7 +39,7 @@ metadata:
 
 ### 3. Core Rules block + domain deltas
 
-Every SKILL.md must contain the canonical `CORE-RULES` block, copied verbatim from `skills/maxilun/SKILL.md` (between the `<!-- CORE-RULES:START -->` and `<!-- CORE-RULES:END -->` markers). CI compares the block across all 27 skills and fails on drift.
+Every SKILL.md must contain the canonical `CORE-RULES` block, copied verbatim from `skills/maxilun/SKILL.md` (between the `<!-- CORE-RULES:START -->` and `<!-- CORE-RULES:END -->` markers). CI compares the block across all 28 skills and fails on drift.
 
 After the block, declare only domain deltas:
 
@@ -88,7 +88,7 @@ python scripts/test-suite.py
 
 The test suite validates:
 - Frontmatter delimiters and required name, description, version, and license fields
-- All 27 skills and 21 agents present and loadable
+- All 28 skills and 21 agents present and loadable
 - Purity engine compliance (no banned cliches)
 - Installer integrity
 - Cross-platform script validity

@@ -3,6 +3,30 @@ from pathlib import Path
 from typing import Set
 
 
+# .gitignore files were re-read and re-parsed once per scanned file; cache by (path, mtime) so a
+# long-lived MCP server still sees edits.
+_GITIGNORE_CACHE = {}
+
+
+def _gitignore_patterns(gi: Path):
+    try:
+        mtime = gi.stat().st_mtime_ns
+    except OSError:
+        return []
+    hit = _GITIGNORE_CACHE.get(gi)
+    if hit and hit[0] == mtime:
+        return hit[1]
+    patterns = []
+    for line in gi.read_text(encoding='utf-8', errors='replace').splitlines():
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        neg = line.startswith('!')
+        patterns.append((neg, line[1:].strip() if neg else line))
+    _GITIGNORE_CACHE[gi] = (mtime, patterns)
+    return patterns
+
+
 class BaseScanner:
     """Shared utilities for all language scanners."""
 
@@ -60,30 +84,22 @@ class BaseScanner:
                 gitignore_files.append(root_gi)
 
         # Process patterns (earliest/root first)
+        parent_parts = file_path.relative_to(root).parts[:-1]
         ignored = False
         for gi in reversed(gitignore_files):
             try:
-                patterns = gi.read_text(encoding='utf-8', errors='replace').splitlines()
-                for line in patterns:
-                    line = line.strip()
-                    if not line or line.startswith('#'):
-                        continue
-
-                    is_negation = line.startswith('!')
-                    if is_negation:
-                        line = line[1:].strip()
-
+                for is_negation, line in _gitignore_patterns(gi):
                     match = False
                     if line.endswith('/'):
                         dir_name = line.rstrip('/')
-                        if any(part == dir_name for part in file_path.relative_to(root).parts[:-1]):
+                        if dir_name in parent_parts:
                             match = True
                     elif '/' in line:
                         clean_pat = line.lstrip('/')
                         if fnmatch.fnmatch(rel, clean_pat) or fnmatch.fnmatch(rel, f"**/{clean_pat}"):
                             match = True
                     else:
-                        if fnmatch.fnmatch(file_path.name, line) or any(part == line for part in file_path.relative_to(root).parts[:-1]):
+                        if fnmatch.fnmatch(file_path.name, line) or line in parent_parts:
                             match = True
 
                     if match:

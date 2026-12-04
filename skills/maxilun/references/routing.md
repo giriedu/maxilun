@@ -4,7 +4,7 @@ Loaded by `../SKILL.md` §2 when dispatching agents or when two specialists both
 
 ## 1. Agent Personas (21)
 
-Skills hold the knowledge; agents (`agents/<name>.md`, installed next to the skills) are the dispatchable workers that load them. Dispatch an agent by name; give it the skills listed here.
+Skills hold the knowledge; agents (`agents/<name>.md`, installed next to the skills) are the dispatchable workers that load them. Dispatch an agent by name; give it the skills listed here. Only the agent's frontmatter `skills:` (its primary skill) is preloaded; the rest sit under `skills-on-demand:` and are opened only when the task enters that domain, which keeps each agent's starting context small.
 
 | Agent | Loads skills | Edits |
 |---|---|---|

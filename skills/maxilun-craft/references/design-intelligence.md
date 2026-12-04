@@ -2,7 +2,6 @@
 
 > **Status**: Reference Document  
 > **Specialist**: `maxilun-craft` & `maxilun-scaffold`  
-> **Source Attribution**: Synthesized from Design Intelligence principles (MIT License, see `CREDITS.md`)
 
 This document defines the core heuristics that elevate AI coding assistants from mere component generators into disciplined product designers. It enforces factual grounding, prevents business hallucination, and establishes a deterministic design lifecycle.
 

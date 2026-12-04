@@ -15,7 +15,7 @@ Jika skill Maxilun bertindak sebagai **governance & instruction layer** bagi mod
                            │
 ┌──────────────────────────▼─────────────────────────────┐
 │  Maxilun Autonomous Agent Engine (harness/engine/)     │
-│  - Skills Loader: parses 27 skills & 21 agents on disk │
+│  - Skills Loader: parses 28 skills & 21 agents on disk │
 │  - Reversibility Gate: Type 1 vs Type 2 triage         │
 │  - ReAct Execution Loop: tool calls & state tracking   │
 └───────────┬────────────────────────────────┬───────────┘
@@ -42,7 +42,7 @@ Jika skill Maxilun bertindak sebagai **governance & instruction layer** bagi mod
 Harness dapat dijalankan tanpa dependensi eksternal (stdlib Python 3.8+):
 
 ### A. Sesi Interaktif & Eksekusi Tugas Otonom
-Menjalankan sesi agen terminal lengkap dengan 26 spesialis (27 skill total) dan 21 agen otonom:
+Menjalankan sesi agen terminal lengkap dengan 27 spesialis (28 skill total) dan 21 agen otonom:
 ```bash
 # Sesi chat interaktif mandiri:
 python harness/cli.py chat
@@ -51,7 +51,7 @@ python harness/cli.py chat
 python harness/cli.py run "Baca package.json dan verifikasi skrip build"
 ```
 
-### B. Inspeksi 27 Skill & 21 Agen Ekosistem
+### B. Inspeksi 28 Skill & 21 Agen Ekosistem
 Memeriksa status, kepatuhan batas baris (`≤ 300`), dan pemicu seluruh spesialis:
 ```bash
 python harness/cli.py skills
@@ -63,8 +63,8 @@ Membuka dashboard HTML visual mandiri di peramban:
 python harness/cli.py dashboard --open
 ```
 
-### D. Menjalankan Benchmark Suite Komparatif
-Membandingkan kualitas generasi Raw AI tanpa batas vs output yang diatur oleh Maxilun:
+### D. Menjalankan Demo Kontrak Aturan (bukan benchmark model)
+Menilai sampel "Raw" dan "Maxilun" yang **ditulis tangan** di `harness/benchmarks.py` memakai `PurityValidator` milik Maxilun sendiri. Skor 100 berarti sampel yang ditulis agar patuh memang patuh; ini tidak mengukur kualitas output model mana pun. Untuk pengukuran nyata pakai `python scripts/eval_runner.py` (lihat `docs/BENCHMARKS.md`):
 ```bash
 python harness/cli.py bench --view
 ```
@@ -99,7 +99,7 @@ Pre-flight: Check webhook replay window, raw body HMAC, and database idempotency
 ### G. Evaluasi Live Model (OpenAI / DeepSeek / Ollama)
 Mengirim prompt secara live ke endpoint model dan membandingkan Raw vs Maxilun-governed output:
 ```bash
-# Default menggunakan deepseek-chat (atau mock fallback saat offline):
+# Default menggunakan deepseek-chat. Tanpa API key jalur ini memakai respons MOCK simulasi, bukan model; hasilnya tidak boleh dikutip sebagai bukti:
 python harness/cli.py eval
 
 # Menggunakan API key & endpoint kustom:

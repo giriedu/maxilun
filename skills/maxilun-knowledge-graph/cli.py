@@ -8,7 +8,7 @@ and relationships, querying symbol graphs, comparing architectural diffs,
 and generating visual reports.
 
 Usage:
-  python cli.py scan [paths...] [--view] [--output <file>] [--no-cache] [--snapshot]
+  python cli.py scan [paths...] [--view] [--output <file>] [--no-cache] [--snapshot] [--lens]
   python cli.py snapshot [path]
   python cli.py diff <target1> <target2> [--path <repo-path>]
   python cli.py query <operator> <symbol> [--json] [--path <repo-path>]
@@ -170,18 +170,19 @@ def _generate_maxilun_report(graph, stats):
     return "\n".join(lines)
 
 
-def _export_maxilun_out(target_root, graph, stats, snapshot=False):
+def _export_maxilun_out(target_root, graph, stats, snapshot=False, lens=False):
+    # graph.json is the only artifact agents read; the 5 MB lens.html and the report are opt-in (--lens).
     out_dir = Path(target_root) / 'maxilun-out'
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # 1. Save graph.json
     graph_json_path = out_dir / 'graph.json'
     with open(graph_json_path, 'w', encoding='utf-8') as f:
-        json.dump(graph, f, indent=2, ensure_ascii=False)
+        json.dump(graph, f, separators=(',', ':'), ensure_ascii=False)
 
     # 2. Save standalone lens.html
     lens_src = Path(__file__).parent / 'graph-viewer' / 'lens.html'
-    if lens_src.is_file():
+    if lens and lens_src.is_file():
         try:
             lens_content = lens_src.read_text(encoding='utf-8')
             data_script = f"\n<script>\nwindow.MAXILUN_GRAPH_DATA = {json.dumps(graph, ensure_ascii=False)};\n</script>\n"
@@ -191,8 +192,9 @@ def _export_maxilun_out(target_root, graph, stats, snapshot=False):
             pass
 
     # 3. Save MAXILUN_REPORT.md
-    report_content = _generate_maxilun_report(graph, stats)
-    (out_dir / 'MAXILUN_REPORT.md').write_text(report_content, encoding='utf-8')
+    report_content = _generate_maxilun_report(graph, stats) if (lens or snapshot) else None
+    if lens:
+        (out_dir / 'MAXILUN_REPORT.md').write_text(report_content, encoding='utf-8')
 
     # 4. Optional / Date snapshotting
     if snapshot:
@@ -240,9 +242,6 @@ def _load_or_build_graph(graph_path=None, project_path="."):
     try:
         stats = builder.get_stats()
         _export_maxilun_out(project_path, graph, stats)
-        default_cache.parent.mkdir(parents=True, exist_ok=True)
-        with open(default_cache, 'w', encoding='utf-8') as f:
-            json.dump(graph, f, indent=2, ensure_ascii=False)
     except Exception:
         pass
 
@@ -261,6 +260,7 @@ def cmd_scan(args):
 
     use_cache = not getattr(args, 'no_cache', False)
     do_snapshot = getattr(args, 'snapshot', False)
+    do_lens = getattr(args, 'lens', False)
 
     for i, path in enumerate(args.paths):
         resolved = str(Path(path).resolve())
@@ -284,18 +284,22 @@ def cmd_scan(args):
         builder.save_graph(args.output)
         print(f"\n  Graph saved to: {args.output}")
     else:
-        out_dir = _export_maxilun_out(args.paths[0], merged, stats, snapshot=do_snapshot)
+        out_dir = _export_maxilun_out(args.paths[0], merged, stats, snapshot=do_snapshot, lens=do_lens)
         print(f"\n  Maxilun artifacts generated in: {out_dir}")
         print(f"    - {out_dir / 'graph.json'} (AST Knowledge Graph)")
-        print(f"    - {out_dir / 'lens.html'} (Standalone 3D/2D Lens Visualizer)")
-        print(f"    - {out_dir / 'MAXILUN_REPORT.md'} (Architecture & Hub Analysis Report)")
+        if do_lens:
+            print(f"    - {out_dir / 'lens.html'} (Standalone 3D/2D Lens Visualizer)")
+            print(f"    - {out_dir / 'MAXILUN_REPORT.md'} (Architecture & Hub Analysis Report)")
+        else:
+            print("    (add --lens for lens.html and MAXILUN_REPORT.md)")
         if do_snapshot:
             today_str = datetime.now().strftime("%Y-%m-%d")
             print(f"    - {out_dir / 'snapshots' / today_str} (Archived Snapshot)")
 
-        output_path = str(Path(args.paths[0]) / '.maxilun' / 'graph.json')
-        builder.save_graph(output_path)
-        print(f"  Internal cache saved to: {output_path}")
+        # A second full copy doubled write time; readers prefer maxilun-out/graph.json, so drop the stale twin.
+        legacy = Path(args.paths[0]) / '.maxilun' / 'graph.json'
+        if legacy.is_file():
+            legacy.unlink()
 
     if args.view:
         server = MaxilunServer(port=args.port or 8765)
@@ -321,6 +325,7 @@ def cmd_snapshot(args):
     args.output = None
     args.no_cache = False
     args.snapshot = True
+    args.lens = False
     return cmd_scan(args)
 
 
@@ -688,6 +693,7 @@ def main():
     scan_parser.add_argument('--port', '-p', type=int, default=8765, help='Server port (default: 8765)')
     scan_parser.add_argument('--output', '-o', help='Save graph JSON to file (default: .maxilun/graph.json)')
     scan_parser.add_argument('--no-cache', action='store_true', help='Bypass cache and force fresh scan')
+    scan_parser.add_argument('--lens', action='store_true', help='Also write maxilun-out/lens.html and MAXILUN_REPORT.md (slow, ~5 MB)')
     scan_parser.add_argument('--snapshot', action='store_true', help='Archive a date-stamped snapshot in maxilun-out/snapshots/YYYY-MM-DD/')
 
     # snapshot

@@ -151,6 +151,12 @@ class UIPurityLinter:
             "Terapkan tata letak start-aligned editorial atau split hero dengan working console artifact.",
             re.compile(r"""\btext-center\b[^\n]*\b(?:mx-auto|items-center)\b[^\n]*\brounded-full\b""", re.IGNORECASE)
         ),
+        (
+            "LAY-TEL-10", "Tata Letak", "ERROR",
+            "Horizontal overflow risk from 100vw or w-screen (LAY-016)",
+            "Ganti 100vw / w-screen dengan width: 100% / w-full serta min-w-0 pada child flex/grid.",
+            re.compile(r"""\b(?:min-)?width\s*:\s*['\"]?100vw\b|\bw-screen\b""", re.IGNORECASE)
+        ),
 
         # --- 13-20: Komponen (Components) ---
         (
@@ -211,9 +217,12 @@ class UIPurityLinter:
         # --- 21-28: Tipografi (Typography) ---
         (
             "TYP-TEL-01", "Tipografi", "WARNING",
-            "Default uncalibrated system sans-serif for unique heritage/editorial subject",
-            "Pilih typeface yang memiliki akar historis/geografis dengan karakter produk.",
-            re.compile(r"""font-family:\s*(?:'Inter'|Inter|'Geist'|Geist)[^;]*;""", re.IGNORECASE)
+            "Default uncalibrated saturated font-family for editorial/product interface",
+            "Pilih typeface Origin non-saturated (maxilun-craft/references/tokens.md).",
+            re.compile(
+                r"""(?:font-family\s*:\s*|fontFamily\s*:\s*|--[\w-]*font[\w-]*\s*:\s*)['"]?(?:Inter|Roboto|Open[ _+]Sans|Poppins|Montserrat|Lato|Nunito|Space[ _+]Grotesk|Plus[ _+]Jakarta[ _+]Sans|DM[ _+]Sans|Outfit|Manrope|Sora|Geist(?:[ _+](?:Sans|Mono))?|Satoshi|Urbanist|Lexend|Playfair[ _+]Display|Instrument[ _+]Serif|Fraunces|Syne|Clash[ _+]Display|JetBrains[ _+]Mono|Fira[ _+]Code|Space[ _+]Mono)\b""",
+                re.IGNORECASE,
+            )
         ),
         (
             "TYP-TEL-02", "Tipografi", "WARNING",
@@ -357,13 +366,31 @@ class UIPurityLinter:
             "ANI-TEL-03", "Gerak", "ERROR",
             "CSS animation lacking prefers-reduced-motion media query fallback",
             "Wajib tambahkan @media (prefers-reduced-motion: reduce) { ... }.",
-            re.compile(r"""@keyframes\s+[a-zA-Z0-9_-]+\s*\{(?![^}]*prefers-reduced-motion)""", re.IGNORECASE)
+            re.compile(r"""@keyframes\s+[a-zA-Z0-9_-]+\s*\{""", re.IGNORECASE)
         ),
         (
             "ANI-TEL-04", "Gerak", "WARNING",
             "Sluggish micro-interaction transition duration (> 300ms)",
             "Batasi respon mikro-interaksi tombol dan kontrol pada durasi 100-200ms.",
             re.compile(r"""transition-duration:\s*(?:[4-9]\d{2}|[1-9]\d{3})ms\b|duration-(?:500|700|1000)\b|transition(?:-duration)?:\s*[^;\n]*\b0\.[4-9]\d*s\b""", re.IGNORECASE)
+        ),
+        (
+            "JURY-TEL-01", "Gerak", "WARNING",
+            "Legacy monolithic framer-motion import instead of motion/react LazyMotion + m.*",
+            "Ganti import 'framer-motion' ke 'motion/react' dengan <LazyMotion features={domAnimation} strict> dan komponen m.*.",
+            re.compile(r"""from\s+['"]framer-motion['"]""")
+        ),
+        (
+            "JURY-TEL-02", "Gerak", "WARNING",
+            "React setState inside onMouseMove/onPointerMove triggers per-frame component re-renders",
+            "Perbarui variabel CSS --mx/--my langsung melalui requestAnimationFrame tanpa setState.",
+            re.compile(r"""on(?:Mouse|Pointer)Move\s*=\s*\{[^}]*\bset[A-Z]\w*\(""")
+        ),
+        (
+            "JURY-TEL-03", "Keamanan & Runtime", "ERROR",
+            "Unpinned external runtime CDN dependency in template",
+            "Gunakan instalasi paket lokal (npm/pnpm) atau aset ./vendor tanpa ketergantungan CDN.",
+            re.compile(r"""https?://(?:cdnjs\.cloudflare\.com|unpkg\.com|cdn\.jsdelivr\.net)/""", re.IGNORECASE)
         ),
     ]
 
@@ -590,7 +617,7 @@ class UIPurityLinter:
             for rule_id, category, severity, msg, remedy, pattern in self.TELL_RULES:
                 if file_path.name in ("ui-purity-linter.py", "purity-catalog.md", "SKILL.md") and "TELL_RULES" in line:
                     continue
-                if rule_id == "ANI-TEL-03" and has_reduced_motion:
+                if rule_id == "ANI-TEL-03" and (has_reduced_motion or any(v.rule_id == "ANI-TEL-03" for v in violations)):
                     continue
                 if rule_id == "ANI-TEL-01" and "interpolate-size" in content:
                     continue

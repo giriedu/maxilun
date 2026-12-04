@@ -1,0 +1,36 @@
+{
+  "name": "midtrans-webhook-insecure-fixture",
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "Payment Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [100, 120],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "midtrans-callback"
+      }
+    },
+    {
+      "id": "n2",
+      "name": "Call Ledger",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [360, 120],
+      "parameters": {
+        "api_key": "sk_live_fixture_12345678901234567890"
+      }
+    }
+  ],
+  "connections": {
+    "Payment Webhook": {
+      "main": [
+        [
+          { "node": "Call Ledger", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  }
+}
+

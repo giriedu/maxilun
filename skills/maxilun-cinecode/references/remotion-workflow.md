@@ -1,6 +1,6 @@
 # Remotion Workflow for Maxilun CineCode
 
-Use Remotion itself as the video runtime. The old CineCode renderer under `scaffold/` is a legacy implementation; do not base new videos on its custom frame hooks, renderer, or encoder. Keep it only when maintaining an existing project that already depends on it.
+Use Remotion itself as the video runtime. Build compositions cleanly on top of official Remotion packages (`@remotion/transitions`, `@remotion/paths`, `@remotion/three`, `@remotion/captions`, `@remotion/noise`) rather than homegrown frame clocks.
 
 ## 1. Inspect and set up
 

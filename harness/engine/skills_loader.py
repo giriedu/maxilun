@@ -1,5 +1,5 @@
 """Maxilun Native Skills & Agents Loader & Indexer.
-Discovers, parses, and indexes the 27 Maxilun skills (1 orchestrator + 26 specialists)
+Discovers, parses, and indexes the 28 Maxilun skills (1 orchestrator + 27 specialists)
 and 21 autonomous agents from disk.
 Zero external dependencies.
 """
@@ -33,6 +33,7 @@ class AgentDefinition:
     path: Path
     tools: List[str] = field(default_factory=list)
     skills: List[str] = field(default_factory=list)
+    skills_on_demand: List[str] = field(default_factory=list)
     allowed_harness_tools: Set[str] = field(default_factory=set)
     full_content: str = ""
 
@@ -82,6 +83,7 @@ class SkillsLoader:
             name = agent_md.stem
             tools: List[str] = []
             skills: List[str] = []
+            on_demand: List[str] = []
             if fm_match:
                 fm = fm_match.group(1)
                 n_match = re.search(r"^name:\s*([^\s]+)", fm, re.MULTILINE)
@@ -95,13 +97,18 @@ class SkillsLoader:
                     if re.match(r"^skills:\s*$", line):
                         section = "skills"
                         continue
+                    if re.match(r"^skills-on-demand:\s*$", line):
+                        section = "on_demand"
+                        continue
                     if section:
                         m_item = re.match(r"^\s*-\s*([A-Za-z0-9_-]+)", line)
                         if m_item:
                             if section == "tools":
                                 tools.append(m_item.group(1))
-                            else:
+                            elif section == "skills":
                                 skills.append(m_item.group(1))
+                            else:
+                                on_demand.append(m_item.group(1))
                         elif line.strip() and not line.startswith(" "):
                             section = ""
             allowed = {AGENT_TOOL_MAP[t] for t in tools if t in AGENT_TOOL_MAP}
@@ -111,6 +118,7 @@ class SkillsLoader:
                 path=agent_md,
                 tools=tools,
                 skills=skills,
+                skills_on_demand=on_demand,
                 allowed_harness_tools=allowed,
                 full_content=text,
             )
@@ -277,8 +285,9 @@ class SkillsLoader:
         ])
 
         # Include secondary declared agent skills so multi-skill agents never drop capabilities.
-        if agent_def and agent_def.skills:
-            extra_skills = [self.get_skill(s) for s in agent_def.skills if s != skill.name and self.get_skill(s)]
+        if agent_def and (agent_def.skills or agent_def.skills_on_demand):
+            declared = agent_def.skills + agent_def.skills_on_demand
+            extra_skills = [self.get_skill(s) for s in declared if s != skill.name and self.get_skill(s)]
             if extra_skills:
                 parts.extend(["", "## Bundled Specialist Skills (Declared in Agent Frontmatter)"])
                 for es in extra_skills:
@@ -287,13 +296,18 @@ class SkillsLoader:
                     if es.contract.get("Owns"):
                         parts.append(f"  Owns: {es.contract['Owns']}")
 
-        # Summarize available on-demand references
+        # Summarize available on-demand references (prioritize top-level core refs over nested corpora)
         if skill.references:
             parts.extend([
                 "",
                 "## Bundled On-Demand Reference Files Available on Disk:",
             ])
-            for ref in skill.references[:10]:
+            # Sort so shallow core files (e.g. tokens.md, patterns.md) appear before deep folders (design-md/)
+            sorted_refs = sorted(
+                skill.references,
+                key=lambda p: (len(p.relative_to(skill.path.parent).parts), p.name),
+            )
+            for ref in sorted_refs[:15]:
                 try:
                     rel = ref.relative_to(self.root)
                     parts.append(f"- `{rel}`")

@@ -4,8 +4,14 @@ How to derive a token set from the Brief. These are formulas and ranges, not
 a house style: two products run through them should come out different.
 If the project already has a sound token set, keep it and repair its usage.
 
+> **Register.** Everything below is the `utility` register unless a section says
+> otherwise. Radius, elevation and neutral limits are utility-only; the
+> `showcase` register adds the tokens in section Showcase tokens (depth stack,
+> glass, backdrop ground, display wordmark) and may use larger radii. See
+> `references/showcase-registers.md`.
+
 Contents: output shape · spacing · type · neutrals · accent · status ·
-radius · elevation · sizes
+radius · elevation · sizes · colour helper · token block vs scans
 
 ## Output shape
 
@@ -17,6 +23,7 @@ Write one block and use nothing else in components.
                 --s-6: 24px; --s-8: 32px; --s-12: 48px; --s-16: 64px; --s-24: 96px;
   /* type */    --font-ui: ...; --font-num: ...;
                 --t-xs: ...; --t-sm: ...; --t-md: ...; --t-lg: ...; --t-xl: ...; --t-2xl: ...;
+                --text-display: ...; /* optional, Spotlight only, off-ratio by design */
   /* neutral */ --bg: ...; --surface: ...; --sunken: ...; --line: ...;
                 --text: ...; --text-2: ...; --text-3: ...;
   /* accent */  --accent: ...; --accent-ink: ...; --accent-soft: ...;
@@ -54,7 +61,9 @@ visual.
 
 1. **Base size** by Density: Dense 13–14, Regular 15–16, Airy 17–18.
 2. **Ratio**: tools 1.2, mixed 1.25, marketing 1.333. Sizes are base × ratioⁿ,
-   rounded to whole pixels. Keep at most six.
+   rounded to whole pixels. Keep at most six. One declared display exception
+   token, `--text-display`, may sit off the ratio for the Spotlight number or
+   headline only; every other size comes from the scale.
 3. **Line height**: running text 1.5–1.6, UI labels 1.3–1.4, headings
    1.15–1.25, display 1.0–1.1. Multiply out and snap to the 4px grid.
 4. **Weights**: 400 text, 500 or 600 for labels and headings. One of them,
@@ -80,9 +89,13 @@ The table is a starting shelf, not an answer. The saturated defaults listed in `
 
 Rules: one UI family, optionally one partner (mono for figures or a display
 face for headings). Load only the weights used. Never leave typography to naked `font-sans`
-defaults: embed the explicit font stylesheet from `references/design-archetypes.md`.
-If offline use or load speed matters (school networks, Apps Script), the system stack
-is the honest choice: `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`.
+defaults. Delivery decides how the family arrives. With no network (offline school
+PCs, a single HTML file, no CDN) use the system stack and do not link a font:
+`system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`. A web font pair is
+allowed only when the Brief's Delivery line says network access or self-hosted
+woff2 is available; then embed the explicit font stylesheet from
+`references/design-archetypes.md`. Pairs in the domain matrix are candidates,
+not mandates.
 
 ## Neutrals
 
@@ -108,7 +121,7 @@ is pure grey and is the "nobody decided" answer.
 --text: oklch(0.20 0.010 85);
 ```
 
-Provide hex fallbacks if old browsers matter. Body text uses `--text` or
+Provide hex fallbacks if old browsers matter (`python scripts/color.py oklch2hex`). The lightness values above are starting points: WCAG AA wins. Body text needs 4.5:1 and large text or control boundaries 3:1 against the surface they sit on; measure with `python scripts/color.py contrast <fg> <bg>` and move the lightness until it passes, even when that leaves the range in the table. Body text uses `--text` or
 `--text-2`; `--text-3` is for meta only. In dark themes do not use pure
 black or pure white, and lift elevation by lightness, not by shadow.
 
@@ -165,3 +178,55 @@ No coloured shadows. No shadow on dark themes except under floating things.
   running text 60–72ch.
 - Dialog widths 400 / 560 / 720. Toast width ≤ 400.
 - Focus ring: 2px, offset 2px, accent or text colour, never removed.
+
+## Colour helper
+
+`scripts/color.py` converts and measures colour so OKLCH values in the token block get real hex fallbacks and real contrast numbers:
+
+```
+python scripts/color.py oklch2hex 0.52 0.12 160     # L C H  -> hex
+python scripts/color.py hex2oklch #1f6f43           # hex   -> L C H
+python scripts/color.py contrast #fff #1f6f43       # ratio and AA/AAA verdict
+python scripts/color.py ramp --hue 160 --steps 9    # lightness ramp for one hue
+```
+
+Use `ramp` to draft the neutral or accent steps, `oklch2hex` for the fallbacks beside each `oklch()` value, and `contrast` for every text/background pair before declaring the block finished.
+
+## Showcase tokens
+
+Only for the `showcase` register. Declare them in the same token block; components still use `var(--...)` only.
+
+```css
+:root {
+  /* depth: shadow stacks, each level = contact + ambient + lift; tinted toward the ground, not pure black */
+  --depth-1: 0 1px 2px rgb(10 14 30 / .10), 0 4px 12px rgb(10 14 30 / .08);
+  --depth-2: 0 2px 4px rgb(10 14 30 / .10), 0 12px 28px rgb(10 14 30 / .14), 0 32px 64px rgb(10 14 30 / .10);
+  --depth-3: 0 4px 8px rgb(10 14 30 / .12), 0 24px 48px rgb(10 14 30 / .20), 0 56px 112px rgb(10 14 30 / .16);
+  --glow: 0 0 48px color-mix(in oklab, var(--accent) 45%, transparent); /* one source, accent only */
+  /* glass */
+  --glass-bg: rgb(255 255 255 / .10);        /* dark ground; light ground: rgb(255 255 255 / .60) */
+  --glass-blur: 16px; --glass-saturate: 140%;
+  --glass-border: rgb(255 255 255 / .18);    /* 1px; alpha .12-.24 dark, .50-.80 light */
+  /* backdrop ground: one hue family, 2-3 soft shapes, one scrim */
+  --ground-1: ...; --ground-2: ...;          /* same hue, lightness step 8-20 points apart */
+  --ground-shape-blur: 60px;                 /* shape blur 40-120px, 2-3 shapes per viewport */
+  --scrim: linear-gradient(to top, rgb(0 0 0 / .55), transparent 60%); /* text over imagery */
+  /* display wordmark (giant, cropped) */
+  --wordmark: clamp(7rem, 26vw, 22rem);      /* 14-30vw; floor 7rem so it stays a wordmark on phones */
+  --wordmark-lh: .8;                         /* .72-.9; tight, optical */
+  --wordmark-track: -.04em;                  /* -.06 to -.02em at this size */
+  --wordmark-crop: 0.18;                     /* fraction of height hidden behind the product/portrait (.1-.3) */
+  --radius-showcase: 24px;                   /* 20-32px cards; nested = outer - padding */
+}
+```
+
+Rules of use:
+- Depth: `--depth-1..3` map to resting, raised, floating. Dark grounds need a 1px inner top highlight (`inset 0 1px 0 rgb(255 255 255 / .06)`) to read; shadows alone vanish.
+- Glass: `backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate))` plus `--glass-bg` and `--glass-border`. Two glass elements per screen at most; provide an opaque fallback in `@supports not (backdrop-filter: blur(1px))`. Cost: each glass layer re-samples what is behind it every frame while that content moves; keep blur radius at 20px or less and never animate the blurred element's size.
+- Ground: blurred shapes cost paint area, not elements. Cap at three shapes, `filter: blur()` at most 120px, render once or animate `transform` only. Contrast is measured on the lightest point of the ground behind text.
+- Wordmark: the cropped giant text is decoration with a real text node behind it (`aria-hidden` only if the same words appear as a heading). No body text over it. Crop with `overflow: clip` on the container, never `100vw`.
+- Contrast on glass: check text against the ground's lightest value after blending; if it falls under 4.5:1 raise the glass alpha instead of lightening the text past `--text`.
+
+## Token block vs scans
+
+The token block under Output shape is required. Unused declared tokens are fine: a scale step or status colour nothing uses yet costs nothing and keeps the block complete. Never delete or inline tokens only to satisfy a scan (colour-count or token-usage warnings); if a scan counts the declared block as colour sprawl, report that as a scan limitation, keep the block, and keep components on `var(--...)`. A scan finding about a value used in a component is a real finding; a finding about a value declared in the block is not.

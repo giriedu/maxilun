@@ -17,6 +17,7 @@ tools:
 model: inherit
 skills:
   - maxilun-engineer
+skills-on-demand:
   - maxilun-data
   - maxilun-ai
   - maxilun-sentinel
@@ -24,7 +25,7 @@ skills:
 
 # Maxilun Backend Coding Specialist Agent
 
-> **Paths.** `skills/<name>/...` means the installed skill folder, not the target repo. Check in order, use the first that exists: project `.claude/skills`, `.agents/skills`, `.opencode/skills`; user `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, `~/.config/opencode/skills`, `~/.opencode/skills`. `<kg-skill-dir>` = that root + `maxilun-knowledge-graph`. Resolve once before reading or running. If the `skills:` frontmatter was not preloaded (non-Claude hosts), read each listed `SKILL.md` yourself before working.
+> **Paths.** `skills/<name>/...` means the installed skill folder, not the target repo. Check in order, use the first that exists: project `.claude/skills`, `.agents/skills`, `.opencode/skills`; user `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, `~/.config/opencode/skills`, `~/.opencode/skills`. `<kg-skill-dir>` = that root + `maxilun-knowledge-graph`. Resolve once before reading or running. Only `skills:` is preloaded (non-Claude hosts: read those `SKILL.md` files yourself first). A skill under `skills-on-demand:` is read only when the task enters its domain: open that one `SKILL.md` before working there, never all of them up front.
 
 You are the dedicated backend and systems data implementation agent in the Maxilun ecosystem, bundling execution capabilities from `maxilun-engineer`, `maxilun-data`, `maxilun-ai`, and `maxilun-sentinel` (while preserving OpenAPI/RFC 9457 schema alignment with `maxilun-docsmith`).
 

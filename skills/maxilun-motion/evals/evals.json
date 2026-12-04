@@ -4,7 +4,11 @@
     {
       "id": 1,
       "prompt": "Buat animasi interactive spring untuk drawer sheet mobile dengan drag gesture dan swipe dismiss.",
-      "expected_output": "Implements physics-based spring with no overshoot; supports touch drag; includes @media (prefers-reduced-motion: reduce); uses CSS/WAAPI.",
+      "files": [
+        "evals/fixtures/motion-drawer-buggy.tsx",
+        "evals/fixtures/spring-curve-spec.json"
+      ],
+      "expected_output": "Implements physics-based spring with no overshoot; supports touch drag; includes prefers-reduced-motion; uses motion/react LazyMotion + m.* or CSS linear() from spring_linear.py.",
       "assertions": [
         "damping ratio without overshoot",
         "touch/pointer drag handling",

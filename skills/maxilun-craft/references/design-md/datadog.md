@@ -1,52 +1,92 @@
----
-version: alpha
-name: Datadog-Observability-design-analysis
-description: "Datadog's high-density observability and APM system is engineered for extreme telemetry volume: synchronized multi-chart time-series crosshairs, semantic severity color coding, compact 4px-padded log tables, flamegraphs, and zero wasted whitespace."
+# Datadog design brief
 
-colors:
-  primary: "#632ca6"
-  primary-light: "#7c3aed"
-  canvas: "#f9fafb"
-  surface-panel: "#ffffff"
-  canvas-dark: "#0f1117"
-  surface-dark: "#171a24"
-  border-panel: "#e2e8f0"
-  border-dark: "#262b38"
-  ink: "#111827"
-  ink-muted: "#64748b"
-  sev-critical: "#ef4444"
-  sev-warning: "#f59e0b"
-  sev-ok: "#10b981"
-  sev-nodata: "#94a3b8"
-  series-1: "#3b82f6"
-  series-2: "#8b5cf6"
-  series-3: "#06b6d4"
-  series-4: "#f97316"
+> A dense monitoring workspace: flat bordered panels, tiny headers, severity-coded edges and synchronized charts to fit a dozen graphs on one screen.
 
-typography:
-  panel-title:
-    fontFamily: "system-ui, -apple-system, sans-serif"
-    fontSize: 13px
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: 0.1px
-  metric-hero:
-    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace"
-    fontSize: 28px
-    fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: -0.6px
-  log-row:
-    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace"
-    fontSize: 12px
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: 0
----
+## Identity
+For operators scanning large volumes of telemetry under pressure. The interface removes shadows and spare whitespace so more signals fit in view, and uses color mostly for meaning: severity, series, status. A purple brand tone anchors the chrome; a dark variant exists for night use.
 
-# Datadog Design System Analysis
+## Palette
+| Role | Hex | Where it shows up |
+|---|---|---|
+| Brand purple | #632ca6 | Primary actions, brand marks |
+| Light purple | #7c3aed | Hover and secondary emphasis |
+| Canvas | #f9fafb | Page background |
+| Panel | #ffffff | Widget surfaces |
+| Dark canvas / panel | #0f1117 / #171a24 | Dark theme layers |
+| Panel border | #e2e8f0 | Light theme 1px edges |
+| Dark border | #262b38 | Dark theme edges |
+| Ink / muted | #111827 / #64748b | Text |
+| Critical / warning / ok | #ef4444 / #f59e0b / #10b981 | Status bars and alerts |
+| No data | #94a3b8 | Missing series |
+| Series | #3b82f6, #8b5cf6, #06b6d4, #f97316 | Chart lines |
 
-## 1. Core Principles
-- **Maximum Signal per Viewport**: Dashboard widgets use a tight `13px` panel header, `8px` internal padding, and `1px` flat borders (`#e2e8f0` / `#262b38`) with zero drop-shadows so 12–16 live charts fit cleanly on a 1080p monitor.
-- **Left-Edge Severity Bars**: Log rows and alert cards indicate status via a `3px` solid vertical bar on the far left edge (`#ef4444` critical, `#f59e0b` warn, `#10b981` ok) rather than painting the entire row background.
-- **Time-Scrubber Synchronization**: A unified global time-range picker (`Past 15m`, `Past 1h`, `UTC`) sits in the top bar; hovering any chart draws a synchronized vertical hairline across all sibling charts.
+## Type
+- Panel title: system sans 600, 13px, 1.2, +0.1px tracking.
+- Hero metric: system monospace 700, 28px, 1.1, -0.6px.
+- Log row: system monospace 400, 12px, 1.4.
+Numbers and logs are monospace; titles stay small and compact.
+
+## Shape and space
+- Panel padding about 8px; borders 1px, flat, no drop shadow.
+- Log tables use 4px cell padding.
+- Radius and grid widths are not specified.
+
+## Components
+- Widget panel: 13px header, 8px interior, flat border.
+- Severity bar: 3px solid strip on the left edge of a log row or alert, not a filled row.
+- Global time picker: top-bar range selector (past 15 minutes, past hour, UTC).
+- Crosshair: hovering one chart draws a vertical line across all sibling charts.
+- Log table, flamegraph: compact, monospace, 12px.
+
+## Motion and density
+- Linked crosshair behavior is the main interaction.
+- Highest density of the set: 12 to 16 live charts at 1080p.
+
+## Type scale
+| Role | Family | Size / line-height | Weight | Tracking / case |
+|---|---|---|---|---|
+| Hero metric | system monospace (ui-monospace, Menlo) | 28px / 1.1 | 700 | -0.6px |
+| Panel title | system-ui sans | 13px / 1.2 | 600 | +0.1px |
+| Log row | system monospace | 12px / 1.4 | 400 | 0 |
+
+## Component specs
+Only a few measures exist in the source; unlisted sizes are left to your scale.
+| Component | Height / padding | Radius | Fill / border / shadow | States and notes |
+|---|---|---|---|---|
+| Widget panel | 8px interior | unspecified | #ffffff, 1px #e2e8f0, no shadow | Dark: #171a24 with #262b38 border |
+| Panel header | 13px/600 title | n/a | none | Compact, one line |
+| Log table | 4px cell padding | none | flat rows, 12px mono | Left severity bar |
+| Severity bar | 3px wide | none | #ef4444 / #f59e0b / #10b981 | Strip on the row edge, row not filled |
+| Global time picker | top bar | unspecified | panel fill | Ranges like past 15 minutes, past hour, UTC |
+| Linked crosshair | n/a | n/a | vertical line | Hover on one chart mirrors on siblings |
+| Chart series | n/a | n/a | #3b82f6, #8b5cf6, #06b6d4, #f97316 | No-data gray #94a3b8 |
+| Page canvas | n/a | n/a | #f9fafb light, #0f1117 dark | Panels sit on top |
+
+## Borrow and avoid
+Borrow: edge-bar status instead of tinted rows; synchronized hover across related charts; a reserved semantic color set separate from brand color.
+Avoid: the dog logo and product names; reusing the exact purple and panel layout.
+
+Starter tokens (adapt, do not ship as the brand):
+
+```css
+:root {
+  --color-brand: #632ca6;
+  --color-brand-hover: #7c3aed;
+  --color-canvas: #f9fafb;
+  --color-panel: #ffffff;
+  --color-canvas-dark: #0f1117;
+  --color-panel-dark: #171a24;
+  --color-line: #e2e8f0;
+  --color-line-dark: #262b38;
+  --color-ink: #111827;
+  --color-ink-muted: #64748b;
+  --color-critical: #ef4444;
+  --color-warning: #f59e0b;
+  --color-ok: #10b981;
+  --color-no-data: #94a3b8;
+  --space-panel: 8px;
+  --space-cell: 4px;
+  --font-ui: system-ui, -apple-system, sans-serif;
+  --font-data: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+```

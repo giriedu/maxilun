@@ -1,0 +1,16 @@
+{
+  "target": "clean-surface.html",
+  "source_sha256": "fixture",
+  "probed": true,
+  "backend": "Playwright Chromium (fixture)",
+  "viewports": [
+    {"w": 320, "h": 720, "scrollW": 320, "clientW": 320, "overflow": 0, "empty_body": false, "page_errors": 0, "console_errors": 0, "passed": true},
+    {"w": 360, "h": 760, "scrollW": 360, "clientW": 360, "overflow": 0, "empty_body": false, "page_errors": 0, "console_errors": 0, "passed": true},
+    {"w": 768, "h": 1024, "scrollW": 768, "clientW": 768, "overflow": 0, "empty_body": false, "page_errors": 0, "console_errors": 0, "passed": true},
+    {"w": 1440, "h": 900, "scrollW": 1440, "clientW": 1440, "overflow": 0, "empty_body": false, "page_errors": 0, "console_errors": 0, "passed": true}
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "reduced_motion": {"visible": true, "active_long_transitions": 0}
+}
+

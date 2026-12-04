@@ -19,10 +19,11 @@ Every UI build or redesign task MUST explicitly declare ONE archetype before wri
 *Anti-Average*: Zero rounded pills, zero floating cards, strict tabular alignment, hairline borders.
 
 ```html
-<!-- Font Import: JetBrains Mono + Geist -->
+<!-- Font Delivery: next/font/google or self-hosted woff2 (link below only for standalone HTML prototypes) -->
+<!-- IBM Plex Sans + Commit Mono -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Commit+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 ```
 
 ```css
@@ -34,8 +35,8 @@ Every UI build or redesign task MUST explicitly declare ONE archetype before wri
   --line: oklch(0.24 0.015 260);
 
   /* Typography: Technical Mono & Dense Grotesque */
-  --font-ui: "Geist", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-ui: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Commit Mono", ui-monospace, monospace;
   --font-num: var(--font-mono);
 
   /* Accent: Phosphor Emerald or Signal Amber (single accent) */
@@ -63,10 +64,10 @@ Every UI build or redesign task MUST explicitly declare ONE archetype before wri
 *Anti-Average*: Warm fibrous paper surface, serif display typography, asymmetrical editorial balance, zero SaaS cards.
 
 ```html
-<!-- Font Import: Newsreader Serif Display + Plus Jakarta Sans Body -->
+<!-- Font Delivery: Newsreader Serif Display + Public Sans Body (next/font or self-hosted woff2) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 ```
 
 ```css
@@ -78,7 +79,7 @@ Every UI build or redesign task MUST explicitly declare ONE archetype before wri
   --line: oklch(0.880 0.020 85);
 
   /* Typography: High-Contrast Serif Headings + Calm Sans Body */
-  --font-ui: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-ui: "Public Sans", system-ui, sans-serif;
   --font-display: "Newsreader", Georgia, serif;
   --font-num: var(--font-ui);
 
@@ -107,33 +108,33 @@ Every UI build or redesign task MUST explicitly declare ONE archetype before wri
 *Anti-Average*: Pure 1-bit monochrome contrast, tight negative tracking, zero drop shadows, structural grid bleed.
 
 ```html
-<!-- Font Import: Space Grotesk Display + Inter/System Body -->
+<!-- Font Delivery: Familjen Grotesk Display + Hanken Grotesk Body (next/font or self-hosted woff2) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 ```
 
 ```css
 :root {
-  /* Surface: Stark Binary Contrast */
-  --bg: oklch(0.99 0.000 0);
-  --surface: oklch(0.96 0.000 0);
-  --sunken: oklch(0.92 0.000 0);
-  --line: oklch(0.15 0.000 0);
+  /* Surface: Stark Binary Contrast (cool 0.004 ink tint) */
+  --bg: oklch(0.99 0.003 250);
+  --surface: oklch(0.96 0.004 250);
+  --sunken: oklch(0.92 0.005 250);
+  --line: oklch(0.15 0.006 250);
 
   /* Typography: Heavy Swiss Grotesque (-0.04em tracking) */
-  --font-ui: "Inter", system-ui, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
+  --font-ui: "Hanken Grotesk", system-ui, sans-serif;
+  --font-display: "Familjen Grotesk", sans-serif;
   --font-num: var(--font-ui);
 
-  /* Text: Absolute Pitch Black */
-  --text: oklch(0.08 0.000 0);
-  --text-2: oklch(0.35 0.000 0);
-  --text-3: oklch(0.60 0.000 0);
+  /* Text: Crisp Ink */
+  --text: oklch(0.08 0.005 250);
+  --text-2: oklch(0.35 0.006 250);
+  --text-3: oklch(0.60 0.005 250);
 
-  /* Accent: Laser Signal Red or Pure Black */
+  /* Accent: Laser Signal Red */
   --accent: oklch(0.58 0.24 25);
-  --accent-ink: oklch(0.99 0.00 0);
+  --accent-ink: oklch(0.99 0.003 250);
   --accent-soft: oklch(0.95 0.03 25);
 
   /* Geometry: Zero Corner Radius & Razor Hairlines */
@@ -151,10 +152,10 @@ Every UI build or redesign task MUST explicitly declare ONE archetype before wri
 *Anti-Average*: Void black backdrop, phosphor status indicators, visible keyboard shortcuts, command strip.
 
 ```html
-<!-- Font Import: JetBrains Mono + Geist -->
+<!-- Font Delivery: Martian Mono + Red Hat Text (next/font or self-hosted woff2) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500;600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 ```
 
 ```css
@@ -166,8 +167,8 @@ Every UI build or redesign task MUST explicitly declare ONE archetype before wri
   --line: oklch(0.22 0.015 260);
 
   /* Typography: Monospace Headers & Compact Matrix */
-  --font-ui: "Geist", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-ui: "Red Hat Text", system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, monospace;
   --font-num: var(--font-mono);
 
   /* Accent: Phosphor Electric Cyan */
@@ -195,39 +196,39 @@ Every UI build or redesign task MUST explicitly declare ONE archetype before wri
 *Anti-Average*: Thick 2px solid black boundaries, zero-blur hard drop-shadows, high-contrast block accents.
 
 ```html
-<!-- Font Import: Bricolage Grotesque Display + Space Grotesk Body -->
+<!-- Font Delivery: Bricolage Grotesque Display + Albert Sans Body -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
 ```
 
 ```css
 :root {
-  /* Surface: Crisp Paper Chalk */
-  --bg: oklch(0.99 0.000 0);
-  --surface: oklch(1.00 0.000 0);
+  /* Surface: Crisp Warm Paper Chalk */
+  --bg: oklch(0.99 0.004 85);
+  --surface: oklch(1.00 0.003 85);
   --sunken: oklch(0.95 0.010 90);
-  --line: oklch(0.00 0.000 0);
+  --line: oklch(0.08 0.008 85);
 
   /* Typography: Punchy Bold Display + Clean Sans */
-  --font-ui: "Space Grotesk", system-ui, sans-serif;
+  --font-ui: "Albert Sans", system-ui, sans-serif;
   --font-display: "Bricolage Grotesque", sans-serif;
   --font-num: var(--font-ui);
 
-  /* Text: True Pure Black */
-  --text: oklch(0.00 0.000 0);
-  --text-2: oklch(0.30 0.000 0);
-  --text-3: oklch(0.50 0.000 0);
+  /* Text: Deep Warm Ink */
+  --text: oklch(0.08 0.008 85);
+  --text-2: oklch(0.30 0.008 85);
+  --text-3: oklch(0.50 0.006 85);
 
   /* Accent: Electric Canary Yellow or Cobalt */
   --accent: oklch(0.88 0.18 95);
-  --accent-ink: oklch(0.00 0.00 0);
+  --accent-ink: oklch(0.08 0.008 85);
   --accent-soft: oklch(0.96 0.06 95);
 
   /* Geometry: Hard Edges with 4px Zero-Blur Shadow */
   --r: 0px;
   --r-lg: 4px;
-  --shadow: 4px 4px 0px oklch(0 0 0);
+  --shadow: 4px 4px 0px oklch(0.08 0.008 85);
 }
 ```
 *Layout Topology*: Bold asymmetric content blocks, solid 2px black grid dividing lines, prominent bordered CTAs with hard press transforms.
@@ -239,10 +240,10 @@ Every UI build or redesign task MUST explicitly declare ONE archetype before wri
 *Anti-Average*: Sage and stone muted palette, gentle organic curves, humanized spacing, tactile inner bevels.
 
 ```html
-<!-- Font Import: Figtree + Plus Jakarta Sans -->
+<!-- Font Delivery: Figtree + Atkinson Hyperlegible -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 ```
 
 ```css
@@ -254,7 +255,7 @@ Every UI build or redesign task MUST explicitly declare ONE archetype before wri
   --line: oklch(0.870 0.012 120);
 
   /* Typography: Humanist Sans */
-  --font-ui: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-ui: "Atkinson Hyperlegible", system-ui, sans-serif;
   --font-display: "Figtree", sans-serif;
   --font-num: var(--font-ui);
 
@@ -322,6 +323,7 @@ a bold title, two lines of generic text, and a "Learn more ->" link.
 This pattern treats unequal data equally and announces a template.
 
 ### Banned Anti-Pattern (`LAY-008` / `LAY-TEL-02`)
+<!-- maxilun-example:bad -->
 ```html
 <!-- REJECTED: Monotonous 3-card triad with identical visual weight -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -330,6 +332,7 @@ This pattern treats unequal data equally and announces a template.
   <div class="p-6 rounded-xl border border-slate-800 bg-slate-900/50">...</div>
 </div>
 ```
+<!-- /maxilun-example:bad -->
 
 ### Approved Layout Topologies
 
@@ -340,7 +343,7 @@ Gives the primary task or key artifact the dominant visual area, with supporting
   <!-- Anchor Card: Spans 2 columns, holds primary work artifact -->
   <div class="lg:col-span-2 p-6 rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--surface)] flex flex-col justify-between">
     <div>
-      <span class="text-xs font-mono text-[var(--accent)] uppercase tracking-wider">Live Workspace</span>
+      <span class="text-xs font-mono text-[var(--accent)] tracking-[0.04em]">Live workspace</span>
       <h3 class="text-xl font-semibold tracking-tight text-[var(--text)] mt-1 text-balance">Primary Operational Stream</h3>
       <p class="text-sm text-[var(--text-2)] mt-2 max-w-prose">Full-bleed interactive view with live data telemetry.</p>
     </div>
@@ -372,7 +375,7 @@ Replaces bulky cards with clean, high-density row ledgers separated by hairlines
 ```html
 <div class="border border-[var(--line)] rounded-[var(--r-lg)] bg-[var(--surface)] overflow-hidden">
   <div class="px-5 py-3 border-b border-[var(--line)] bg-[var(--sunken)] flex justify-between items-center text-xs font-mono">
-    <span class="text-[var(--text-2)] uppercase">Active Nodes</span>
+    <span class="text-[var(--text-2)] tracking-[0.03em]">Active nodes</span>
     <span class="text-[var(--text-3)]">12 of 12 healthy</span>
   </div>
   <div class="divide-y divide-[var(--line)]/60">
@@ -486,8 +489,8 @@ Every transition between agents MUST carry this structured packet:
 [UI ARCHITECTURE PACKET]
 ARCHETYPE: <Technical Ledger | Warm Editorial | Swiss High-Contrast | Cybernetic Deck | Neo-Brutalist | Nordic Living>
 FONTS: <font pairing, font-family rule, and delivery: project loader or self-hosted woff2 (CDN link only for a requested prototype)>
-TOKENS: <:root CSS custom properties block>
-CARD_TOPOLOGY: <Asymmetric Bento | Operational List Ledger | Master-Detail | Spotlight Pairing> (Strictly No 3-Card Triads LAY-008)
-MASTHEAD: <Status Masthead | Editorial Masthead | Clean Hero> (Strictly No Breadcrumbs HDR-001)
-INVARIANTS: Zero emojis (CMP-003), No floating pills (CMP-015), Responsive 375px (no horizontal overflow)
+TOKENS: <references/tokens.md :root CSS custom properties: --bg, --surface, --sunken, --line, --text, --accent, --r, --r-lg>
+CARD_TOPOLOGY: <Asymmetric Bento | Operational List Ledger | Master-Detail | Spotlight Pairing> (No 3-card triads LAY-008)
+MASTHEAD: <Status Masthead | Editorial Masthead | Clean Hero> (No breadcrumbs HDR-001)
+INVARIANTS: Zero emojis (CMP-003), No floating pills (CMP-015), Responsive 320px/360px/768px/1440px (zero overflow), 6-state matrix, AA >= 4.5:1 / 3:1 (7:1 sustained dark reading target)
 ```

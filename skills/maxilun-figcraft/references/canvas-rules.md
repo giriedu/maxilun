@@ -37,4 +37,4 @@ This reference defines the strict invariants for multi-agent collaboration on a 
 
 1. Never use Unicode emoji characters (`CMP-003`) in button labels, badges, or headers.
 2. Avoid generic 3-column identical card stacks (`LAY-008`). Prefer an asymmetric 8:4 bento or clear hierarchy.
-3. Verify typography contrast meets WCAG AAA standards on both light and dark canvas backgrounds.
+3. Verify typography contrast meets WCAG 2.2 AA (`>= 4.5:1` normal text, `>= 3:1` UI/large text; target `>= 7:1` sustained reading) on both light and dark canvas backgrounds.

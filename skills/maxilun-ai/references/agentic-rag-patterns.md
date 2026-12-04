@@ -1,6 +1,6 @@
 # Agentic RAG & Multi-Agent Topologies
 
-Advanced retrieval-augmented generation and autonomous agent orchestration architectures. Synthesized from real-world production implementations (Shubham Saboo's Awesome LLM Apps).
+Advanced retrieval-augmented generation and autonomous agent orchestration architectures for production systems.
 
 ---
 

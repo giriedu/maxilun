@@ -34,27 +34,27 @@ Surfaces that react to cursor movement feel illuminated by real physical light:
   padding: 1px;
   background: radial-gradient(
     400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(255, 255, 255, 0.3),
-    rgba(255, 255, 255, 0.05) 40%,
+    color-mix(in oklch, var(--accent) 26%, transparent),
+    color-mix(in oklch, var(--line) 45%, transparent) 40%,
     transparent 70%
   );
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  pointer-events-none;
+  pointer-events: none;
 }
 ```
 
 ### B. Procedural SVG Film Grain Overlay
 A microscopic noise layer (2.5% opacity) breaks digital color banding and introduces tactile material warmth:
 
-```html
-<!-- Inline Data URI Grain -->
-<div 
-  aria-hidden="true" 
+```tsx
+{/* Inline Data URI Grain */}
+<div
+  aria-hidden="true"
   className="pointer-events-none fixed inset-0 z-50 opacity-[0.035] mix-blend-overlay"
   style={{
-    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`
+    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
   }}
 />
 ```
@@ -67,13 +67,13 @@ Clean typography does not mean plain, uninspired `font-sans`. High-impact design
 
 | Domain Direction | Display Typeface (Hero & Titles) | Monospace / Body Pairing | Personality & Impact |
 | :--- | :--- | :--- | :--- |
-| **Editorial Prestige** | `Instrument Serif` / `Playfair Display` | `Geist` + `JetBrains Mono` | Literary authority, cinematic elegance, high luxury. |
-| **Brutalist / Modernist** | `Clash Display` / `Syne` / `Space Grotesk` | `Inter` + `Space Mono` | Bold, unapologetic, industrial, high-velocity engineering. |
-| **Modern Kinetic SaaS** | `Cabinet Grotesk` / `Plus Jakarta Sans` | `Geist Mono` | Tactile, fluid, hyper-responsive product feel. |
+| **Editorial Prestige** | `Newsreader` / `Literata` | `Public Sans` + `IBM Plex Mono` | Literary authority, editorial clarity, high contrast. |
+| **Brutalist / Modernist** | `Bricolage Grotesque` / `Familjen Grotesk` | `IBM Plex Sans` + `Commit Mono` | Bold, unapologetic, structural, high-velocity engineering. |
+| **Modern Kinetic SaaS** | `Figtree` / `Hanken Grotesk` | `Albert Sans` + `Martian Mono` | Tactile, fluid, crisp product hierarchy. |
 
 ### Extreme Scale Contrast Rules
 - **Display Headlines**: Scale up to `clamp(2.75rem, 7vw, 6rem)` with tight negative letter-spacing (`-0.035em` to `-0.05em`).
-- **Data Trackers**: Pair with microscopic, razor-sharp technical labels: `text-[11px] font-mono uppercase tracking-[0.12em] text-neutral-400`.
+- **Data Trackers**: Pair with compact, razor-sharp technical labels: `text-[11px] font-mono tracking-[0.04em] text-[var(--text-3)]`.
 
 ---
 

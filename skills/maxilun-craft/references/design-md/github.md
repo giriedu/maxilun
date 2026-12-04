@@ -1,85 +1,98 @@
----
-version: alpha
-name: GitHub-Primer-design-analysis
-description: "GitHub's Primer design system balances dense developer workflows (pull diffs, commit graphs, actions logs, issue trackers) with high-contrast semantic clarity. Built on crisp 1px structural borders (#d0d7de light / #30363d dark), functional status pills, monospace SHA/code tokens, and a strict 4px/8px spatial grid that prioritizes scannability over ornament."
+# GitHub design brief
 
-colors:
-  canvas: "#ffffff"
-  surface-subtle: "#f6f8fa"
-  surface-inset: "#eff2f5"
-  canvas-dark: "#0d1117"
-  surface-dark: "#161b22"
-  surface-dark-elevated: "#21262d"
-  border-default: "#d0d7de"
-  border-muted: "#d8dee4"
-  border-dark: "#30363d"
-  ink: "#1f2328"
-  ink-muted: "#656d76"
-  ink-dark: "#e6edf3"
-  ink-dark-muted: "#7d8590"
-  primary-action: "#1f883d"
-  primary-action-hover: "#1a7f37"
-  accent-blue: "#0969da"
-  accent-blue-dark: "#2f81f7"
-  status-open: "#1a7f37"
-  status-merged: "#8250df"
-  status-closed: "#cf222e"
-  status-draft: "#6e7781"
+> A crisp, dense developer workspace: 14px text, 1px borders, 6px corners, and a fixed vocabulary of state colors for open, merged, closed and draft.
 
-typography:
-  display-lg:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
-    fontSize: 48px
-    fontWeight: 700
-    lineHeight: 1.15
-    letterSpacing: -0.96px
-  heading-lg:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
-    fontSize: 24px
-    fontWeight: 600
-    lineHeight: 1.25
-    letterSpacing: -0.24px
-  heading-md:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
-    fontSize: 20px
-    fontWeight: 600
-    lineHeight: 1.3
-    letterSpacing: 0
-  body-md:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 1.5
-    letterSpacing: 0
-  code-sm:
-    fontFamily: "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
-    fontSize: 12px
-    fontWeight: 400
-    lineHeight: 1.45
-    letterSpacing: 0
+## Identity
+Made for people reading diffs, logs and issue lists all day. Information density wins over decoration, with light and dark themes that share one structure. Green marks the primary action; blue marks links and focus.
 
-rounded:
-  sm: 6px
-  md: 8px
-  lg: 12px
-  pill: 9999px
+## Palette
+| Role | Hex | Where it shows up |
+|---|---|---|
+| Canvas | #ffffff | Light page |
+| Subtle surface | #f6f8fa | Table headers, side panels |
+| Inset | #eff2f5 | Recessed fields |
+| Dark canvas / panel / raised | #0d1117 / #161b22 / #21262d | Dark theme layers |
+| Border | #d0d7de (muted #d8dee4) | Light 1px edges |
+| Dark border | #30363d | Dark edges |
+| Ink / muted | #1f2328 / #656d76 | Light text |
+| Dark ink / muted | #e6edf3 / #7d8590 | Dark text |
+| Action green | #1f883d (hover #1a7f37) | Primary buttons |
+| Link blue | #0969da (dark #2f81f7) | Links, focus |
+| Open / merged / closed / draft | #1a7f37 / #8250df / #cf222e / #6e7781 | Lifecycle badges |
+| Pending | #9a6700 | Warning amber |
 
-spacing:
-  xs: 4px
-  sm: 8px
-  md: 16px
-  lg: 24px
-  xl: 32px
----
+## Type
+- System sans stack (San Francisco, Segoe UI, Noto Sans).
+- Display 48px/700/1.15/-0.96px; heading 24px/600/1.25; 20px/600/1.3.
+- Workhorse body: 14px/400/1.5.
+- Code: system monospace 12px/1.45.
+Body deliberately sits at 14px rather than 16 to raise density.
 
-# GitHub (Primer) Design System Analysis
+## Shape and space
+- Radius 6 for controls and boxes, 8 and 12 for larger containers, pill for labels.
+- Spacing steps 4, 8, 16, 24, 32.
+- Structure is 1px borders with faint inset shadows, not elevation.
 
-## 1. Core Principles
-- **14px Workhorse Body Type**: Unlike marketing pages that default to 16px–18px, dense engineering interfaces (file trees, PR reviews, CI logs) use `14px` (`line-height: 1.5`) as the primary UI body scale to maximize horizontal and vertical information density.
-- **6px Functional Radius**: Inputs, buttons, code blocks, and boxed tables standardize on `6px` (`--radius-sm`) with a crisp `1px solid` border (`#d0d7de` light / `#30363d` dark) and subtle inset shadows.
-- **Semantic State Vocabulary**: Every lifecycle state has an unambiguous color + icon pair: Open/Passing (`#1a7f37` green), Merged/Done (`#8250df` purple), Closed/Failed (`#cf222e` red), Pending/Warning (`#9a6700` amber), and Draft (`#6e7781` neutral).
+## Components
+- Boxed list: a tinted header bar with counts and filters, attached to rows divided by 1px top borders.
+- Inline code chip: 12px monospace on a translucent grey, 2x6 padding, 6px radius, for hashes, branches and paths.
+- State badge: color plus icon pair per lifecycle state.
+- Context switcher: one compact repository and branch dropdown, reachable by keyboard command.
+- Buttons and inputs: 6px radius with 1px border.
 
-## 2. Key Component Patterns
-- **Split Boxed Tables**: A `surface-subtle` header bar (`#f6f8fa`) with counts/filters sits directly attached to `1px` bordered row items below (`border-top: 1px solid` per row), avoiding separate floating cards for list items.
-- **Inline Monospace Chips**: Commit hashes, branch names, and file paths render in `12px` monospace inside a `rgba(175,184,193,0.2)` background pill (`padding: 2px 6px`, `border-radius: 6px`).
-- **Context Switcher over Trail Clutter**: Navigation uses a single compact repository/branch dropdown popover (`Cmd+K` compatible) rather than multi-line decorative trails.
+## Motion and density
+- Not specified.
+- High density: 14px type, tight rows, minimal whitespace.
+
+## Type scale
+| Role | Family | Size / line-height | Weight | Tracking / case |
+|---|---|---|---|---|
+| Display | system sans (SF, Segoe UI, Noto Sans) | 48px / 1.15 | 700 | -0.96px |
+| Heading L | system sans | 24px / 1.25 | 600 | -0.24px |
+| Heading M | system sans | 20px / 1.3 | 600 | 0 |
+| Body | system sans | 14px / 1.5 | 400 | 0 |
+| Code | ui-monospace, SF Mono, Menlo, Consolas | 12px / 1.45 | 400 | 0 |
+
+## Component specs
+The source lists radii and spacing but few component heights; unlisted sizes follow your 4/8/16 scale.
+| Component | Height / padding | Radius | Fill / border / shadow | States and notes |
+|---|---|---|---|---|
+| Primary button | unspecified | 6px | #1f883d fill, white label | Hover #1a7f37 |
+| Default button | unspecified | 6px | subtle surface, 1px #d0d7de | 14px label |
+| Text input | unspecified | 6px | white or inset #eff2f5, 1px border | Focus ring in link blue #0969da |
+| Boxed list | rows divided by 1px top borders | 6px | 1px border, faint inset shadow | Header bar tinted #f6f8fa with counts and filters |
+| Inline code chip | 2px 6px | 6px | translucent grey | 12px mono for hashes, branches, paths |
+| State badge | unspecified | pill | color plus icon | Open #1a7f37, merged #8250df, closed #cf222e, draft #6e7781 |
+| Context switcher | compact | 6px | bordered dropdown | Repository and branch; keyboard reachable |
+| Table header | 8px spacing | none | #f6f8fa | Counts and sort controls |
+| Dark theme panel | n/a | 6-12px | #161b22 on #0d1117, border #30363d | Raised #21262d |
+
+## Borrow and avoid
+Borrow: pair every status color with an icon; attach table headers to their rows; use 14px body for tool-like products.
+Avoid: the Octocat and GitHub name; exact Primer tokens and iconography.
+
+Starter tokens (adapt, do not ship as the brand):
+
+```css
+:root {
+  --color-canvas: #ffffff;
+  --color-subtle: #f6f8fa;
+  --color-inset: #eff2f5;
+  --color-canvas-dark: #0d1117;
+  --color-panel-dark: #161b22;
+  --color-line: #d0d7de;
+  --color-line-dark: #30363d;
+  --color-ink: #1f2328;
+  --color-ink-muted: #656d76;
+  --color-action: #1f883d;
+  --color-link: #0969da;
+  --color-merged: #8250df;
+  --color-closed: #cf222e;
+  --radius-control: 6px;
+  --radius-container: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+```

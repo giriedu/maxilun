@@ -3,7 +3,7 @@
 Maxilun Skill Ecosystem Test Suite
 
 Structural and functional validation:
-- 27 skills exist with valid frontmatter and one shared version
+- 28 skills exist with valid frontmatter and one shared version
 - Every skill embeds the identical CORE-RULES block (drift detection)
 - Every referenced file inside a skill resolves from that skill's folder
 - No references to external skills or to the removed root rules/ layout
@@ -60,6 +60,7 @@ EXPECTED_SKILLS = [
     "maxilun-hunt",
     "maxilun-n8n",
     "maxilun-figcraft",
+    "maxilun-100x",
 ]
 EXPECTED_AGENTS = [
     "maxilun-orchestrator",
@@ -486,12 +487,12 @@ def test_referenced_paths():
         SKILLS_DIR / "maxilun-motion" / "assets" / "starter-explainer.html",
         SKILLS_DIR / "maxilun-motion" / "assets" / "starter-r3f-scene.jsx",
         SKILLS_DIR / "maxilun-motion" / "assets" / "substance-orm-packed.json",
-        REPO_ROOT / "docs" / "AUDIT-CLAUDEDESIGNSKILLS.md",
-        SKILLS_DIR / "maxilun-cinecode" / "scaffold" / "src" / "components" / "Effects.tsx",
-        SKILLS_DIR / "maxilun-cinecode" / "scaffold" / "src" / "components" / "VideoClip.tsx",
-        SKILLS_DIR / "maxilun-cinecode" / "scaffold" / "src" / "components" / "KineticTypography.tsx",
-        SKILLS_DIR / "maxilun-cinecode" / "scaffold" / "src" / "components" / "MotionShapes.tsx",
-        SKILLS_DIR / "maxilun-cinecode" / "scaffold" / "src" / "components" / "DataMotion.tsx",
+        SKILLS_DIR / "maxilun-cinecode" / "references" / "motion-graphics-remotion.md",
+        SKILLS_DIR / "maxilun-cinecode" / "scripts" / "cinecode_check.py",
+        SKILLS_DIR / "maxilun-motion" / "references" / "shaders-postprocessing-rails.md",
+        SKILLS_DIR / "maxilun-motion" / "references" / "svg-typography-view-transitions.md",
+        SKILLS_DIR / "maxilun-motion" / "scripts" / "spring_linear.py",
+        SKILLS_DIR / "maxilun-frontend" / "references" / "motion-webgl-transitions.md",
         SKILLS_DIR / "maxilun-cinecode" / "references" / "index.md",
         SKILLS_DIR / "maxilun-cinecode" / "references" / "composition-api.md",
         SKILLS_DIR / "maxilun-cinecode" / "references" / "video-production-pipeline.md",
@@ -759,6 +760,7 @@ def test_cross_references():
         ("maxilun-deploy", ["maxilun-hunt"]),
         ("maxilun-n8n", ["maxilun-deploy", "maxilun-engineer", "maxilun-sentinel"]),
         ("maxilun-figcraft", ["maxilun-craft", "maxilun-verify", "maxilun-content"]),
+        ("maxilun-100x", ["maxilun-verify", "maxilun-hunt"]),
     ]
     passed = True
     for skill, targets in checks:
@@ -1060,11 +1062,27 @@ def test_evals_suites():
             if len(evals) < 3:
                 print(f"  ❌ {skill}: Insufficient evals ({len(evals)} < 3)")
                 passed = False
+            has_files = False
             for ev in evals:
                 if not all(k in ev for k in ("id", "prompt", "expected_output", "assertions")):
                     print(f"  ❌ {skill}: Malformed eval entry missing required keys")
                     passed = False
                     break
+                if "files" in ev:
+                    if not isinstance(ev["files"], list):
+                        print(f"  ❌ {skill}: eval {ev['id']} 'files' must be a list")
+                        passed = False
+                        continue
+                    for rel_f in ev["files"]:
+                        fp = SKILLS_DIR / skill / rel_f
+                        if not fp.is_file():
+                            print(f"  ❌ {skill}: eval {ev['id']} missing fixture '{rel_f}'")
+                            passed = False
+                        else:
+                            has_files = True
+            if skill in ("maxilun-craft", "maxilun-motion", "maxilun-cinecode", "maxilun-verify", "maxilun-n8n", "maxilun-frontend") and not has_files:
+                print(f"  ❌ {skill}: core skill evals must bind at least 1 fixture via 'files'")
+                passed = False
         except Exception as e:
             print(f"  ❌ {skill}: Failed to parse evals.json: {e}")
             passed = False
@@ -1440,8 +1458,8 @@ def test_harness_confinement():
         checks.append((n8n_pick.primary_owner == "maxilun-n8n", f"MaxilunRouter missed maxilun-n8n: {n8n_pick.primary_owner}"))
         loader = SkillsLoader(REPO_ROOT)
         checks.append((loader.match_skill("maxilun").name == "maxilun", f"SkillsLoader failed direct 'maxilun' lookup"))
-        checks.append((len(loader.skills) == 27 and len(loader.agents) == 21, f"Loader count mismatch: skills={len(loader.skills)}, agents={len(loader.agents)}"))
-        checks.append((len(loader.agents["maxilun-architect"].skills) >= 4, "SkillsLoader missed AgentDefinition.skills YAML list"))
+        checks.append((len(loader.skills) == 28 and len(loader.agents) == 21, f"Loader count mismatch: skills={len(loader.skills)}, agents={len(loader.agents)}"))
+        checks.append((len(loader.agents["maxilun-architect"].skills) + len(loader.agents["maxilun-architect"].skills_on_demand) >= 4, "SkillsLoader missed AgentDefinition.skills YAML list"))
 
         mcp_spec = importlib.util.spec_from_file_location("kg_mcp_mod", str(SKILLS_DIR / "maxilun-knowledge-graph" / "mcp_server.py"))
         mcp_mod = importlib.util.module_from_spec(mcp_spec)
@@ -1668,30 +1686,136 @@ def test_council_hook():
 
 
 def test_slopscan_rules():
-    print("\n🧪 Validating slopscan font and stock-kit rules...")
+    print("\n🧪 Validating slopscan font, motion, viewport, and stock-kit rules...")
     script = SKILLS_DIR / "maxilun-craft" / "scripts" / "slopscan.py"
     sample = ('<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk">\n'
+              '<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>\n'
               '<style>body{font-family:"Inter",sans-serif}.x{font-family:"Segoe UI", Roboto, sans-serif}'
               ':root{--font-ui:"Public Sans",sans-serif}</style>\n'
-              '<div class="rounded-full blur-3xl"></div><Sparkles/>\n')
+              '<div class="rounded-full blur-3xl w-screen"></div><Sparkles/>\n')
+    motion_tsx = (
+        'import { motion } from "framer-motion";\n'
+        'import gsap from "gsap";\n'
+        'export function X() {\n'
+        '  const [p, setP] = React.useState({x:0});\n'
+        '  gsap.to(".box", { x: 10 });\n'
+        '  return <motion.div onMouseMove={(e) => setP({x: e.clientX})} />;\n'
+        '}\n'
+    )
+    import json
     with tempfile.TemporaryDirectory() as tmp:
         f = Path(tmp) / "page.html"
         f.write_text(sample, encoding="utf-8")
-        import json
         found = json.loads(run_py(script, [str(f), "--json"]).stdout)["findings"]
+        f_tsx = Path(tmp) / "comp.tsx"
+        f_tsx.write_text(motion_tsx, encoding="utf-8")
+        found_tsx = json.loads(run_py(script, [str(f_tsx), "--json"]).stdout)["findings"]
     hits = {}
     for x in found:
         hits.setdefault(x["rule"], []).append(x["line"])
+    tsx_hits = {x["rule"] for x in found_tsx}
     failures = []
-    if hits.get("default-font") != [1, 2]:
-        failures.append(f"default-font lines {hits.get('default-font')} != [1, 2] (Roboto fallback must stay quiet)")
-    for rule in ("blur-blob", "sparkle-icon"):
+    if hits.get("default-font") != [1, 3]:
+        failures.append(f"default-font lines {hits.get('default-font')} != [1, 3] (Roboto fallback must stay quiet)")
+    for rule in ("blur-blob", "sparkle-icon", "viewport-leak", "external-cdn"):
         if rule not in hits:
-            failures.append(f"{rule} not reported")
+            failures.append(f"{rule} not reported on page.html")
+    for rule in ("legacy-motion", "state-pointer-tracking", "gsap-no-cleanup", "no-reduced-motion"):
+        if rule not in tsx_hits:
+            failures.append(f"{rule} not reported on comp.tsx")
     for x in failures:
         print(f"  ❌ {x}")
     if not failures:
-        print("  ✅ default-font (primary family only), blur-blob, sparkle-icon verified")
+        print("  ✅ slopscan font, viewport-leak, external-cdn, legacy-motion, pointer-state, gsap-cleanup, and reduced-motion rules verified")
+    return not failures
+
+
+def test_motion_cinecode_greenfield_and_verify():
+    print("\n🧪 Validating spring_linear, cinecode_check, VerifyEngine + render.py contract, greenfield.py, and reference lint...")
+    import json
+    failures = []
+
+    # 1. spring_linear.py self-test and JSON ODE output
+    spring_py = SKILLS_DIR / "maxilun-motion" / "scripts" / "spring_linear.py"
+    if run_py(spring_py, ["--self-test"]).returncode != 0:
+        failures.append("spring_linear.py --self-test failed")
+    res_sp = run_py(spring_py, ["--stiffness", "260", "--damping", "24", "--mass", "1", "--json"])
+    if res_sp.returncode != 0:
+        failures.append("spring_linear.py JSON execution failed")
+    else:
+        sp_data = json.loads(res_sp.stdout)
+        if not sp_data.get("linear", "").startswith("linear(0,") or sp_data.get("duration_ms", 0) <= 0:
+            failures.append(f"spring_linear.py emitted invalid curve: {sp_data}")
+
+    # 2. cinecode_check.py self-test + DataVizScene pass + bad fixture fail
+    cc_py = SKILLS_DIR / "maxilun-cinecode" / "scripts" / "cinecode_check.py"
+    if run_py(cc_py, ["--self-test"]).returncode != 0:
+        failures.append("cinecode_check.py --self-test failed")
+    dv_res = run_py(cc_py, [str(SKILLS_DIR / "maxilun-cinecode" / "examples" / "DataVizScene.tsx")])
+    if dv_res.returncode != 0:
+        failures.append(f"cinecode_check.py failed on DataVizScene.tsx: {dv_res.stdout}")
+    bad_cc = run_py(cc_py, [str(SKILLS_DIR / "maxilun-cinecode" / "evals" / "fixtures" / "bad-composition.tsx")])
+    if bad_cc.returncode != 1:
+        failures.append(f"cinecode_check.py should fail on bad-composition.tsx (got rc={bad_cc.returncode})")
+
+    # 3. VerifyEngine + render.py --render-json contract + no overflow-x-hidden bypass + @media min-width exemption
+    verify_py = SKILLS_DIR / "maxilun-verify" / "verify_engine.py"
+    clean_fix = SKILLS_DIR / "maxilun-verify" / "evals" / "fixtures" / "clean-surface.html"
+    probe_pass = SKILLS_DIR / "maxilun-verify" / "evals" / "fixtures" / "render-probe-pass.json"
+    bad_fix = SKILLS_DIR / "maxilun-verify" / "evals" / "fixtures" / "reflow-overflow.html"
+
+    res_p = run_py(verify_py, [str(clean_fix), "--render-json", str(probe_pass), "--json"])
+    if res_p.returncode != 0:
+        failures.append(f"VerifyEngine with probed=True fixture expected rc=0 (got {res_p.returncode})")
+    else:
+        pdata = json.loads(res_p.stdout)
+        if pdata["overflow_checks"]["risks"]:
+            failures.append(f"VerifyEngine misflagged @media min-width desktop rule on clean-surface.html: {pdata['overflow_checks']['risks']}")
+
+    res_bad_fix = run_py(verify_py, [str(bad_fix), "--static", "--json"])
+    if res_bad_fix.returncode != 1:
+        failures.append(f"VerifyEngine must still flag 100vw even with body overflow-x-hidden (got rc={res_bad_fix.returncode})")
+
+    with tempfile.TemporaryDirectory() as tmpd:
+        unprobed = Path(tmpd) / "cli-only.json"
+        unprobed.write_text(json.dumps({"probed": False, "backend": "Chrome CLI mock", "viewports": []}), encoding="utf-8")
+        res_un = run_py(verify_py, [str(clean_fix), "--render-json", str(unprobed)])
+        if res_un.returncode != 2:
+            failures.append(f"VerifyEngine must exit 2 when probed=False (got rc={res_un.returncode})")
+
+        # 4. greenfield.py across nextjs, vite-php, gas -> slopscan clean + valid vite-php + RSC page.tsx
+        gf_py = SKILLS_DIR / "maxilun-scaffold" / "scripts" / "greenfield.py"
+        slop_py = SKILLS_DIR / "maxilun-craft" / "scripts" / "slopscan.py"
+        for stk in ("nextjs", "vite-php", "gas"):
+            out_dir = Path(tmpd) / stk
+            if run_py(gf_py, [str(out_dir), "--stack", stk, "--name", f"demo-{stk}"]).returncode != 0:
+                failures.append(f"greenfield.py --stack {stk} failed")
+                continue
+            if run_py(slop_py, [str(out_dir)]).returncode != 0:
+                failures.append(f"slopscan.py reported error on greenfield {stk} output")
+        if '"vite"' not in (Path(tmpd) / "vite-php" / "frontend" / "package.json").read_text(encoding="utf-8"):
+            failures.append("greenfield vite-php/frontend/package.json missing vite config (wrote Next.js package?)")
+        if (Path(tmpd) / "nextjs" / "app" / "page.tsx").read_text(encoding="utf-8").lstrip().startswith('"use client"'):
+            failures.append("greenfield nextjs/app/page.tsx must stay Server Component shell without leading 'use client'")
+
+    # 5. render.py default widths includes 320,360,768,1440
+    render_txt = (SKILLS_DIR / "maxilun-craft" / "scripts" / "render.py").read_text(encoding="utf-8")
+    if "320,360,768,1440" not in render_txt:
+        failures.append("render.py default --widths must include 320,360,768,1440")
+
+    # 6. UI purity linter on upgraded reference directories (0 ERROR violations expected)
+    linter_py = REPO_ROOT / "scripts" / "ui-purity-linter.py"
+    for ref_sub in ("maxilun-motion/references", "maxilun-figcraft/references", "maxilun-diagrams/references", "maxilun-frontend/references"):
+        lres = run_py(linter_py, [str(SKILLS_DIR / ref_sub), "--json"])
+        ldata = json.loads(lres.stdout) if lres.stdout.strip() else {"violations": []}
+        errs = [v for v in ldata.get("violations", []) if v.get("severity") == "ERROR"]
+        if errs:
+            failures.append(f"ui-purity-linter ERROR in {ref_sub}: {errs[0]['rule_id']} {Path(errs[0]['file_path']).name}:{errs[0]['line_number']}")
+
+    for x in failures:
+        print(f"  ❌ {x}")
+    if not failures:
+        print("  ✅ spring_linear, cinecode_check, VerifyEngine+render contract, greenfield 3-stack, and reference lint verified")
     return not failures
 
 
@@ -1712,11 +1836,11 @@ def test_repo_parity_and_gates():
             print(f"  ❌ validate-skills.yml missing '{req_cmd}'")
             passed = False
 
-    # 2. Installer fallback parity (27 skills, $Project scoping)
+    # 2. Installer fallback parity (28 skills, $Project scoping)
     ps1_text = (REPO_ROOT / "scripts" / "install.ps1").read_text(encoding="utf-8")
     sh_text = (REPO_ROOT / "scripts" / "install.sh").read_text(encoding="utf-8")
-    if '"27"' not in ps1_text and "27" not in ps1_text:
-        print("  ❌ scripts/install.ps1 missing 27-skill count")
+    if "28" not in ps1_text:
+        print("  ❌ scripts/install.ps1 missing 28-skill count")
         passed = False
     if '"25"' in ps1_text or '"25"' in sh_text:
         print("  ❌ Stale '25' fallback still present in installer scripts")
@@ -1812,6 +1936,84 @@ def test_repo_parity_and_gates():
     return passed
 
 
+def test_eval_runner():
+    print("\n🧪 Validating real eval runner (grading logic, no mock, no network)...")
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("eval_runner", REPO_ROOT / "scripts" / "eval_runner.py")
+    er = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(er)
+    checks = []
+    good = "```html\n<style>:root{--bg:#fff}</style><p>Ekspor CSV</p>\n```"
+    bad = "```html\n<p>\U0001F680 Revolusioner</p>\n```"
+    checks.append((er.check_root_tokens(good)[0] and not er.check_root_tokens(bad)[0], ":root grader wrong"))
+    checks.append((er.check_no_emoji(good)[0] and not er.check_no_emoji(bad)[0], "emoji grader wrong"))
+    ok, _ = er.grade_deterministic("some unmatched natural language assertion", good)
+    checks.append((ok is None, "unmatched assertion must be ungraded (None), not pass"))
+
+    class Judge:
+        def __init__(self, text): self.text = text
+        def complete(self, *a, **k):
+            from harness.engine.provider import ProviderResponse
+            return ProviderResponse(content=self.text)
+    checks.append((er.grade_judge(Judge('{"pass": true, "evidence": "x"}'), "p", "a", "o")[0] is True, "judge pass parse"))
+    checks.append((er.grade_judge(Judge("not json"), "p", "a", "o")[0] is None, "bad judge output must be unknown"))
+    summ = er.summarize([{"conditions": {
+        "baseline": {"assertions": [{"tier": "deterministic", "pass": False}, {"tier": "ungraded", "pass": None}]},
+        "skill": {"assertions": [{"tier": "deterministic", "pass": True}, {"tier": "ungraded", "pass": None}]}}}])
+    checks.append((summ["skill"]["deterministic"] == [1, 1] and summ["baseline"]["ungraded"] == 1, "summary tiers wrong"))
+    import subprocess
+    r = subprocess.run([sys.executable, str(REPO_ROOT / "scripts" / "eval_runner.py"), "--provider", "deepseek", "--skill", "maxilun-content"],
+                       capture_output=True, text=True, env={**os.environ, "DEEPSEEK_API_KEY": "", "LLM_PROVIDER": "", "LLM_ENDPOINT": ""})
+    checks.append((r.returncode == 2, f"runner must exit 2 without a live provider, got {r.returncode}"))
+    ok_all = True
+    for ok, msg in checks:
+        if not ok:
+            print(f"  ❌ {msg}")
+            ok_all = False
+    if ok_all:
+        print("  ✅ eval runner: deterministic graders, ungraded-not-pass, judge parsing, tier summary, refuses mock verified")
+    return ok_all
+
+
+def test_install_drift():
+    """Warn (never fail) when installed copies across user hosts differ from this checkout."""
+    print("\n🧪 Checking installed copies across hosts against this checkout...")
+    import filecmp
+    home = Path.home()
+    hosts = [
+        ("~/.claude", home / ".claude" / "skills", home / ".claude" / "agents"),
+        ("~/.agents", home / ".agents" / "skills", home / ".agents" / "agents"),
+        ("~/.gemini/config", home / ".gemini" / "config" / "skills", None),
+        ("~/.codex", home / ".codex" / "skills", home / ".codex" / "agents"),
+        ("~/.config/opencode", home / ".config" / "opencode" / "skills", home / ".config" / "opencode" / "agents"),
+        ("~/.cursor", home / ".cursor" / "skills", None),
+    ]
+    stale_by_host = []
+    for label, skills_dst, agents_dst in hosts:
+        pairs = []
+        if skills_dst and skills_dst.is_dir():
+            pairs.append((SKILLS_DIR, skills_dst))
+        if agents_dst and agents_dst.is_dir():
+            pairs.append((REPO_ROOT / "agents", agents_dst))
+        stale = []
+        for src_root, dst_root in pairs:
+            for src in src_root.rglob("*"):
+                if not src.is_file() or "__pycache__" in src.parts or src.suffix == ".pyc" or ".maxilun" in src.parts or "maxilun-out" in src.parts:
+                    continue
+                dst = dst_root / src.relative_to(src_root)
+                if src_root == SKILLS_DIR and not (dst_root / src.relative_to(src_root).parts[0]).is_dir():
+                    continue
+                if not dst.is_file() or not filecmp.cmp(src, dst, shallow=False):
+                    stale.append(str(src.relative_to(REPO_ROOT)))
+        if stale:
+            stale_by_host.append(f"{label} ({len(stale)} files; e.g. {stale[0]})")
+    if stale_by_host:
+        print(f"  ⚠️  Install drift detected: {', '.join(stale_by_host)}; re-run scripts/install.ps1 or install.sh.")
+    else:
+        print("  ✅ Installed copies match this checkout (or no user-level installs found)")
+    return True
+
+
 def main():
     print(f"🌑 Starting Maxilun {len(EXPECTED_SKILLS)}-Skill Test Suite\n" + "=" * 48)
     results = [
@@ -1843,7 +2045,10 @@ def main():
         test_n8n_validator(),
         test_council_hook(),
         test_slopscan_rules(),
+        test_motion_cinecode_greenfield_and_verify(),
         test_repo_parity_and_gates(),
+        test_eval_runner(),
+        test_install_drift(),
     ]
 
     print("\n" + "=" * 48)
