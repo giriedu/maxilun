@@ -211,6 +211,14 @@ def rank(directions: list[dict], domain: str, seed: str, entries: list[dict]) ->
             if d["ground"] == last["ground"]:
                 s -= 0.4
         scored.append((s, d))
+    # A direction with no keyword match is a wildcard; among wildcards prefer ones that share the best-fitting
+    # direction's register and density, so a utility screen is not paired with a neon showcase by hash luck.
+    best = max(scored, key=lambda sd: sd[0], default=None)
+    if best and best[0] > 0:
+        lead = best[1]
+        scored = [(s + (0.3 if d.get("register") == lead.get("register") else 0.0)
+                     + (0.2 if d.get("density") == lead.get("density") else 0.0), d) if s <= 0 else (s, d)
+                  for s, d in scored]
     scored.sort(key=lambda sd: (-sd[0], tiebreak(seed, sd[1]["id"])))
     return scored
 
@@ -297,6 +305,22 @@ PROBLEM_CUES = {
 }
 
 
+# A brief written for one audience is a poor structural reference for another: penalise unless the domain asks for it.
+AUDIENCE_CUES = (
+    (("developer", "database", "infrastructure", "terminal", "api ", "cloud", "devops"),
+     ("developer", "devtools", "devops", "software", "saas", "api", "cloud", "database", "coding", "engineer")),
+    (("luxury", "motorsport", "supercar", "automotive", "racing", "car "),
+     ("otomotif", "automotive", "car", "mobil", "motor", "luxury", "premium", "fashion", "properti")),
+    (("casino", "sportsbook", "betting"), ("casino", "game", "gaming", "esports", "arena", "sport")),
+)
+
+
+def audience_penalty(desc: str, tokens: set) -> int:
+    """Number of audience cue groups the brief belongs to that the domain does not ask for."""
+    return sum(1 for brief_cues, domain_cues in AUDIENCE_CUES
+               if any(c in desc for c in brief_cues) and not any(d in tokens for d in domain_cues))
+
+
 def parse_catalog(path: Path = BY_PROBLEM_PATH) -> dict[str, str]:
     """File name -> catalog description from by-problem.md."""
     out: dict[str, str] = {}
@@ -347,7 +371,8 @@ def reference_picks(domain: str, seed: str, direction: dict, limit: int = 2) -> 
         desc = catalog.get(f, "")
         return sum(1 for k in hits for w in PROBLEM_CUES.get(k, ()) if w in desc)
 
-    ordered = sorted(votes, key=lambda f: (-(votes[f] * 2 + cue_hits(f)), tiebreak(seed, f)))
+    ordered = sorted(votes, key=lambda f: (-(votes[f] * 2 + cue_hits(f) - 4 * audience_penalty(catalog.get(f, ""), tokens)),
+                                           tiebreak(seed, f)))
     return ordered[:limit], hits
 
 
