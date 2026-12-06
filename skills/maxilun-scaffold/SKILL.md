@@ -117,11 +117,11 @@ When starting in an empty directory or when invoked with `/maxilun-new` / "buat 
    - Do not offer a menu of visual themes. The look is decided by the Craft Brief from the product's Origin in step 3.
 2. **Dual-Scaffold Execution**:
    - Generate the 10 context files in `docs/`.
-   - Run `python scripts/greenfield.py <target-dir> --stack [nextjs|vite-php|gas] --name <name> --title <title>` (per `references/greenfield-templates.md`).
-3. **Craft Pass (required before "ready")**: the generated token block, hero, and layout are placeholders shared by every starter. Run `maxilun-craft`: write the Brief, replace the token block and the hero from it (the domain matrix and hero archetypes are candidates, not presets), then look at the result with `python ../maxilun-craft/scripts/render.py <page-or-url> --widths 320,360,768,1440 --json`.
+   - Run `<python> "<skill-dir>/scripts/greenfield.py" <target-dir> --stack [nextjs|vite-php|gas] --name <name> --title <title>` (resolved from this skill folder; per `references/greenfield-templates.md`).
+3. **Craft Pass (required before "ready")**: the generated token block, hero, and layout are placeholders shared by every starter. Run `maxilun-craft`: write the Brief, replace the token block and the hero from it (the domain matrix and hero archetypes are candidates, not presets), then look at the result with `<python> "<skill-dir>/../maxilun-craft/scripts/render.py" <page-or-url> --widths 320,360,768,1440 --json`.
    - Populate state with realistic seed data matching the chosen product domain (do not hardcode school or unrelated domain schemas into other apps).
 4. **Mechanical Day-1 Purity Gate**:
-   - Run `python ../maxilun-craft/scripts/slopscan.py <target-dir>` to confirm zero errors, and confirm the placeholder token block is gone, before reporting ready.
+   - Run `<python> "<skill-dir>/../maxilun-craft/scripts/slopscan.py" <target-dir>` to confirm zero errors, and confirm the placeholder token block is gone, before reporting ready.
 
 ## 6. Update Mode (`--update`) & Quick Mode (`--quick`)
 

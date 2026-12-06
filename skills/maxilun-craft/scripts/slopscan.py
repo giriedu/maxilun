@@ -147,6 +147,18 @@ LINE_RULES = [
     ("pastel-badge", W,
      re.compile(r"(?:bg-(?:blue|indigo|sky|purple|emerald|amber|violet|teal|cyan|pink|rose)-50\b[^\"'>\n]*\brounded\b|\brounded\b[^\"'>\n]*bg-(?:blue|indigo|sky|purple|emerald|amber|violet|teal|cyan|pink|rose)-50\b)", re.I),
      "icon or badge inside a pastel rounded square (CMP-021)", "monochrome text-colour icon or clean neutral surface badge"),
+    ("three-noun-eyebrow", W,
+     re.compile(r">\s*[A-Za-zÀ-ÿ0-9-]{2,24}\s*(?:[·•]|&middot;|&bull;)\s*[A-Za-zÀ-ÿ0-9-]{2,24}\s*(?:[·•]|&middot;|&bull;)\s*[A-Za-zÀ-ÿ0-9-]{2,24}\s*</(?:span|p|div|small)>"),
+     "generic three-noun dot-separated eyebrow taxonomy (CMP-023)",
+     "replace with specific, non-redundant context or omit the eyebrow"),
+    ("tiny-kicker", W,
+     re.compile(r"(?:\btext-\[(?:[89]|1[01])px\]|\bfont-size\s*:\s*(?:[89]|1[01])px\b)[^\n]*(?:uppercase|tracking-|kicker|eyebrow)|(?:uppercase|tracking-|kicker|eyebrow)[^\n]*(?:\btext-\[(?:[89]|1[01])px\]|\bfont-size\s*:\s*(?:[89]|1[01])px\b)", re.I),
+     "undersized eyebrow/kicker below 12px (TYPO-010)",
+     "raise hero/section kickers to a readable role size (>= 12px UI, >= 14px hero) or omit"),
+    ("oversized-mobile-nav", W,
+     re.compile(r"<(?:nav|header)\b[^>]*class(?:Name)?\s*=\s*[\"'][^\"']*(?<![:\w-])(?:h-(?:20|24|28|32)|min-h-\[(?:7[2-9]|[89]\d|\d{3})px\])", re.I),
+     "mobile navbar/header taller than 64px (LAY-015 / NAV-001)",
+     "keep mobile header <= 64px (h-14 or h-16) and reserve taller heights for md:/lg: breakpoints"),
 ]
 
 OFFGRID_TW = re.compile(r"(?<![\w-])-?" + SPACING_PREFIX + r"-\[(\d+(?:\.\d+)?)px\]")
@@ -543,6 +555,31 @@ def scan_file(path, register="utility"):
         add("r3f-no-cleanup", W, 1,
             "Three.js / R3F scene missing GPU .dispose() cleanup or webglcontextlost handler",
             "traverse and dispose geometries/materials/textures on unmount and handle webglcontextlost")
+
+    # Permanent will-change GPU leak (JURY-003)
+    m_wc = re.search(r"\bwill-change-(?:transform|contents|scroll)\b|\bwill-change\s*:\s*(?!auto\b)[a-z,\s-]+", text, re.I)
+    if m_wc and not re.search(r"will-change\s*:\s*auto|willChange\s*=\s*['\"]auto['\"]|transitionend|Animation\.finished", text, re.I):
+        ln = text[:m_wc.start()].count("\n") + 1
+        add("permanent-will-change", W, ln,
+            "permanent will-change without auto reset can exhaust mobile GPU memory (JURY-003)",
+            "apply will-change only while animating and reset to auto on transitionend / Animation.finished",
+            m_wc.group(0))
+
+    # Missing font-display on @font-face or Google Fonts link (TYPO-010)
+    for m_ff in re.finditer(r"@font-face\s*\{[^}]*\}", text, re.I | re.S):
+        if not re.search(r"\bfont-display\s*:", m_ff.group(0), re.I):
+            ln = text[:m_ff.start()].count("\n") + 1
+            add("missing-font-display", W, ln,
+                "@font-face missing font-display descriptor causes invisible text (FOIT) (TYPO-010)",
+                "add font-display: swap (or optional) inside @font-face")
+            break
+    for m_gf in re.finditer(r"https?://fonts\.googleapis\.com/css2?\?[^\"'\s)>]+", text, re.I):
+        if "display=" not in m_gf.group(0).lower():
+            ln = text[:m_gf.start()].count("\n") + 1
+            add("missing-font-display", W, ln,
+                "Google Fonts URL missing &display=swap causes invisible text (FOIT) (TYPO-010)",
+                "append &display=swap to the font stylesheet URL", m_gf.group(0)[:80])
+            break
 
     if register == "showcase":
         _showcase_pass(text, lines, findings, add)

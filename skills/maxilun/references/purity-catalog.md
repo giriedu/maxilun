@@ -42,6 +42,7 @@ Core principle: **reject raw LLM clichés and reject single-mold monoculture as 
 5. **Mobile inputs `< 16px` (`TYPO-007`)** — triggers forced auto-zoom on iOS Safari.
 6. **Rainbow text gradient on headings (`TYPO-008` / `CLR-008`)** — coloring heading words with a multicolor gradient (`bg-gradient-to-r ... bg-clip-text text-transparent`) to hide dull typography. STRICTLY PROHIBITED. Headings must use solid ink with high contrast ($\ge 4.5:1$, dark theme $\ge 7:1$). Visual authority comes from letterform (*typeface character*), weight contrast, and size scale, not from a cheap gradient effect.
 7. **Giant display text with no mobile scale (`TYPO-009`)** — a large static font size (`text-5xl` / `text-6xl` with no responsiveness) or long text (URL, JID, token hash) without `break-words`/`min-w-0`, which pushes long words past the screen canvas at widths $\le 360\text{px}$ (and the `320px` reflow check). Apply fluid scaling (`text-2xl sm:text-4xl lg:text-6xl`) and `break-words`.
+8. **Undersized hero kicker & unguarded font loading (`TYPO-010`)** — setting a hero eyebrow/kicker below `12px` (`text-[10px]`, `text-[11px]`, `font-size: 10px`) so it reads as illegible micro-noise, or declaring `@font-face` / Google Fonts without `font-display: swap` / `display=swap` (causing invisible text FOIT). Keep readable kickers (`>= 14px` for hero context, or omit) and verify the intended font actually loads.
 
 ### B2. Color & Surface
 6. **Default decorative purple-blue gradient (`CLR-001`)** — a `#667eea → #764ba2` gradient or random neon glow with no brand/status meaning.
@@ -60,7 +61,7 @@ Core principle: **reject raw LLM clichés and reject single-mold monoculture as 
 16. **Oversized navbar & overflowing menu on mobile (`LAY-015`)** — mobile navbar height $> 64\text{px}$, desktop links not hidden (`hidden md:flex`), a desktop CTA button covering the logo on touch screens, or a menu drawer without background scroll lock (`overscroll-behavior: contain`).
 17. **Mobile horizontal scroll leak (`LAY-016`)** — using `width: 100vw` or `w-screen` (which counts the desktop scrollbar and so leaks on mobile), a fixed width without `max-w-full`, or `px-12`/`px-20` padding on a narrow viewport.
 18. **Sterile White-Box Admin Monoculture (`LAY-014`)** — stacking generic rounded white card boxes (`bg-white border-gray-200 rounded-xl`) onto a light-gray shell background (`bg-gray-50`/`bg-slate-50`), turning an application into an uninspired, off-the-shelf admin template. Ground the interface in a declared domain archetype (e.g., Technical Ledger, Warm Swiss Editorial, Deep Space Obsidian). Differentiate structural zones with background step hierarchy, unified border rhythm, or subtle tonal surface transitions instead of generic white card boxes.
-19. **Symmetrical 4- or 5-Card Metric Strip (`LAY-017` / `LAY-TEL-08`)** — slicing a dashboard row into 4 or 5 identical small boxes (`grid-cols-4` or `grid-cols-5`) showing a static number and an invented delta (`+12%`), without an AreaChart, BarChart, or Operational Spotlight. STRICTLY PROHIBITED. Dashboards MUST use an Asymmetric Bento Grid (e.g. 8:4 or 7:5 anchor ratio) with a prominent data visualization in the Spotlight card and dense tabular rows in an Operational List Ledger (`../maxilun-craft/references/bento-dashboard-recipes.md`).
+19. **Symmetrical 4- or 5-Card Metric Strip (`LAY-017` / `LAY-TEL-08`)** — slicing a dashboard row into 4 or 5 identical small boxes (`grid-cols-4` or `grid-cols-5`) showing a static number and an invented delta (`+12%`) with no role differentiation. Replace it with a topology derived from the Brief and information shape: one dominant Spotlight region, a dense Operational List Ledger, a Master-Detail view, or an Asymmetric Bento layout (none is a mandatory default).
 20. **Centered Hero Stack with Floating Capsule Badge (`LAY-018` / `LAY-TEL-09`)** — stacking centered elements down the screen (Pill badge -> centered H1 -> centered 2-line subtitle -> 2 twin buttons -> symmetrical card row) on marketing or app hero surfaces. This is the hallmark of the "Plain Turned Strange" AI failure. Replace with an asymmetric start-aligned layout (`text-align: start`) or a 50/50 split hero with a living operational console artifact.
 
 ### B4. Components & Navigation
@@ -76,6 +77,8 @@ Core principle: **reject raw LLM clichés and reject single-mold monoculture as 
 25. **Fake telemetry & status theater (`CMP-020`)** — attaching fictional decorative badges (`// 60 FPS`, `• PING: 0.1ms`, `SYSTEM NORMAL`) with no real data source. Show real operational telemetry with a filter or an action.
 26. **Pastel Rounded Icon Square Boxes (Anti-Pastel Badge Box `CMP-021`)** — placing an icon inside a soft pastel rounded box (`bg-blue-50 text-blue-600 rounded-lg p-2.5`, `bg-indigo-50`, etc.) as a decorative badge. This is a generic AI template hallmark. Use clean monochrome `text-foreground` / `text-muted-foreground` SVG icon, or render on a calibrated neutral surface step.
 27. **Pill Badge Overload & Capsule Proliferation (`CMP-022` / `CMP-TEL-09`)** — scattering `rounded-full` pill badges across the screen for every status label, mode, tag, or button (`[LIVE]`, `[HOST]`, `[AI]`, `[VALID]`, `[NORMAL]`), turning the interface into a noisy pill matrix. Maximum 2 functional status pills per screen. Status should be expressed by plain typography, tabular numerals, subtle borderless tags, or a single 6px active dot indicator.
+28. **Generic Three-Noun Dot-Separated Eyebrow (`CMP-023`)** — filling a hero eyebrow with a generic category list separated by middle dots or bullets (`Identity · System · Web`, `Design • Engineering • AI`). Require specific, non-redundant context (real scope, period, or product proof) or omit the eyebrow altogether.
+29. **Generic SaaS Navbar & Boilerplate Footer (`NAV-001` / `FTR-001`)** — stamping the default `Logo + 5 centered links + Log in + glowing Get Started pill` navbar or a 4-column symmetric footer full of dead `#` links onto every site regardless of domain. Derive navigation and footer structure from the real information architecture (`../maxilun-craft/references/patterns.md`).
 
 ### B5. Motion & Accessibility
 23. **Animating layout properties (`ANI-002`)** — animating `width`, `height`, `top`, `left`, which triggers reflow; use `transform` and `opacity`.
@@ -103,10 +106,11 @@ Use these reference codes to report design/code audit results precisely (`file:l
 
 | Category | ID Range | Main Evaluation Focus |
 |---|---|---|
-| Typography | `TYPO-001` .. `TYPO-009` | Role-based scale hierarchy, no rainbow text gradient, no mobile overflow, `tabular-nums` |
+| Typography | `TYPO-001` .. `TYPO-010` | Role-based scale hierarchy, no rainbow text gradient, no mobile overflow, `tabular-nums`, readable kickers & `font-display: swap` |
 | Color | `CLR-001` .. `CLR-009` | No clichéd decorative gradient, no excessive neon glow, calm background chroma, `color-scheme` |
 | Layout | `LAY-001` .. `LAY-018` | No centered stack, no symmetrical KPI strips, no oversized mobile navbar, no horizontal scroll leak (`100vw`) |
-| Components | `CMP-001` .. `CMP-022` | No pill capsule/overload, no neon card border, no fake status theater, concentric radius |
+| Navigation & Footer | `NAV-001`, `FTR-001` | Domain-derived navbar/footer, mobile `≤64px`, `aria-current`, zero dead `#` links |
+| Components | `CMP-001` .. `CMP-023` | No pill capsule/overload, no 3-noun dot eyebrow, no neon card border, no fake status theater, concentric radius |
 | Motion | `ANI-001` .. `ANI-007` | `transform`/`opacity` only, micro duration `≤250ms`, respect `prefers-reduced-motion` |
 | Accessibility | `A11Y-001` .. `A11Y-007` | Accessible name, `<label>` association, `:focus-visible` indicator, semantic heading order |
 | Design Locks & Redesign | `SYS-001` .. `SYS-005` | Detect design system locks, delete dull root tokens, open the layout shell, clean cutover |

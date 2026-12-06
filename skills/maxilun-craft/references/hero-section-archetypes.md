@@ -118,24 +118,24 @@ export function EdTechAcademicLedgerHero() {
   const rows = SESSIONS[activeTab];
 
   return (
-    <section className="relative overflow-hidden bg-stone-950 text-stone-100 py-16 md:py-24 border-b border-stone-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-[var(--bg)] text-[var(--text)] py-16 md:py-24 border-b border-[var(--line)]">
+      <div className="w-full max-w-[var(--content-max,82rem)] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
           {/* Left Column (6 cols): Editorial Value Proposition */}
           <div className="lg:col-span-6 flex flex-col items-start text-left">
-            {/* 1. Unbordered Editorial Eyebrow (No rounded-full pill CMP-015) */}
-            <div className="flex items-center gap-2.5 text-xs font-mono text-stone-400 mb-4">
-              <span className="w-2 h-2 rounded-sm bg-emerald-500" />
-              <span>NPSN 20102941 &bull; Semester Genap 2026/2027 &bull; Sinkron Dapodik</span>
+            {/* 1. Specific, Readable Context Line (No pill capsule CMP-015, no 3-noun dot list CMP-023) */}
+            <div className="flex items-center gap-2.5 text-sm font-mono text-[var(--text-2)] mb-4">
+              <span className="w-2 h-2 rounded-sm bg-[var(--accent)]" aria-hidden="true" />
+              <span>Semester Genap 2026/2027 — Lab CBT Terpadu</span>
             </div>
 
             {/* 2. Hook Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-stone-100 text-balance leading-[1.08] mb-5">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[var(--text)] text-balance leading-[1.08] mb-5">
               Kendali asesmen sekolah dan buku induk dalam satu meja kerja.
             </h1>
 
             {/* 3. Concrete Subheadline */}
-            <p className="text-base sm:text-lg text-stone-300 max-w-[58ch] mb-8">
+            <p className="text-base sm:text-lg text-[var(--text-2)] max-w-[58ch] mb-8">
               Pantau lembar jawaban CBT secara langsung, validasi capaian KKTP per rombel, dan cetak rapor Kurikulum Merdeka tanpa berpindah aplikasi.
             </p>
 
@@ -143,35 +143,35 @@ export function EdTechAcademicLedgerHero() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto mb-8">
               <button
                 type="button"
-                className="px-6 py-3 rounded-lg bg-emerald-600 text-stone-950 font-semibold text-sm hover:bg-emerald-500 active:scale-[0.97] transition-transform duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                className="px-6 py-3 rounded-[var(--r)] bg-[var(--accent)] text-[var(--accent-ink)] font-semibold text-sm hover:opacity-95 active:scale-[0.97] transition-[opacity,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
               >
                 Buka Ruang Pengawas CBT
               </button>
               <button
                 type="button"
-                className="px-5 py-3 rounded-lg border border-stone-800 bg-stone-900/70 text-stone-200 font-medium text-sm hover:border-stone-700 active:scale-[0.98] transition-transform duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500"
+                className="px-5 py-3 rounded-[var(--r)] border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] font-medium text-sm hover:border-[var(--text-3)] active:scale-[0.98] transition-[border-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
               >
                 Periksa Jadwal &amp; Token Rombel
               </button>
             </div>
 
             {/* Verified Institutional Metrics Strip */}
-            <dl className="grid grid-cols-3 gap-6 pt-6 border-t border-stone-800/90 w-full">
+            <dl className="grid grid-cols-3 gap-6 pt-6 border-t border-[var(--line)] w-full">
               <div>
-                <dt className="text-xs font-mono text-stone-400">Peserta Terdaftar</dt>
-                <dd className="text-xl sm:text-2xl font-mono tabular-nums font-semibold text-stone-100 mt-1">
+                <dt className="text-xs font-mono text-[var(--text-3)]">Peserta Terdaftar</dt>
+                <dd className="text-xl sm:text-2xl font-mono tabular-nums font-semibold text-[var(--text)] mt-1">
                   1.420
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-mono text-stone-400">Rombel Aktif</dt>
-                <dd className="text-xl sm:text-2xl font-mono tabular-nums font-semibold text-stone-100 mt-1">
+                <dt className="text-xs font-mono text-[var(--text-3)]">Rombel Aktif</dt>
+                <dd className="text-xl sm:text-2xl font-mono tabular-nums font-semibold text-[var(--text)] mt-1">
                   42 Kelas
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-mono text-stone-400">Latensi Lokal</dt>
-                <dd className="text-xl sm:text-2xl font-mono tabular-nums font-semibold text-emerald-400 mt-1">
+                <dt className="text-xs font-mono text-[var(--text-3)]">Latensi Lokal</dt>
+                <dd className="text-xl sm:text-2xl font-mono tabular-nums font-semibold text-[var(--accent)] mt-1">
                   14 ms
                 </dd>
               </div>

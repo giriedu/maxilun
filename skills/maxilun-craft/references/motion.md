@@ -33,8 +33,7 @@ every section, counters that count for no reason) answers none and goes.
 - **Leaving is faster than entering**, about two thirds of the duration.
 - **Stagger** at most 30–40ms per item and 300ms in total; cap the count,
   let the rest appear together.
-- **One entrance per view.** The main content may fade and rise once on
-  first load. Not each card, not each section on scroll.
+- **One entrance per view (`utility` register).** On daily-use tools, the main content may fade and rise once on first load — not each card and not each section on scroll. On **long-form marketing and showcase pages**, replace static walls and repetitive `fadeInUp` loops with deliberate scroll choreography: varied section pacing, sticky rail/progress, or a single featured progressive-blur curtain reveal (see **Showcase motion** below).
 - **Loops** only for something truly ongoing: a spinner for unknown-length
   work, a pulse on a genuinely live indicator.
 - **Bounce** belongs to things that are dragged, thrown or playful by Brief.
@@ -234,4 +233,5 @@ Only for the `showcase` register (`references/showcase-registers.md`). Seen once
 - **Tilt hover.** Cards and device mockups may rotate up to 6 degrees on X/Y (`perspective: 900-1400px`) and lift from `--depth-2` to `--depth-3`; pointer position goes to CSS custom properties through rAF, with a 200-320ms ease-out return. Gate on `@media (hover: hover) and (pointer: fine)`.
 - **Idle drift.** Ground shapes may drift at most 24px over 18s or longer, `transform` only, paused when off-screen. The one allowed loop, for ground shapes only.
 - **Reduced motion.** Under `@media (prefers-reduced-motion: reduce)` the entrance becomes a single 120ms opacity fade (or none); parallax, tilt and drift are removed; every element renders in its final position and opacity. Never gate content visibility on an animation finishing.
-- **Cost.** Do not animate `backdrop-filter`, `filter: blur()` radius, or large shadows; fade or translate the element instead. `will-change` only while a beat runs.
+- **Scroll choreography variety (anti-monotony).** On long-form marketing and showcase pages, do not repeat the identical `opacity: 0; translateY(20px)` fade-up on every section. Combine at most 2–3 purposeful rhythms across the page: a staged first-fold entrance, a single featured progressive-blur reveal (`ScrollBlurReveal`, reset `filter: none` on settle), and a scroll-linked sticky/progress cue (`animation-timeline: view()` or single-rAF scrub). Always verify the page remains completely readable with `prefers-reduced-motion: reduce`.
+- **Cost.** Do not animate `backdrop-filter`, `filter: blur()` radius continuously across many cards, or large shadows; fade or translate the element instead. Apply `will-change` only while a beat runs and reset to `auto` on `transitionend` / `Animation.finished` (`JURY-003`).

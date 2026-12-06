@@ -4,8 +4,25 @@ Starting structures per screen type, and the states every screen needs.
 These are skeletons to reason from. The Brief decides the final shape; if
 two projects end up with the same layout, one of them skipped the Brief.
 
-Contents: dashboard · data table · form · detail page · landing page ·
+Contents: navigation & navbar · footer · dashboard · data table · form · detail page · landing page ·
 Apps Script / single-file web app · states · responsive · accessibility floor
+
+## Navigation & Navbar (`NAV-001`)
+
+A navbar is the product's orientation spine, not a generic SaaS banner. Never copy the default AI template (`logo left + 4-5 centered links + "Log in" + glowing pill "Get Started" right`) across unrelated domains.
+
+- **Choose the navigation archetype from the Origin and task**:
+  - *Editorial / institutional*: masthead + hairline rule, section links, date/edition or status context, zero floating pill CTAs.
+  - *App / operational workbench*: slim left rail (224–272px) or compact top utility bar (48–56px) with active-route indicator (`aria-current="page"`), never marketing links.
+  - *Marketing / showcase*: transparent or solid single-row header (56–64px) that transitions cleanly on scroll (border hairline or subtle surface step, compositor-only), with at most **4–6 top-level links** and **one** primary action.
+- **Mobile discipline (`LAY-015`)**: height `<= 64px` on narrow viewports, desktop links hidden (`hidden md:flex`), touch targets `>= 44×44px`, and any mobile menu drawer locks background scroll (`overscroll-behavior: contain`) with Escape-key close and focus return.
+- **Honest controls**: never place a fake search bar, `Cmd+K` badge, notification bell, or dead `#` anchor in the navbar. Every link must resolve to a real route or section.
+
+## Footer (`FTR-001`)
+
+- Size the footer to the product's real information architecture: a compact 1–2 row operational bar for tools and focused landing pages, or structured link groups only when those pages actually exist.
+- Avoid the boilerplate **4-column symmetric SaaS footer** filled with placeholder `#` links (*Product / Company / Resources / Legal*), fake social icon rows, or newsletter forms wired to nothing.
+- Keep contrast `>= 4.5:1` on secondary footer text (`--text-2` / `--text-3`) and match the page's neutral ramp.
 
 ## Dashboard
 

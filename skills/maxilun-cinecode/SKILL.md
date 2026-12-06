@@ -103,7 +103,7 @@ For server-side data-driven batch rendering, pass dynamic input props via `--pro
 Confirm these technical criteria before handover:
 1. **Frame 0 Integrity**: Frame `0` displays a complete opening composition suitable as a thumbnail, never a blank screen.
 2. **Safe Zones & Aspect Ratios**: Visual elements and captions (`<= 42` chars/line, max 2 lines) remain within platform safe zones (`>= 10%` bottom margin) for 16:9, 9:16, or 1:1 viewports.
-3. **Cross-Platform Playback & Verification**: Run `python scripts/cinecode_check.py <src> [--media out/video.mp4]` so determinism, `<Composition>` registration, and `yuv420p` stream integrity are confirmed with tool output.
+3. **Cross-Platform Playback & Verification**: Run `<python> "<skill-dir>/scripts/cinecode_check.py" <src> [--media out/video.mp4]` (resolved from this skill folder; try `python3`, `python`, then `py -3`) so determinism, `<Composition>` registration, and `yuv420p` stream integrity are confirmed with tool output.
 
 ## Related Skills
 

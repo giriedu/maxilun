@@ -1704,7 +1704,16 @@ def test_slopscan_rules():
               '<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>\n'
               '<style>body{font-family:"Inter",sans-serif}.x{font-family:"Segoe UI", Roboto, sans-serif}'
               ':root{--font-ui:"Public Sans",sans-serif}</style>\n'
-              '<div class="rounded-full blur-3xl w-screen"></div><Sparkles/>\n')
+              '<nav class="h-24 flex items-center"><span>Identity · System · Web</span></nav>\n'
+              '<span class="text-[10px] uppercase tracking-widest">Kicker</span>\n'
+              '<div class="rounded-full blur-3xl w-screen will-change-transform"></div><Sparkles/>\n')
+    clean_html = (
+        '<link href="https://fonts.googleapis.com/css2?family=Public+Sans&display=swap">\n'
+        '<style>:root{--font-ui:"Public Sans",sans-serif}@font-face{font-family:"Local";src:url(/a.woff2);font-display:swap}'
+        '@media(prefers-reduced-motion:reduce){*{transition:none}}</style>\n'
+        '<nav class="h-16 md:h-20 flex items-center"><a href="/x" aria-current="page">Home</a></nav>\n'
+        '<span class="text-sm">Semester Genap 2026/2027</span>\n'
+    )
     motion_tsx = (
         'import { motion } from "framer-motion";\n'
         'import gsap from "gsap";\n'
@@ -1719,26 +1728,40 @@ def test_slopscan_rules():
         f = Path(tmp) / "page.html"
         f.write_text(sample, encoding="utf-8")
         found = json.loads(run_py(script, [str(f), "--json"]).stdout)["findings"]
+        f_clean = Path(tmp) / "clean.html"
+        f_clean.write_text(clean_html, encoding="utf-8")
+        found_clean = json.loads(run_py(script, [str(f_clean), "--json"]).stdout)["findings"]
         f_tsx = Path(tmp) / "comp.tsx"
         f_tsx.write_text(motion_tsx, encoding="utf-8")
         found_tsx = json.loads(run_py(script, [str(f_tsx), "--json"]).stdout)["findings"]
     hits = {}
     for x in found:
         hits.setdefault(x["rule"], []).append(x["line"])
+    clean_hits = {x["rule"] for x in found_clean}
     tsx_hits = {x["rule"] for x in found_tsx}
     failures = []
     if hits.get("default-font") != [1, 3]:
         failures.append(f"default-font lines {hits.get('default-font')} != [1, 3] (Roboto fallback must stay quiet)")
-    for rule in ("blur-blob", "sparkle-icon", "viewport-leak", "external-cdn"):
+    for rule in ("blur-blob", "sparkle-icon", "viewport-leak", "external-cdn",
+                 "three-noun-eyebrow", "tiny-kicker", "oversized-mobile-nav",
+                 "permanent-will-change", "missing-font-display"):
         if rule not in hits:
             failures.append(f"{rule} not reported on page.html")
+    for rule in ("three-noun-eyebrow", "tiny-kicker", "oversized-mobile-nav",
+                 "permanent-will-change", "missing-font-display"):
+        if rule in clean_hits:
+            failures.append(f"false positive {rule} on clean.html")
     for rule in ("legacy-motion", "state-pointer-tracking", "gsap-no-cleanup", "no-reduced-motion"):
         if rule not in tsx_hits:
             failures.append(f"{rule} not reported on comp.tsx")
+    bare_py_rx = re.compile(r"`python3?\s+(?:\.\./[\w-]+/)?scripts/[^`]+`")
+    for sm in sorted(SKILLS_DIR.glob("*/SKILL.md")):
+        if bare_py_rx.search(sm.read_text(encoding="utf-8")):
+            failures.append(f"bare cwd-relative python script path in {sm.relative_to(REPO_ROOT)}")
     for x in failures:
         print(f"  ❌ {x}")
     if not failures:
-        print("  ✅ slopscan font, viewport-leak, external-cdn, legacy-motion, pointer-state, gsap-cleanup, and reduced-motion rules verified")
+        print("  ✅ slopscan font, navbar, eyebrow, kicker, will-change, viewport-leak, motion, and skill-path portability rules verified")
     return not failures
 
 
