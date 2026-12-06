@@ -20,6 +20,8 @@ skills-on-demand:
   - maxilun-cinecode
   - maxilun-diagrams
   - maxilun-content
+  - maxilun-studio
+  - maxilun-growth
 ---
 
 # Maxilun Studio Agent (Design Systems, Motion, Video & Media)

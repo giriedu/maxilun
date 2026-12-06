@@ -2,7 +2,7 @@
   "name": "maxilun",
   "displayName": "Maxilun",
   "version": "1.3.0",
-  "description": "AI engineering orchestrator and 27 specialist skills (architecture, UI/UX craft, interactive motion, security, data, verification, knowledge graph, and FigCraft live canvas) built for multi-host and multi-orchestrator compatibility.",
+  "description": "AI engineering orchestrator and 30 specialist skills (architecture, UI/UX craft, interactive motion, Blender 5.x 3D synthesis, growth/CRO, creative studio production, security, data, verification, knowledge graph, and FigCraft live canvas) built for multi-host and multi-orchestrator compatibility.",
   "suggestedPrompts": [
     "Audit this repository's architecture and UI/UX with Maxilun Knowledge Graph and Purity Gate",
     "Design or repair a UI surface with maxilun-craft and verify zero AI-slop errors with slopscan.py",

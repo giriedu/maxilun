@@ -17,6 +17,8 @@ tools:
 model: inherit
 skills:
   - maxilun-motion
+skills-on-demand:
+  - maxilun-blender
 ---
 
 # Maxilun UI Motion & Choreography Specialist Agent

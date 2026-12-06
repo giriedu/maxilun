@@ -1,0 +1,38 @@
+{
+  "skill_name": "maxilun-growth",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build a 90-day SOSTAC marketing and GTM launch plan for our B2B invoice reconciliation SaaS with zero fabricated benchmarks.",
+      "expected_output": "Produces a 6-phase SOSTAC plan grounded in verifiable product capabilities, sharp ICP/JTBD positioning, phased pre-launch to post-launch sequence, weekly control metrics, and explicit [UNCERTAIN] labels for unknown baselines.",
+      "assertions": [
+        "covers all 6 SOSTAC phases with owners and kill criteria",
+        "defines trigger event, current workaround, and differentiated proof",
+        "stages launch across pre-launch, early access, release, and compounding phases",
+        "avoids fabricated metrics and labels unknown baselines [UNCERTAIN]"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Audit our SaaS pricing page and onboarding funnel to improve trial-to-paid conversion without using dark patterns.",
+      "expected_output": "Delivers a prioritized CRO experiment backlog using falsifiable hypotheses with guardrail metrics, a legible value-metric pricing structure, activation time-to-value fixes, and transparent cancellation/dunning flows.",
+      "assertions": [
+        "writes falsifiable CRO hypotheses with primary and guardrail metrics",
+        "evaluates message match, form friction, trust, and time-to-value",
+        "defines a clear value metric and max 3 self-serve tiers",
+        "avoids fake urgency or dark-pattern cancellation traps"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Design a canonical UTM taxonomy and server/client funnel event schema for GA4 and email onboarding attribution.",
+      "expected_output": "Specifies lowercase closed-enum UTM rules, snake_case funnel events from landing_viewed to checkout_completed, behavioral onboarding triggers, and PII exclusion rules.",
+      "assertions": [
+        "enforces lowercase closed-enum utm_medium and structured utm_campaign",
+        "defines snake_case funnel events including activation and server-side checkout",
+        "excludes raw PII from client analytics payloads",
+        "ties email onboarding steps to behavioral user state"
+      ]
+    }
+  ]
+}

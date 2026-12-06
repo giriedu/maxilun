@@ -17,7 +17,7 @@ Activate with `/maxilun lite`, `/maxilun full`, `/maxilun ultra`, `/maxilun ters
 Every coding task follows `references/surgical-discipline.md` and `references/harness-engineering.md`: pre-flight reasoning from repository facts, strict write-set boundaries, continuity ledgers, and a verifiable goal loop.
 Work on the harness itself or on multi-agent runs loads the matching reference: lifecycle hooks, context budget, and lesson memory in `references/harness-hooks-memory.md`; plugin lifecycle, tool pipeline, provider adapters, and compaction in `references/plugin-harness-architecture.md`; topologies, shared-state locking, claims, and cost control in `references/swarm-coordination.md`.
 
-## 2. Domain Map (26 Specialists)
+## 2. Domain Map (30 Specialists)
 
 Route by the **final artifact that changes**, not by a noun mentioned in passing. Every `/msal-*` compatibility alias maps directly to its `/maxilun-*` equivalent.
 
@@ -49,6 +49,10 @@ Route by the **final artifact that changes**, not by a noun mentioned in passing
 | `maxilun-game` | Game systems, multi-engine architecture (Godot, Unreal, Unity), gameplay, physics, netcode, GDD | `/maxilun-game`, `/maxilun-gamestudio`, "game dev", "game engine", "godot", "unreal", "unity", "gdd" |
 | `maxilun-n8n` | n8n workflows (v1 schema), webhook HMAC pipelines, code nodes, AI Agent nodes | `/maxilun-n8n`, `/msal-n8n`, "n8n", "workflow automation", "automasi n8n" |
 | `maxilun-figcraft` | FigCraft desktop Live Canvas MCP, partitioned batch mutations, Auto Layout | `/maxilun-figcraft`, `/msal-figcraft`, "figcraft", "live canvas", "desain kanvas desktop" |
+| `maxilun-100x` | Verified screenshot-proven prototype workflow with second-model review | `/maxilun-100x`, `/100x`, "verified prototype", "prototype terverifikasi" |
+| `maxilun-blender` | Staged 10-pass Blender 4.2+/5.x 3D synthesis, watertight manifold mesh, AgX renders, `scene_gate.py` | `/maxilun-blender`, `/msal-blender`, "blender", "bpy", "cycles render", "blender mcp", "lookdev" |
+| `maxilun-growth` | Evidence-based SOSTAC marketing strategy, ICP/positioning, CRO, pricing, retention, UTM attribution | `/maxilun-growth`, `/msal-growth`, "marketing strategy", "SOSTAC", "CRO", "GTM launch", "pricing tiers" |
+| `maxilun-studio` | Multi-platform campaign graphics, product/offer discovery, client proposals, webinars, `campaign_qc.py` | `/maxilun-studio`, `/msal-studio`, "campaign graphics", "social carousel", "client proposal", "webinar" |
 
 ### 2.1 Agent Personas and Disambiguation
 

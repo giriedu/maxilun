@@ -1,5 +1,5 @@
 """Maxilun Native Skills & Agents Loader & Indexer.
-Discovers, parses, and indexes the 28 Maxilun skills (1 orchestrator + 27 specialists)
+Discovers, parses, and indexes the 31 Maxilun skills (1 orchestrator + 30 specialists)
 and 21 autonomous agents from disk.
 Zero external dependencies.
 """
@@ -58,7 +58,7 @@ class SkillDefinition:
 
 
 class SkillsLoader:
-    """Discovers, parses, and provides runtime system prompts for the 28 Maxilun skills and 21 agents."""
+    """Discovers, parses, and provides runtime system prompts for the 31 Maxilun skills and 21 agents."""
     def __init__(self, root_dir: Optional[Path] = None):
         self.root = root_dir or Path.cwd()
         self.skills_dir = self._find_skills_dir()

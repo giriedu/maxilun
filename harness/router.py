@@ -2,7 +2,7 @@
 
 Simulates the Master Orchestrator decision logic:
 - Type 1 (Irreversible / High-Cost) vs Type 2 (Reversible / Low-Cost) classification
-- Single-owner routing across the 27 specialists (28 skills total)
+- Single-owner routing across the 30 specialists (31 skills total)
 - Conditional companion attachment at hard capability boundaries
 - Pre-flight Knowledge Graph inspection recommendation
 """
@@ -131,6 +131,33 @@ class MaxilunRouter:
                 companions.append("maxilun-content")
             if any(k in p for k in ["audit", "qa", "verifikasi"]):
                 companions.append("maxilun-verify")
+
+        elif match_tokens(["blender", "bpy", "cycles render", "blender mcp", "headless blender", "blender 5", "manifold mesh", "openpbr", "agx render", "turntable render", "lookdev"]):
+            owner = "maxilun-blender"
+            rationale = "Deterministic 10-pass Blender 4.2+/5.x 3D synthesis, watertight manifold modeling, and render verification."
+            pre_flight = "Inspect target Blender version, active .blend/bpy scripts, and run scripts/scene_gate.py."
+            if any(k in p for k in ["three.js", "webgl", "glb", "r3f"]):
+                companions.append("maxilun-motion")
+            if any(k in p for k in ["video", "mp4", "remotion"]):
+                companions.append("maxilun-cinecode")
+
+        elif match_tokens(["sostac", "marketing strategy", "strategi marketing", "gtm launch", "go to market", "pricing tiers", "strategi harga", "conversion rate", "utm tracking", "email funnel", "paid ads", "growth plan"]) or ("cro" in p.split() and any(k in p for k in ["funnel", "landing", "signup", "onboarding", "conversion"])):
+            owner = "maxilun-growth"
+            rationale = "Evidence-based marketing strategy (SOSTAC), ICP/positioning, CRO experiments, pricing, retention, and attribution."
+            pre_flight = "Extract confirmed product facts from docs/PRD.md and routes before sizing acquisition or conversion bottlenecks."
+            if any(k in p for k in ["copy", "email", "headline"]):
+                companions.append("maxilun-content")
+            if any(k in p for k in ["landing", "pricing page", "onboarding"]):
+                companions.append("maxilun-craft")
+
+        elif match_tokens(["campaign graphics", "social carousel", "poster layout", "desain poster", "konten sosmed", "multi-platform export", "client proposal", "buat proposal", "proposal proyek", "freelance proposal", "webinar", "buat webinar", "digital product plan", "product discovery"]):
+            owner = "maxilun-studio"
+            rationale = "Commercial creative production: multi-platform campaign graphics, product/offer discovery, client proposals, and webinars."
+            pre_flight = "Check brand tokens/docs, target platform aspect ratios, and validate visual assets with scripts/campaign_qc.py."
+            if any(k in p for k in ["carousel", "poster", "banner", "grafis"]):
+                companions.append("maxilun-craft")
+            if any(k in p for k in ["utm", "launch", "funnel", "pricing"]):
+                companions.append("maxilun-growth")
 
         elif any(k in p for k in ["landing page", "desain ui", "redesign", "redesain", "rombak", "revamp", "overhaul", "ganti ui", "komponen ui", "sistem desain", "ui/ux", "tampilan", "dashboard", "halaman web", "website", "logo svg", "brand identity", "ganti tema", "ubah tema", "tema baru"]):
             owner = "maxilun-craft"

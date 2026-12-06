@@ -13,8 +13,8 @@ Skills hold the knowledge; agents (`agents/<name>.md`, installed next to the ski
 | `maxilun-planner` | `maxilun-scaffold`, `maxilun-docsmith` | Docs only |
 | `maxilun-architect` | `maxilun-architect`, `maxilun-data`, `maxilun-sentinel`, `maxilun-docsmith`, `maxilun-scaffold`, `maxilun-ai` | Contracts, ADRs |
 | `maxilun-ui-designer` | `maxilun-craft` | Yes |
-| `maxilun-ui-motion` | `maxilun-motion` | Yes |
-| `maxilun-studio` | `maxilun-craft`, `maxilun-motion`, `maxilun-cinecode`, `maxilun-diagrams`, `maxilun-content` | Yes |
+| `maxilun-ui-motion` | `maxilun-motion`, `maxilun-blender` | Yes |
+| `maxilun-studio` | `maxilun-craft`, `maxilun-motion`, `maxilun-cinecode`, `maxilun-diagrams`, `maxilun-content`, `maxilun-studio`, `maxilun-growth` | Yes |
 | `maxilun-coder-frontend` | `maxilun-frontend`, `maxilun-engineer` | Yes |
 | `maxilun-coder-backend` | `maxilun-engineer`, `maxilun-data`, `maxilun-ai`, `maxilun-sentinel` | Yes |
 | `maxilun-coder-mobile` | `maxilun-mobile`, `maxilun-engineer` | Yes |
@@ -40,4 +40,6 @@ Skills hold the knowledge; agents (`agents/<name>.md`, installed next to the ski
 - `iot` vs `network`: `iot` owns microcontroller firmware, peripheral pins, and sensors; `network` owns MikroTik routers, firewalls, BGP/OSPF routing, and VLAN switching.
 - `ai` vs `data`: `ai` owns RAG retrieval pipelines, semantic chunking, prompt evals, and context caching; `data` owns relational physical schema, expand-contract migrations, indexing, and RLS.
 - `game` vs `motion` vs `craft`: `game` owns gameplay logic, runtime physics simulation, authoritative netcode, engine shaders, and the GDD; `motion` owns interactive web choreography and WebGL scenes; `craft` leads HUD design, interface layout, and visual tokens.
+- `blender` vs `motion` vs `game`: `blender` owns staged offline/headless Blender 4.2+/5.x scene synthesis, manifold mesh lookdev, Cycles/EEVEE renders, and GLB export verification; `motion` owns real-time browser WebGL/Three.js scenes; `game` owns real-time game-engine gameplay and physics.
+- `growth` vs `content` vs `studio` vs `seo-audit`: `growth` owns marketing strategy (SOSTAC), CRO experiments, pricing tiers, retention loops, and UTM attribution; `content` owns final copywriting and narration voice; `studio` owns multi-platform campaign graphics, product discovery packaging, client proposals, and webinar packs; `seo-audit` owns technical crawl/index/schema SEO.
 - `sentinel` vs `hunt`: `sentinel` owns application defence, cryptography, auth/DPoP hardening, and defensive OWASP controls; `hunt` owns proving offensive scenarios from the attacker's view, attack-surface mapping, 7-Question Gate validation, and reproducible evidence bundles.

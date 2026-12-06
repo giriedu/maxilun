@@ -1,0 +1,40 @@
+{
+  "skill_name": "maxilun-blender",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a headless Blender 5.x bpy script to build a calibrated studio product render of a ceramic pour-over kettle and export a Draco-compressed GLB.",
+      "expected_output": "Resets factory settings with METRIC units, separates blockout/manifold geometry/linear albedo/lighting/AgX passes, avoids removed Blender 5.x APIs, applies scale, and validates via scene_gate.py.",
+      "assertions": [
+        "resets factory settings with METRIC scale_length=1.0",
+        "applies scale (1,1,1) before export",
+        "converts sRGB colors to linear within safe luminance range",
+        "uses AgX view transform and CPU compositor safety",
+        "invokes scene_gate.py for verification"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Audit this legacy Blender script that uses ShaderNodeTexMusgrave, NISHITA sky, use_persistent_data=True, and action.fcurves for a 120-frame GPU animation.",
+      "expected_output": "Runs scene_gate.py --check-script, flags all Blender 5.x API and temporal stability hazards, replaces Musgrave with ShaderNodeTexNoise, probes MULTIPLE_SCATTERING sky, disables persistent data with 24-36 frame chunks, and locks OPENIMAGEDENOISE.",
+      "assertions": [
+        "flags ShaderNodeTexMusgrave and replaces with ShaderNodeTexNoise",
+        "replaces hardcoded NISHITA with enum-checked MULTIPLE_SCATTERING",
+        "disables use_persistent_data and chunks GPU sequence",
+        "handles slotted action channelbags",
+        "locks OPENIMAGEDENOISE with RGB_ALBEDO_NORMAL"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Fix a dense architectural mesh whose roof eave modification tore adjacent wall seams and caused subdivision shrinkage.",
+      "expected_output": "Applies three-zone regional mesh repair keeping locked exterior vertices untouched, validates evaluated mesh bounds via eval_obj.to_mesh(), compensates subdivision shrinkage, and confirms zero non-manifold edges via scene_gate.py.",
+      "assertions": [
+        "isolates locked exterior, transition ring, and active edit region",
+        "uses eval_obj.to_mesh() instead of cached bound_box",
+        "compensates Catmull-Clark volume shrinkage",
+        "verifies zero non-manifold edges and zero sliver faces"
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@ param(
 $Version = "1.3.0"
 Write-Host ""
 Write-Host "  MAXILUN $Version Installer" -ForegroundColor Cyan
-Write-Host "  28 skills + 21 autonomous agents" -ForegroundColor DarkCyan
+Write-Host "  31 skills + 21 autonomous agents" -ForegroundColor DarkCyan
 Write-Host ""
 
 $ScriptDir = Split-Path -Parent $PSScriptRoot
@@ -16,7 +16,7 @@ if (-not (Test-Path $SkillsSrc)) {
 }
 $AgentsSrc = Join-Path $ScriptDir "agents"
 $ExpectedSkillCount = @(Get-ChildItem -Path $SkillsSrc -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path (Join-Path $_.FullName "SKILL.md") }).Count
-if ($ExpectedSkillCount -eq 0) { $ExpectedSkillCount = 28 }
+if ($ExpectedSkillCount -eq 0) { $ExpectedSkillCount = 31 }
 
 $InstalledTo = @()
 $BackedUp = @()

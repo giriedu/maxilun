@@ -571,8 +571,8 @@ def cmd_doctor(args):
 
     loader = SkillsLoader()
     skills = loader.list_skills()
-    skills_ok = len(skills) >= 28 and all(s.line_count <= 300 for s in skills)
-    print(f"[{'PASS' if skills_ok else 'FAIL'}] Skills inventory: {len(skills)}/28 skills discovered (all <= 300 lines)")
+    skills_ok = len(skills) >= 31 and all(s.line_count <= 300 for s in skills)
+    print(f"[{'PASS' if skills_ok else 'FAIL'}] Skills inventory: {len(skills)}/31 skills discovered (all <= 300 lines)")
 
     repo_root = Path(__file__).resolve().parent.parent
     agents_dir = repo_root / "agents"
@@ -661,8 +661,8 @@ def main():
     meet_parser.add_argument("--max-turns", type=int, default=10, help="Max turns per speaker loop")
 
     # skills
-    subparsers.add_parser("skills", help="List and inspect all 28 Maxilun ecosystem skills (1 orchestrator + 27 specialists)")
-    subparsers.add_parser("doctor", help="Run diagnostic healthcheck on environment, 28 skills, and 21 agents")
+    subparsers.add_parser("skills", help="List and inspect all 31 Maxilun ecosystem skills (1 orchestrator + 30 specialists)")
+    subparsers.add_parser("doctor", help="Run diagnostic healthcheck on environment, 31 skills, and 21 agents")
 
     # dashboard
     dash_parser = subparsers.add_parser("dashboard", help="Generate and open the interactive visual HTML dashboard")

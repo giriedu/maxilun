@@ -1,0 +1,38 @@
+{
+  "skill_name": "maxilun-studio",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a 5-slide 4:5 Instagram/LinkedIn carousel layout spec and SVG master for launching our automated school attendance system, respecting safe zones and zero AI slop.",
+      "expected_output": "Produces 1080x1350 SVG plates with 72px/96px safe zones, >= 28px readable mobile body type, zero Unicode emoji (CMP-003), valid viewBox and <title>, and runs campaign_qc.py to verify zero errors.",
+      "assertions": [
+        "uses 1080x1350 (4:5) canvas with safe-zone margins",
+        "enforces one focal anchor per slide and max 2 type families",
+        "excludes Unicode emoji markers (CMP-003) and placeholder text",
+        "validates output via campaign_qc.py"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Turn this messy client brief into a tailored commercial proposal with transparent milestones, exclusions, and pricing options.",
+      "expected_output": "Extracts confirmed facts vs open blockers first, opens with a sharp problem diagnosis instead of agency boilerplate, defines verifiable milestone artifacts, explicit out-of-scope boundaries, and structured pricing tiers.",
+      "assertions": [
+        "separates confirmed requirements from uncertain blockers",
+        "leads with specific problem diagnosis and hidden risk",
+        "maps every milestone to an observable deliverable",
+        "states explicit exclusions and transparent pricing options"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Plan an end-to-end 55-minute product workshop webinar with run-of-show timing, slide rules, live-demo fallback, and post-event follow-up.",
+      "expected_output": "Builds a timed 4-segment webinar run-of-show, enforces 16:9 safe zones and >=28pt slide legibility, requires a recorded backup for live demos, and connects follow-up links to UTM attribution.",
+      "assertions": [
+        "structures 4 timed segments from sharp hook to Q&A",
+        "includes live-demo backup recording and tech readiness checks",
+        "enforces 16:9 slide legibility standards",
+        "tags follow-up resources with canonical UTMs"
+      ]
+    }
+  ]
+}

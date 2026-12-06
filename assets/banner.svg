@@ -1,87 +1,101 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="100%" height="100%" role="img" aria-labelledby="maxilun-banner-title maxilun-banner-desc">
-  <title id="maxilun-banner-title">Maxilun Multi-Agent Engineering Harness</title>
-  <desc id="maxilun-banner-desc">Asymmetric architectural overview showing 28 skills (1 orchestrator and 27 specialists), 21 autonomous agents, Knowledge Graph AST indexing, and mechanical Purity Gate verification.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-labelledby="maxilun-banner-title maxilun-banner-desc">
+  <title id="maxilun-banner-title">Maxilun — 31 Skills &amp; 21 Autonomous Agents Engineering Harness</title>
+  <desc id="maxilun-banner-desc">Editorial-technical schematic of the Maxilun v1.3.0 ecosystem: 31 skills (1 master orchestrator and 30 specialists), 21 autonomous agents, AST Knowledge Graph, cross-bot portability, and mechanical Purity, Blender 5.x, and Campaign QC verification gates.</desc>
 
-  <!-- Flat surface & crisp grid (9 intentional WCAG-AA palette hex colors) -->
-  <rect width="1280" height="420" fill="#090d16"/>
-  <rect x="16" y="16" width="1248" height="388" rx="10" fill="#0d1320" stroke="#1e293b" stroke-width="1"/>
+  <!-- Warm obsidian architectural canvas (zero navy-violet AI default, flat surfaces, WCAG AAA ink) -->
+  <rect width="1280" height="420" fill="#0c0c0a"/>
+  <rect x="20" y="20" width="1240" height="380" rx="8" fill="#141411" stroke="#2b2a25" stroke-width="1"/>
 
-  <!-- Subtle orthogonal grid accents -->
-  <g stroke="#1e293b" stroke-width="1">
-    <line x1="768" y1="16" x2="768" y2="404"/>
-    <line x1="16" y1="308" x2="768" y2="308"/>
+  <!-- Asymmetric blueprint dividers (62% editorial left / 38% live invariant rail right) -->
+  <g stroke="#2b2a25" stroke-width="1">
+    <line x1="792" y1="20" x2="792" y2="400"/>
+    <line x1="20" y1="296" x2="792" y2="296"/>
+    <line x1="20" y1="88" x2="792" y2="88"/>
   </g>
 
-  <!-- Left column (60%): Brand mark, typography, deterministic telemetry strip -->
-  <g transform="translate(56, 56)">
-    <!-- Architectural diamond brand mark + monospace classification label -->
-    <polygon points="14,2 26,14 14,26 2,14" fill="#818cf8"/>
-    <polygon points="14,8 20,14 14,20 8,14" fill="#090d16"/>
-    <text x="40" y="19" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.6" fill="#94a3b8">MAXILUN HARNESS // V1.3.0</text>
-
-    <!-- Primary display headline (Profile B system font stack, capped at font-weight 700, no gradient text) -->
-    <text x="0" y="90" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8" fill="#f8fafc">Maxilun Agent Ecosystem</text>
-    <text x="0" y="132" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#cbd5e1">Multi-agent orchestration with AST codebase indexing</text>
-    <text x="0" y="158" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#cbd5e1">and mechanical runtime verification gates.</text>
+  <!-- Top-left technical masthead -->
+  <g transform="translate(52, 42)">
+    <!-- Geometric M-monolith mark (1-bit safe, 64px-grid aligned proportions) -->
+    <rect x="0" y="0" width="24" height="24" rx="3" fill="#e59a3a"/>
+    <path d="M5 18V6h3.2l3.8 6.4L15.8 6H19v12h-2.8v-7.2L13.1 16h-2.2L7.8 10.8V18H5z" fill="#0c0c0a"/>
+    <text x="38" y="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.4" fill="#a8a296">MAXILUN ENGINE  /  V1.3.0  /  APACHE-2.0</text>
+    <text x="708" y="16" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#e59a3a">PORTABLE MULTI-HOST HARNESS</text>
   </g>
 
-  <!-- Bottom-left hairline telemetry ledger (asymmetric ledger, NOT 4 symmetrical KPI cards) -->
-  <g transform="translate(56, 336)">
+  <!-- Main hero statement (left zone) -->
+  <g transform="translate(52, 146)">
+    <text x="0" y="0" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="50" font-weight="700" letter-spacing="-1.0" fill="#f5f2eb">Maxilun Ecosystem</text>
+    <text x="0" y="46" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="500" fill="#d4cfc4">Evidence-first engineering, craft, 3D synthesis, and growth</text>
+    <text x="0" y="74" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="500" fill="#d4cfc4">built to run deterministically on any AI bot or orchestrator.</text>
+    <text x="0" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#a8a296">npx skills add giriedu/maxilun   |   python harness/cli.py chat</text>
+  </g>
+
+  <!-- Bottom-left hairline telemetry ledger (3 asymmetric columns separated by rules, not boxed KPI cards) -->
+  <g transform="translate(52, 326)">
     <g>
-      <text x="0" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700" fill="#f8fafc">27</text>
-      <text x="44" y="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8" fill="#f8fafc">ECOSYSTEM SKILLS</text>
-      <text x="44" y="30" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">1 orchestrator, 27 specialists</text>
+      <text x="0" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" font-weight="700" fill="#f5f2eb">31</text>
+      <text x="50" y="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.9" fill="#e59a3a">ORIGINAL SKILLS</text>
+      <text x="50" y="30" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a8a296">1 orchestrator + 30 specialists</text>
     </g>
 
-    <line x1="242" y1="-6" x2="242" y2="38" stroke="#1e293b" stroke-width="1"/>
+    <line x1="258" y1="-8" x2="258" y2="44" stroke="#2b2a25" stroke-width="1"/>
 
-    <g transform="translate(264, 0)">
-      <text x="0" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700" fill="#818cf8">21</text>
-      <text x="44" y="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8" fill="#f8fafc">AUTONOMOUS AGENTS</text>
-      <text x="44" y="30" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">Shared bus &amp; ACC gate</text>
+    <g transform="translate(280, 0)">
+      <text x="0" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" font-weight="700" fill="#f5f2eb">21</text>
+      <text x="50" y="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.9" fill="#f5f2eb">AUTONOMOUS AGENTS</text>
+      <text x="50" y="30" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a8a296">Council bus &amp; ACC write lock</text>
     </g>
 
-    <line x1="488" y1="-6" x2="488" y2="38" stroke="#1e293b" stroke-width="1"/>
+    <line x1="518" y1="-8" x2="518" y2="44" stroke="#2b2a25" stroke-width="1"/>
 
-    <g transform="translate(510, 0)">
-      <text x="0" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700" fill="#34d399">45</text>
-      <text x="44" y="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8" fill="#f8fafc">PURITY GATES</text>
-      <text x="44" y="30" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">Zero self-reported pass</text>
+    <g transform="translate(540, 0)">
+      <text x="0" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" font-weight="700" fill="#34d399">0</text>
+      <text x="32" y="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.9" fill="#34d399">PIP DEPENDENCIES</text>
+      <text x="32" y="30" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a8a296">Pure stdlib gates &amp; CLI</text>
     </g>
   </g>
 
-  <!-- Right column (38%): Council Verification Pipeline Ledger -->
-  <g transform="translate(800, 48)">
-    <text x="0" y="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#94a3b8">EXECUTION INVARIANTS</text>
+  <!-- Right column (38%): Deterministic Verification Pipeline -->
+  <g transform="translate(824, 46)">
+    <text x="0" y="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#a8a296">VERIFIED EXECUTION GATES</text>
 
-    <!-- Row 1: Knowledge Graph -->
+    <!-- Gate 01 -->
     <g transform="translate(0, 34)">
-      <rect width="424" height="68" rx="6" fill="#090d16" stroke="#1e293b" stroke-width="1"/>
-      <rect x="0" y="14" width="3" height="40" fill="#818cf8"/>
-      <text x="20" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#f8fafc">01  maxilun-kg</text>
-      <text x="20" y="48" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#cbd5e1">AST symbol index &amp; blast radius query</text>
-      <text x="404" y="28" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#818cf8">LOCATE</text>
+      <rect width="404" height="62" rx="5" fill="#0c0c0a" stroke="#2b2a25" stroke-width="1"/>
+      <rect x="0" y="12" width="3" height="38" fill="#e59a3a"/>
+      <text x="18" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f5f2eb">01  maxilun-kg</text>
+      <text x="18" y="46" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#c7c2b6">AST symbol graph &amp; caller blast radius</text>
+      <text x="386" y="26" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#e59a3a">LOCATE</text>
     </g>
 
-    <!-- Row 2: Council Hook -->
-    <g transform="translate(0, 114)">
-      <rect width="424" height="68" rx="6" fill="#090d16" stroke="#1e293b" stroke-width="1"/>
-      <rect x="0" y="14" width="3" height="40" fill="#f59e0b"/>
-      <text x="20" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#f8fafc">02  council_hook</text>
-      <text x="20" y="48" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#cbd5e1">Write lock until explicit ACC approval</text>
-      <text x="404" y="28" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#f59e0b">GATED</text>
+    <!-- Gate 02 -->
+    <g transform="translate(0, 108)">
+      <rect width="404" height="62" rx="5" fill="#0c0c0a" stroke="#2b2a25" stroke-width="1"/>
+      <rect x="0" y="12" width="3" height="38" fill="#d4cfc4"/>
+      <text x="18" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f5f2eb">02  slopscan + campaign_qc</text>
+      <text x="18" y="46" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#c7c2b6">Navbar, hero, font, motion &amp; SVG purity</text>
+      <text x="386" y="26" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#d4cfc4">PURITY</text>
     </g>
 
-    <!-- Row 3: Verify Engine -->
-    <g transform="translate(0, 194)">
-      <rect width="424" height="68" rx="6" fill="#090d16" stroke="#1e293b" stroke-width="1"/>
-      <rect x="0" y="14" width="3" height="40" fill="#34d399"/>
-      <text x="20" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#f8fafc">03  verify_engine</text>
-      <text x="20" y="48" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#cbd5e1">320/768/1440px reflow + SVG purity scan</text>
-      <text x="404" y="28" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#34d399">EXIT 0</text>
+    <!-- Gate 03 -->
+    <g transform="translate(0, 182)">
+      <rect width="404" height="62" rx="5" fill="#0c0c0a" stroke="#2b2a25" stroke-width="1"/>
+      <rect x="0" y="12" width="3" height="38" fill="#e59a3a"/>
+      <text x="18" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f5f2eb">03  scene_gate (Blender 5.x)</text>
+      <text x="18" y="46" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#c7c2b6">Manifold mesh, AgX &amp; temporal render audit</text>
+      <text x="386" y="26" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#e59a3a">PASS 0-9</text>
     </g>
 
-    <!-- Footer status -->
-    <text x="0" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#94a3b8">CLAUDE CODE  |  ANTIGRAVITY  |  CURSOR  |  CODEX</text>
+    <!-- Gate 04 -->
+    <g transform="translate(0, 256)">
+      <rect width="404" height="58" rx="5" fill="#0c0c0a" stroke="#2b2a25" stroke-width="1"/>
+      <rect x="0" y="10" width="3" height="38" fill="#34d399"/>
+      <text x="18" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f5f2eb">04  verify_engine + test-suite</text>
+      <text x="18" y="44" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#c7c2b6">320-1440px reflow, evals &amp; real exit proof</text>
+      <text x="386" y="25" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#34d399">EXIT 0</text>
+    </g>
+
+    <!-- Host compatibility footer -->
+    <text x="0" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#a8a296">CLAUDE  |  ANTIGRAVITY  |  CURSOR  |  CODEX  |  OPENCODE  |  ZED</text>
   </g>
 </svg>

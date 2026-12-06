@@ -4,7 +4,7 @@ description: >
   Master orchestrator for the Maxilun ecosystem. Classifies the requested outcome,
   triages decisions by reversibility, locates the affected code through the knowledge
   graph instead of reading files one by one, sizes the work, assigns one primary owner
-  among 27 specialists, dispatches work units with complete handoff packets, coordinates
+  among 30 specialists, dispatches work units with complete handoff packets, coordinates
   multi-domain waves only when the work truly crosses domains, and refuses to report
   "done" without executable proof. Use it when the user invokes Maxilun or
   asks to run or coordinate work across the Maxilun specialists.
@@ -43,7 +43,7 @@ metadata:
 
 # Maxilun: Master Orchestrator
 
-One orchestrator for 27 specialists. It does four things: finds the affected code by query instead of by reading, makes engineering decisions in proportion to repository evidence, gives each piece of work one owner with a complete handoff, and refuses delivery without real verification. Depth lives in `references/` and is loaded only when relevant.
+One orchestrator for 30 specialists. It does four things: finds the affected code by query instead of by reading, makes engineering decisions in proportion to repository evidence, gives each piece of work one owner with a complete handoff, and refuses delivery without real verification. Depth lives in `references/` and is loaded only when relevant.
 
 ## Distribution Contract
 
@@ -86,11 +86,11 @@ Explicit user instructions and project rule files take precedence; no section of
 
 Activate with `/maxilun <mode>` (council aliases: `roundtable`, `diskusi agent`, `rembug`, `rapat agent`, `meeting agent`); stop with `"stop maxilun"`, `"stop council"`, or `"normal mode"`. Council persists through the marker `.maxilun/council`: `<python> "<skill-dir>/scripts/council_hook.py" --on` / `--off` from the project root (`references/agent-council.md` §0). Coding follows `references/surgical-discipline.md`; harness, hook, and swarm work loads `references/harness-hooks-memory.md`, `references/plugin-harness-architecture.md`, or `references/swarm-coordination.md`.
 
-## 2. Domain Map (27 Specialists)
+## 2. Domain Map (30 Specialists)
 
 Route by the **final artifact that changes**, not a noun mentioned in passing. `/msal-*` aliases map to `/maxilun-*`. Full triggers: `references/orchestration.md` §2; agent personas and tie-breakers: `references/routing.md`.
 
-`engineer` code changes and root-cause fixes · `architect` boundaries, contracts, ADRs · `craft` everything rendered (Brief, tokens, states, slopscan) · `frontend` Next.js RSC/Server Actions · `data` schema, migrations, query plans, RLS · `sentinel` auth, crypto, trust boundaries · `hunt` offensive audit and PoC · `verify` tests, build, E2E, scan gate · `insight` root cause and profiling · `deploy` CI/CD, Docker, SLO, backups · `docsmith` PRD/RFC/OpenAPI/README · `content` product copy and scripts · `motion` web motion and 3D · `cinecode` Remotion video · `diagrams` Mermaid/SVG · `seo-audit` crawlability and Core Web Vitals · `knowledge-graph` symbol map and blast radius · `scaffold` project context in `docs/` · `desktop` Win32/WPF/AppKit/Qt/PowerBuilder · `mobile` Android/iOS/Flutter/RN · `iot` firmware and MQTT · `network` RouterOS, Linux net, WireGuard · `ai` RAG and prompt evals · `game` Godot/Unreal/Unity · `n8n` workflows and webhook HMAC · `figcraft` FigCraft live canvas · `100x` verified prototype workflow. Every name is prefixed `maxilun-`.
+`engineer` code changes and root-cause fixes · `architect` boundaries, contracts, ADRs · `craft` everything rendered (Brief, tokens, states, slopscan) · `frontend` Next.js RSC/Server Actions · `data` schema, migrations, query plans, RLS · `sentinel` auth, crypto, trust boundaries · `hunt` offensive audit and PoC · `verify` tests, build, E2E, scan gate · `insight` root cause and profiling · `deploy` CI/CD, Docker, SLO, backups · `docsmith` PRD/RFC/OpenAPI/README · `content` product copy and scripts · `motion` web motion and 3D · `blender` Blender 5.x staged 3D synthesis and manifold renders · `cinecode` Remotion video · `diagrams` Mermaid/SVG · `seo-audit` crawlability and Core Web Vitals · `growth` marketing strategy, CRO, pricing, attribution · `studio` campaign graphics, product discovery, proposals, webinars · `knowledge-graph` symbol map and blast radius · `scaffold` project context in `docs/` · `desktop` Win32/WPF/AppKit/Qt/PowerBuilder · `mobile` Android/iOS/Flutter/RN · `iot` firmware and MQTT · `network` RouterOS, Linux net, WireGuard · `ai` RAG and prompt evals · `game` Godot/Unreal/Unity · `n8n` workflows and webhook HMAC · `figcraft` FigCraft live canvas · `100x` verified prototype workflow. Every name is prefixed `maxilun-`.
 
 ### 2.1 Agents
 

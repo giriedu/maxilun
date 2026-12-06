@@ -3,7 +3,7 @@
 Maxilun Skill Ecosystem Test Suite
 
 Structural and functional validation:
-- 28 skills exist with valid frontmatter and one shared version
+- 31 skills exist with valid frontmatter and one shared version
 - Every skill embeds the identical CORE-RULES block (drift detection)
 - Every referenced file inside a skill resolves from that skill's folder
 - No references to external skills or to the removed root rules/ layout
@@ -61,6 +61,9 @@ EXPECTED_SKILLS = [
     "maxilun-n8n",
     "maxilun-figcraft",
     "maxilun-100x",
+    "maxilun-blender",
+    "maxilun-growth",
+    "maxilun-studio",
 ]
 EXPECTED_AGENTS = [
     "maxilun-orchestrator",
@@ -773,6 +776,9 @@ def test_cross_references():
         ("maxilun-n8n", ["maxilun-deploy", "maxilun-engineer", "maxilun-sentinel"]),
         ("maxilun-figcraft", ["maxilun-craft", "maxilun-verify", "maxilun-content"]),
         ("maxilun-100x", ["maxilun-verify", "maxilun-hunt"]),
+        ("maxilun-blender", ["maxilun-motion", "maxilun-craft", "maxilun-verify"]),
+        ("maxilun-growth", ["maxilun-content", "maxilun-craft", "maxilun-studio"]),
+        ("maxilun-studio", ["maxilun-craft", "maxilun-growth", "maxilun-verify"]),
     ]
     passed = True
     for skill, targets in checks:
@@ -1470,7 +1476,7 @@ def test_harness_confinement():
         checks.append((n8n_pick.primary_owner == "maxilun-n8n", f"MaxilunRouter missed maxilun-n8n: {n8n_pick.primary_owner}"))
         loader = SkillsLoader(REPO_ROOT)
         checks.append((loader.match_skill("maxilun").name == "maxilun", f"SkillsLoader failed direct 'maxilun' lookup"))
-        checks.append((len(loader.skills) == 28 and len(loader.agents) == 21, f"Loader count mismatch: skills={len(loader.skills)}, agents={len(loader.agents)}"))
+        checks.append((len(loader.skills) == len(EXPECTED_SKILLS) and len(loader.agents) == len(EXPECTED_AGENTS), f"Loader count mismatch: skills={len(loader.skills)}, agents={len(loader.agents)}"))
         checks.append((len(loader.agents["maxilun-architect"].skills) + len(loader.agents["maxilun-architect"].skills_on_demand) >= 4, "SkillsLoader missed AgentDefinition.skills YAML list"))
 
         mcp_spec = importlib.util.spec_from_file_location("kg_mcp_mod", str(SKILLS_DIR / "maxilun-knowledge-graph" / "mcp_server.py"))
@@ -1840,12 +1846,29 @@ def test_motion_cinecode_greenfield_and_verify():
 
     # 6. UI purity linter on upgraded reference directories (0 ERROR violations expected)
     linter_py = REPO_ROOT / "scripts" / "ui-purity-linter.py"
-    for ref_sub in ("maxilun-motion/references", "maxilun-figcraft/references", "maxilun-diagrams/references", "maxilun-frontend/references"):
+    for ref_sub in (
+        "maxilun-motion/references",
+        "maxilun-figcraft/references",
+        "maxilun-diagrams/references",
+        "maxilun-frontend/references",
+        "maxilun-blender/references",
+        "maxilun-growth/references",
+        "maxilun-studio/references",
+    ):
         lres = run_py(linter_py, [str(SKILLS_DIR / ref_sub), "--json"])
         ldata = json.loads(lres.stdout) if lres.stdout.strip() else {"violations": []}
         errs = [v for v in ldata.get("violations", []) if v.get("severity") == "ERROR"]
         if errs:
             failures.append(f"ui-purity-linter ERROR in {ref_sub}: {errs[0]['rule_id']} {Path(errs[0]['file_path']).name}:{errs[0]['line_number']}")
+
+    # 7. Deterministic self-tests for maxilun-blender/scripts/scene_gate.py and maxilun-studio/scripts/campaign_qc.py
+    for helper_rel in (
+        "maxilun-blender/scripts/scene_gate.py",
+        "maxilun-studio/scripts/campaign_qc.py",
+    ):
+        hres = run_py(SKILLS_DIR / helper_rel, ["--selftest"])
+        if hres.returncode != 0:
+            failures.append(f"{helper_rel} --selftest failed: {hres.stderr or hres.stdout}")
 
     for x in failures:
         print(f"  ❌ {x}")
@@ -1871,11 +1894,12 @@ def test_repo_parity_and_gates():
             print(f"  ❌ validate-skills.yml missing '{req_cmd}'")
             passed = False
 
-    # 2. Installer fallback parity (28 skills, $Project scoping)
+    # 2. Installer fallback parity (len(EXPECTED_SKILLS) skills, $Project scoping)
     ps1_text = (REPO_ROOT / "scripts" / "install.ps1").read_text(encoding="utf-8")
     sh_text = (REPO_ROOT / "scripts" / "install.sh").read_text(encoding="utf-8")
-    if "28" not in ps1_text:
-        print("  ❌ scripts/install.ps1 missing 28-skill count")
+    expected_str = str(len(EXPECTED_SKILLS))
+    if expected_str not in ps1_text:
+        print(f"  ❌ scripts/install.ps1 missing {expected_str}-skill count")
         passed = False
     if '"25"' in ps1_text or '"25"' in sh_text:
         print("  ❌ Stale '25' fallback still present in installer scripts")

@@ -11,7 +11,7 @@ for arg in "$@"; do
     esac
 done
 
-echo "🌑 Installing Maxilun ${VERSION} (28 skills + 21 autonomous agents)"
+echo "🌑 Installing Maxilun ${VERSION} (31 skills + 21 autonomous agents)"
 echo ""
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -22,7 +22,7 @@ fi
 AGENTS_SRC="${SCRIPT_DIR}/agents"
 expected_skill_count=$(find "$SKILLS_SRC" -maxdepth 2 -name "SKILL.md" 2>/dev/null | wc -l | tr -d ' ')
 if [ -z "$expected_skill_count" ] || [ "$expected_skill_count" -le 0 ]; then
-    expected_skill_count=28
+    expected_skill_count=31
 fi
 CURRENT_DIR="$(pwd)"
 
