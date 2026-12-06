@@ -24,12 +24,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DIRECTIONS_PATH = HERE / "directions.json"
 DEVICES_PATH = HERE.parent / "references" / "visual-devices.md"
+BY_PROBLEM_PATH = HERE.parent / "references" / "design-md" / "by-problem.md"
 DEFAULT_HISTORY = Path(".maxilun") / "design-history.json"
 WINDOW = 5
 TEMPERATURES = ("warm", "cool", "neutral", "duo")
 MAX_N = len(TEMPERATURES)
 GROUNDS = ("white-clinical", "paper-warm", "tinted-light", "mid-tone", "dark-ink", "saturated-field")
-MAX_PER_GROUND = 6
+MAX_PER_GROUND = 10  # matches directions.json notes: no ground on more than 10 directions
 MAX_PAPER_WARM = 4
 REQUIRED = ("id", "name", "topology", "ground", "type", "palette", "devices", "imagery", "motion",
             "density", "domain_affinity", "not_with")
@@ -143,9 +144,40 @@ def _norm(text: str) -> str:
     return re.sub(r"\s+", " ", text.lower().strip())
 
 
+# directions.json keywords are mostly Indonesian; English briefs would otherwise all score zero.
+ALIASES = {
+    "attendance": "absensi", "rollcall": "absensi", "roll": "absensi", "student": "siswa sekolah",
+    "students": "siswa sekolah", "teacher": "guru", "classroom": "kelas sekolah", "exam": "ujian",
+    "cooperative": "koperasi simpan pinjam", "coop": "koperasi", "savings": "tabungan simpan pinjam",
+    "loan": "pinjaman simpan pinjam", "treasurer": "bendahara kas", "accounting": "akuntansi pembukuan",
+    "coffee": "kopi kedai kopi", "cafe": "kafe kedai", "restaurant": "restoran kuliner", "menu": "menu makanan",
+    "pos": "kasir toko", "cashier": "kasir", "retail": "toko", "store": "toko", "shop": "toko",
+    "clinic": "klinik kesehatan", "hospital": "rumah sakit kesehatan", "patient": "pasien", "doctor": "dokter",
+    "pharmacy": "apotek farmasi", "queue": "antrian loket", "village": "desa", "farm": "petani pertanian",
+    "farmer": "petani", "harvest": "panen", "ticket": "tiket acara", "concert": "konser musik",
+    "music": "musik", "payment": "pembayaran", "bank": "bank keuangan", "delivery": "pengiriman logistik",
+    "warehouse": "gudang stok", "inventory": "stok gudang", "library": "perpustakaan", "church": "paroki",
+    "mosque": "masjid", "government": "pemerintah layanan publik", "municipal": "kelurahan pemerintah",
+    "news": "berita", "magazine": "majalah", "course": "kursus belajar", "learning": "belajar kelas",
+    "kids": "anak", "hotel": "hotel penginapan", "travel": "perjalanan wisata", "tourism": "pariwisata wisata",
+    "fashion": "fashion", "gym": "gym kebugaran", "wedding": "pernikahan undangan", "photographer": "fotografer foto",
+    "parking": "parkir", "transport": "transport armada", "logistics": "logistik pengiriman",
+    "invoice": "invoice keuangan", "tax": "pajak", "form": "formulir", "booking": "reservasi booking",
+    "reservation": "reservasi", "analytics": "analitik dashboard", "admin": "panel admin dashboard",
+    "game": "game gaming", "crypto": "kripto crypto", "editor": "editor editing", "video": "video editor video",
+}
+
+
+def expand_domain(domain: str) -> str:
+    """Append Indonesian equivalents of English domain words so keyword matching sees both."""
+    tokens = re.findall(r"[a-z0-9&]+", _norm(domain))
+    extra = [ALIASES[t] for t in tokens if t in ALIASES]
+    return _norm(domain + " " + " ".join(extra)) if extra else _norm(domain)
+
+
 def affinity(direction: dict, domain: str) -> float:
-    """Keyword hits: phrase 3, whole word 2, substring (keyword of 4+ chars) 1."""
-    text = _norm(domain)
+    """Keyword hits: phrase 3, whole word 2, substring (keyword of 4+ chars) 1. English words are aliased."""
+    text = expand_domain(domain)
     tokens = set(re.findall(r"[a-z0-9&]+", text))
     score = 0.0
     for kw in direction["domain_affinity"]:
@@ -228,6 +260,97 @@ def pick(directions: list[dict], domain: str, seed: str, n: int, entries: list[d
     return chosen, sorted(excluded), mode
 
 
+# ---------------------------------------------------------------- design-md reference picks
+
+# Problem group (prefix of the by-problem.md line) -> words in the domain text that select it.
+PROBLEM_KEYWORDS = {
+    "Dense data": ("dashboard", "admin", "tabel", "table", "operator", "analitik", "analytics", "monitoring", "laporan",
+                   "report", "stok", "inventory", "absensi", "attendance", "kasir", "pos", "antrian", "queue", "gudang"),
+    "Long reading": ("docs", "dokumentasi", "berita", "news", "blog", "artikel", "editorial", "majalah", "wiki", "panduan",
+                     "knowledge", "perpustakaan", "library"),
+    "Dark surfaces": ("terminal", "developer", "devtools", "gaming", "game", "kripto", "crypto", "trading", "streaming",
+                      "malam", "console"),
+    "Warm, friendly": ("komunitas", "community", "keluarga", "anak", "kids", "kuliner", "restoran", "kedai", "kopi", "cafe",
+                       "wisata", "koperasi", "desa", "posyandu"),
+    "Commerce": ("toko", "shop", "store", "marketplace", "e-commerce", "ecommerce", "booking", "reservasi", "hotel",
+                 "pricing", "katalog", "belanja", "pasar"),
+    "Finance": ("keuangan", "finance", "fintech", "bank", "pembayaran", "payment", "dompet", "wallet", "tabungan",
+                "simpan", "pinjam", "investasi", "koperasi"),
+    "Photography": ("foto", "photo", "fotografer", "portfolio", "portofolio", "otomotif", "properti", "fashion", "film",
+                    "galeri", "wisata", "travel", "produk"),
+    "Restraint": ("pemerintah", "layanan", "publik", "klinik", "kesehatan", "sekolah", "pendidikan", "dinas", "kelurahan"),
+    "Forms": ("form", "formulir", "pendaftaran", "registrasi", "onboarding", "checkout", "ppdb", "pengajuan", "absensi"),
+}
+
+
+# Words in a brief's catalog line that confirm it really addresses the problem group (guards against file-list noise).
+PROBLEM_CUES = {
+    "Dense data": ("dense", "data", "table", "dashboard", "ledger", "console", "numbers", "operator", "metrics"),
+    "Long reading": ("editorial", "reading", "docs", "documentation", "serif", "article", "newsroom"),
+    "Dark surfaces": ("dark", "black", "night", "terminal", "neon"),
+    "Warm, friendly": ("warm", "friendly", "soft", "rounded", "community", "cream"),
+    "Commerce": ("marketplace", "booking", "pricing", "commerce", "checkout", "shop", "store"),
+    "Finance": ("payment", "finance", "trust", "money", "trading", "fintech", "wallet"),
+    "Photography": ("photography", "photo", "imagery", "full-bleed", "product"),
+    "Restraint": ("restraint", "quiet", "calm", "single accent", "one accent", "monochrome", "plain"),
+    "Forms": ("form", "step", "onboarding", "workflow", "input", "wizard"),
+}
+
+
+def parse_catalog(path: Path = BY_PROBLEM_PATH) -> dict[str, str]:
+    """File name -> catalog description from by-problem.md."""
+    out: dict[str, str] = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^- `([a-z0-9-]+\.md)`: (.+)$", line)
+            if m:
+                out[m.group(1)] = m.group(2).lower()
+    return out
+
+
+def parse_problem_groups(path: Path = BY_PROBLEM_PATH) -> dict[str, list[str]]:
+    """Map problem-group key -> brief file names, read from design-md/by-problem.md. Empty when the file is absent."""
+    groups: dict[str, list[str]] = {}
+    if not path.exists():
+        return groups
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("- **") or "`" not in line:
+            continue
+        title = line[4:].split("**", 1)[0]
+        for key in PROBLEM_KEYWORDS:
+            if title.startswith(key):
+                groups[key] = re.findall(r"`([a-z0-9-]+\.md)`", line)
+    return groups
+
+
+def reference_picks(domain: str, seed: str, direction: dict, limit: int = 2) -> tuple[list[str], list[str]]:
+    """Up to `limit` design-md briefs shared by the most matching problem groups, with the groups used.
+    Briefs are structure references only; the Origin still comes from the domain's own objects."""
+    groups = parse_problem_groups()
+    if not groups:
+        return [], []
+    text = expand_domain(domain)
+    tokens = set(re.findall(r"[a-z0-9&-]+", text))
+    hits = [k for k, words in PROBLEM_KEYWORDS.items() if k in groups and any(w in tokens or (len(w) >= 5 and w in text) for w in words)]
+    if not hits:  # no keyword: fall back on what the chosen direction itself says about density and register
+        hits = ["Dense data"] if direction.get("density") == "dense" else ["Restraint"]
+        if direction.get("register") == "showcase":
+            hits = ["Photography"]
+        hits = [h for h in hits if h in groups]
+    votes: dict[str, int] = {}
+    for k in hits:
+        for f in groups[k]:
+            votes[f] = votes.get(f, 0) + 1
+    catalog = parse_catalog()
+
+    def cue_hits(f: str) -> int:
+        desc = catalog.get(f, "")
+        return sum(1 for k in hits for w in PROBLEM_CUES.get(k, ()) if w in desc)
+
+    ordered = sorted(votes, key=lambda f: (-(votes[f] * 2 + cue_hits(f)), tiebreak(seed, f)))
+    return ordered[:limit], hits
+
+
 # ---------------------------------------------------------------- output
 
 def fit_label(score: float) -> str:
@@ -264,6 +387,11 @@ def render_table(chosen, excluded, domain, seed, mode, n) -> str:
                    "widen the history window or ask for fewer.")
     if mode == "primary-device-only":
         out.append("Note: candidates differ in primary device but share a supporting device.")
+    if chosen:
+        refs, groups = reference_picks(domain, seed, chosen[0][1])
+        if refs:
+            out.append("Reference briefs for the lead candidate (references/design-md/, structure only, open at most two): "
+                       + ", ".join(f"`{r}`" for r in refs) + " from problem group(s): " + ", ".join(groups))
     out.append("Excluded by history (last %d): %s" % (WINDOW, ", ".join(excluded) if excluded else "none"))
     out.append("Pick one, write it into the Brief as Direction=<id> (topology, palette recipe, devices, type "
                "choice by Delivery), then run: direction.py --record <id> --project <name>.")
@@ -272,8 +400,10 @@ def render_table(chosen, excluded, domain, seed, mode, n) -> str:
 
 
 def render_json(chosen, excluded, domain, seed, mode) -> str:
+    refs, groups = reference_picks(domain, seed, chosen[0][1]) if chosen else ([], [])
     return json.dumps({
         "domain": domain, "seed": seed, "excluded": excluded, "device_overlap": mode,
+        "design_md_refs": refs, "design_md_groups": groups,
         "candidates": [{**d, "fit_score": score, "fit": fit_label(score)} for score, d in chosen],
     }, indent=2, ensure_ascii=False)
 
@@ -332,6 +462,13 @@ def selftest() -> int:
     assert len(chosen) == 3 and chosen[0][1]["id"] == "buku-manual", "best fit must lead"
     assert len({d["ground"] for _, d in chosen}) == 3, "forced ground divergence failed"
     _assert_diverge(chosen, "one-ground affinity")
+    # English briefs must reach the Indonesian keyword corpus instead of all scoring as wildcards.
+    for dom in ("school attendance rollcall", "cooperative savings", "coffee shop pos", "clinic queue"):
+        top = pick(directions, dom, dom, 3, [])[0][0]
+        assert top[0] > 0, f"English domain {dom!r} still scores as wildcard"
+    assert pick(directions, "cooperative savings", "s", 1, [])[0][0][1]["id"] != "senja-sinema", "coop must not lead with cinema"
+    refs, grp = reference_picks("fintech payment dashboard", "s", directions[0])
+    assert refs and all((HERE.parent / "references" / "design-md" / r).exists() for r in refs), "design-md picks missing"
     a = pick(directions, "xyz tidak dikenal", "alpha", 3, [])[0]
     b = pick(directions, "xyz tidak dikenal", "alpha", 3, [])[0]
     assert [d["id"] for _, d in a] == [d["id"] for _, d in b], "not deterministic"

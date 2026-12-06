@@ -54,6 +54,21 @@ Loaded from `../SKILL.md` when the Brief's Direction names devices, or when a dr
 | `spine-index` | rotated side index rail | long documents, archives |
 
 ---
+| `staged-backdrop-blobs` | soft colour fields behind | showcase hero, creative tools, community |
+| `file-type-icons` | typed file glyph chips | editors, storage, collaboration tools |
+| `avatar-stack` | overlapping people marks | teams, community, social proof |
+| `icon-rail-console` | slim icon-only side rail | tools, consoles, gaming, media apps |
+| `glass-panel-layers` | translucent stacked panels | media consoles, dashboards as product, crypto |
+| `chip-labels` | small capsule tags | showcase pages, filters, status |
+| `inspector-panel` | property side panel | editors, builders, design tools |
+| `thumbnail-scene-strip` | timeline of small frames | video and presentation editors, storyboards |
+| `oversize-wordmark-crop` | giant cropped brand word | brand sites, launches, campaigns |
+| `product-cutout-slot` | isolated product image slot | retail, hardware, brand launches |
+| `metallic-type-gradient` | metal-sheen display type | luxury, automotive, premium launches |
+| `glow-spotlight` | one lit focal area | dark showcase, cinema, gaming |
+| `tilted-card-stack` | slightly rotated card pile | showcase, portfolio, community |
+| `bento-info-tiles` | unequal tile grid | product overviews, feature maps |
+| `illustration-promo-card` | drawn promo tile | promotions, games, community offers |
 
 ## Catalogue
 
@@ -510,6 +525,168 @@ Loaded from `../SKILL.md` when the Brief's Direction names devices, or when a dr
   On mobile it becomes a top strip with the current section name.
 - **Never with:** `tab-dividers`, `marquee-ticker`, `wayfinding-signage`, `cropped-glyph`.
 - **Failure:** Vertical text is hard to read when long. Keep it to a short title and use numerals; the readable index list lives in the content.
+
+### `staged-backdrop-blobs`
+- **Idea:** One or two large blurred colour fields sit behind the content as a stage; the content layer stays flat and fully opaque.
+- **Fits:** showcase hero, creative tools, community.
+- **Build:**
+  ```css
+  .stage{position:relative;isolation:isolate}
+  .stage::before{content:"";position:absolute;inset:-10% 20% auto -10%;height:60%;z-index:-1;
+    background:radial-gradient(closest-side,var(--accent),transparent);opacity:.35;filter:blur(40px)}
+  ```
+- **Never with:** `ledger-rules`, `ruled-paper`, `rubber-stamp`.
+- **Failure:** Becomes a generic aurora. Fix by tying each field colour to a real product or brand colour and keeping it to two fields.
+
+### `file-type-icons`
+- **Idea:** Items are marked by small typed glyphs (document, sheet, slide, image) drawn from one stroke weight, so a list reads by kind before by name.
+- **Fits:** editors, storage, collaboration tools.
+- **Build:**
+  ```css
+  .ft{inline-size:20px;block-size:24px;border:1.5px solid var(--ink);border-radius:2px;display:inline-grid;place-items:center}
+  .ft[data-kind=sheet]{border-color:var(--accent)}
+  ```
+- **Never with:** `ledger-rules`, `rubber-stamp`.
+- **Failure:** Rainbow of kinds. Fix by using two ink colours at most and a text label for every glyph.
+
+### `avatar-stack`
+- **Idea:** Participants are shown as overlapping circles with a count chip; the overlap is the density cue.
+- **Fits:** teams, community, social proof.
+- **Build:**
+  ```css
+  .stack{display:flex}
+  .stack>*{inline-size:32px;block-size:32px;border-radius:50%;border:2px solid var(--paper);margin-inline-start:-8px}
+  .stack>:first-child{margin-inline-start:0}
+  ```
+- **Never with:** `ledger-rules`, `ruled-paper`.
+- **Failure:** Stock faces or fake people. Fix by using only consented real photos or initials on tinted discs, and always add a text count.
+
+### `icon-rail-console`
+- **Idea:** A narrow vertical rail of icon buttons carries navigation; labels appear on focus and hover, and the current item is marked by `aria-current`.
+- **Fits:** tools, consoles, gaming, media apps.
+- **Build:**
+  ```css
+  .rail{inline-size:56px;display:grid;gap:var(--space-2);align-content:start}
+  .rail a[aria-current=page]{background:var(--accent);color:var(--paper)}
+  ```
+- **Never with:** `tab-dividers`, `wayfinding-signage`, `ruled-paper`.
+- **Failure:** Mystery icons. Fix by giving every icon an accessible name and a visible label on focus.
+
+### `glass-panel-layers`
+- **Idea:** Panels are translucent surfaces with a one-pixel edge over a rich ground; at most two depth levels, each with a stated reason.
+- **Fits:** media consoles, dashboards as product, crypto.
+- **Build:**
+  ```css
+  .glass{background:color-mix(in oklab,var(--paper) 14%,transparent);backdrop-filter:blur(16px);
+    border:1px solid color-mix(in oklab,var(--ink) 20%,transparent)}
+  ```
+- **Never with:** `ledger-rules`, `ruled-paper`, `rubber-stamp`, `ticket-stub`.
+- **Failure:** Text on blur loses contrast. Fix by measuring contrast on the composited result and adding a solid fallback under `prefers-reduced-transparency`.
+
+### `chip-labels`
+- **Idea:** Status, category and filter values sit in small capsule chips with one consistent height and radius; chips label, they never carry the only meaning.
+- **Fits:** showcase pages, filters, status.
+- **Build:**
+  ```css
+  .chip{display:inline-flex;align-items:center;block-size:24px;padding-inline:var(--space-2);
+    border:1px solid var(--rule);border-radius:999px;font-size:var(--text-sm)}
+  ```
+- **Never with:** `rubber-stamp`, `ledger-rules`.
+- **Failure:** Chip soup. Fix by capping visible chips per item at three and moving the rest into a detail view.
+
+### `inspector-panel`
+- **Idea:** A side panel lists properties of the selected object in labelled rows with inline editing; the canvas stays the Spotlight.
+- **Fits:** editors, builders, design tools.
+- **Build:**
+  ```css
+  .inspector{display:grid;grid-template-columns:auto 1fr;gap:var(--space-2) var(--space-3);font-size:var(--text-sm)}
+  ```
+- **Never with:** `ruled-paper`, `rubber-stamp`.
+- **Failure:** Panel wider than the work area. Fix by capping it near 280px and collapsing groups by default.
+
+### `thumbnail-scene-strip`
+- **Idea:** A horizontal strip of small frame thumbnails shows sequence and current position; the selected frame is outlined in the accent.
+- **Fits:** video and presentation editors, storyboards.
+- **Build:**
+  ```css
+  .strip{display:flex;gap:var(--space-2);overflow-x:auto;scroll-snap-type:x proximity}
+  .strip [aria-current=true]{outline:2px solid var(--accent)}
+  ```
+- **Never with:** `ledger-rules`, `ruled-paper`.
+- **Failure:** Strip hides the main view. Fix by fixing its height to a single row and keeping it keyboard scrollable.
+
+### `oversize-wordmark-crop`
+- **Idea:** The brand word is set at poster scale and cropped by the viewport edge; a small readable copy of the name remains in the header.
+- **Fits:** brand sites, launches, campaigns.
+- **Build:**
+  ```css
+  .wordmark{font-size:clamp(4rem,22vw,18rem);line-height:.8;white-space:nowrap;overflow:hidden}
+  ```
+- **Never with:** `ruled-paper`, `ledger-rules`, `rubber-stamp`.
+- **Failure:** Unreadable name. Fix by always repeating the name as normal text and checking the crop at 360px.
+
+### `product-cutout-slot`
+- **Idea:** A product image slot with a transparent or flat background sits on a coloured field, sized to the Spotlight; the slot is declared so the layout holds when empty.
+- **Fits:** retail, hardware, brand launches.
+- **Build:**
+  ```css
+  .cutout{aspect-ratio:4/5;object-fit:contain;filter:drop-shadow(0 20px 24px color-mix(in oklab,var(--ink) 30%,transparent))}
+  ```
+- **Never with:** `ledger-rules`, `ruled-paper`.
+- **Failure:** Fake renders. Fix by using the owner's real photograph or an honest labelled placeholder.
+
+### `metallic-type-gradient`
+- **Idea:** Display type uses a restrained two-stop gradient fill to suggest metal; body text stays solid ink.
+- **Fits:** luxury, automotive, premium launches.
+- **Build:**
+  ```css
+  .metal{background:linear-gradient(180deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  ```
+- **Never with:** `ruled-paper`, `ledger-rules`, `rubber-stamp`.
+- **Failure:** Rainbow gradient text. Fix by limiting it to one heading and keeping 4.5:1 contrast at the lightest stop.
+
+### `glow-spotlight`
+- **Idea:** One soft light pool behind the Spotlight element is the only glow on the screen; everything else stays unlit.
+- **Fits:** dark showcase, cinema, gaming.
+- **Build:**
+  ```css
+  .lit{background:radial-gradient(60% 50% at 50% 0%,color-mix(in oklab,var(--accent) 35%,transparent),transparent)}
+  ```
+- **Never with:** `ledger-rules`, `ruled-paper`, `rubber-stamp`.
+- **Failure:** Glow everywhere. Fix by allowing exactly one pool per screen.
+
+### `tilted-card-stack`
+- **Idea:** Cards overlap with small fixed rotations (under five degrees) to suggest a handled pile; focus straightens the card.
+- **Fits:** showcase, portfolio, community.
+- **Build:**
+  ```css
+  .pile>*:nth-child(odd){transform:rotate(-2deg)}
+  .pile>*:nth-child(even){transform:rotate(2deg)}
+  .pile>*:focus-within{transform:none}
+  ```
+- **Never with:** `ledger-rules`, `ruled-paper`.
+- **Failure:** Clutter hides content. Fix by showing at most four cards and keeping all text upright and unclipped.
+
+### `bento-info-tiles`
+- **Idea:** Content is cut into tiles of different spans on one grid, each tile answering one question; the largest tile is the Spotlight.
+- **Fits:** product overviews, feature maps.
+- **Build:**
+  ```css
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--space-3)}
+  .bento .wide{grid-column:span 4}
+  ```
+- **Never with:** `ledger-rules`, `ruled-paper`.
+- **Failure:** Evenly sized cards in a three-column row. Fix by varying spans on purpose and naming the Spotlight tile.
+
+### `illustration-promo-card`
+- **Idea:** A promotional card pairs one drawn spot illustration (see `references/feature-illustration.md`) with a single offer line and one action.
+- **Fits:** promotions, games, community offers.
+- **Build:**
+  ```css
+  .promo{display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--space-4)}
+  ```
+- **Never with:** `ledger-rules`, `ruled-paper`.
+- **Failure:** Stock mascot. Fix by drawing from the product's own objects with two to four primitives.
 
 ---
 

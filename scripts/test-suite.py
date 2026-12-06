@@ -1987,6 +1987,19 @@ def test_eval_runner():
     return ok_all
 
 
+def test_direction_selftest():
+    """direction.py ships its own selftest (device ids defined, ground budget, English domains, design-md picks); it must run in CI."""
+    print("\n🧪 Validating craft direction generator selftest...")
+    import subprocess
+    script = REPO_ROOT / "skills" / "maxilun-craft" / "scripts" / "direction.py"
+    proc = subprocess.run([sys.executable, str(script), "--selftest"], capture_output=True, text=True, encoding="utf-8", timeout=120)
+    if proc.returncode != 0:
+        print(f"  ❌ direction.py --selftest failed:\n{(proc.stderr or proc.stdout)[-1500:]}")
+        return False
+    print("  ✅ direction.py selftest: every device id defined, ground budget held, English domains matched, design-md picks resolve")
+    return True
+
+
 def test_install_drift():
     """Warn (never fail) when installed copies across user hosts differ from this checkout."""
     print("\n🧪 Checking installed copies across hosts against this checkout...")
@@ -2065,6 +2078,7 @@ def main():
         test_motion_cinecode_greenfield_and_verify(),
         test_repo_parity_and_gates(),
         test_eval_runner(),
+        test_direction_selftest(),
         test_install_drift(),
     ]
 
