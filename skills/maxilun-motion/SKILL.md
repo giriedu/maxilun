@@ -1,16 +1,16 @@
 ---
 name: maxilun-motion
 description: >
-  Builds browser animation and full interactive 3D experiences (immersive sites, WebGL scenes, scroll-driven
-  camera choreography, Lottie/SVG assets, kinetic typography), derives Motion DNA from maxilun-craft tokens
-  (100 design-md references), and writes deterministic frame choreography specs for maxilun-cinecode.
-  Use it when the deliverable is motion or a 3D scene in the browser, or a shot spec for a video.
+  Builds browser animation and interactive 3D/WebGL, scroll choreography, SVG/Lottie,
+  kinetic type, and frame-accurate motion specs for `maxilun-cinecode`. Use it for
+  motion or 3D browser work, or when a video needs a choreography handoff.
   Triggers: "/maxilun-motion", "/msal-motion", "animasi web", "web animation", "interactive animation", "Lottie",
   "SVG animation", "kinetic typography", "scroll animation", "audio-reactive animation", "choreography",
   "3D scene", "immersive website", "Three.js", "React Three Fiber", "R3F", "WebGL experience",
   "GSAP", "ScrollTrigger", "Framer Motion", "React Spring", "Babylon.js", "PlayCanvas", "PixiJS",
   "Spline", "Rive", "Blender web pipeline", "Substance 3D", "Web 3D", "web visual reference", "scroll storytelling",
-  "ui-motion-prompts", "micro-interactions", "text animation", "motion audit".
+  "ui-motion-prompts", "micro-interactions", "text animation", "motion audit",
+  "motion review", "transition review", "refine interface motion".
 metadata:
   version: "1.3.0"
   ecosystem: maxilun
@@ -75,7 +75,9 @@ Explicit user instructions and project rule files take precedence; no section of
 
 - **Mandatory Purpose Gate**: Every animation must serve at least one function in **§5.1** and comply with `../maxilun/references/purity-catalog.md`. Reject decorative effects that carry no communication or feedback purpose.
 - **Proportional runtime selection**: For ordinary interface transitions, prefer native CSS and the Web Animations API (WAAPI). When the request is a full interactive 3D environment, read `references/3d-scenes.md` and use the project's 3D runtime (Three.js / React Three Fiber). Do not substitute a DOM/CSS parallax effect for a requested 3D world. **No fake 3D particle gimmicks**: never mount a floating-particle 3D canvas, wireframe cubes, or a "3D Mesh Topology" on a backend product, API gateway, or messaging infrastructure that has no physical 3D form in the real world (`../maxilun/references/purity-catalog.md` `CMP-016`). On developer products, use a live operational artifact instead (live socket stream, terminal pairing, JSON inspector).
-- **Accessibility from the first line**: Every motion definition must include `@media (prefers-reduced-motion: reduce)` behavior that keeps all information fully readable.
+  Every motion definition must include `@media (prefers-reduced-motion: reduce)` behavior that keeps all information fully readable.
+
+**Motion workflow**: For a transition request, inspect the changed state and trigger, then select the lightest fit from `references/motion-direction-audit.md` and `references/css-transition-recipes.md`. Review for purpose, interruption, touch and keyboard access, reduced motion, and implementation cost before applying changes. Re-check the same interaction after implementation; report source or capture observations separately from measured performance. Route executable performance and regression checks to `maxilun-verify`, and framework lifecycle wiring to `maxilun-frontend`.
 
 ```mermaid
 flowchart LR

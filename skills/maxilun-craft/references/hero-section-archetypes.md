@@ -1,15 +1,26 @@
 # Hero Section Archetypes: First-Fold Conversion & Art Direction
 
-> **Status**: Reference Document (Mandatory Load for Landing Page, First-Fold & UI Redesign)  
-> **Specialists**: `maxilun-craft`, `maxilun-motion`, & `maxilun-content`  
+> **Status**: Reference library (load for landing pages, first-fold work, or hero redesigns)
+> **Specialists**: `maxilun-craft`, `maxilun-motion`, & `maxilun-content`
 
-The First Fold (the viewport area visible without scrolling) dictates over 80% of landing page and portal engagement. Generic AI hero layouts—centered headline (`LAY-018`), floating `rounded-full` pill tagline capsule (`CMP-015`), gray subtext, and twin competing solid buttons (`LAY-010`)—fail the 3-second comprehension test. This guide binds every product domain to an asymmetric, interactive First-Fold Hero architecture.
+Use these compositions as candidates, not standards. Select from the content, brand, delivery constraints, and visitor task; compare distinct structures when more than one fits. A split hero, editorial poster, carousel, live product demo, or static statement may each be right. Do not require a centered layout, eyebrow, interactive centerpiece, motion, or a slide deck.
+
 
 ---
 
-## 1. The 5-Element Hero Anatomy (Slop-Free Invariant)
+## 1. Hero Composition Options
 
-Every First-Fold hero section must compose these five structural layers in an **asymmetric start-aligned or 7:5 / 6:6 split layout** (never a monotonous centered stack `LAY-018`):
+There is no fixed hero anatomy. Decide which elements earn space: headline, supporting copy, action, image/product evidence, navigation between real content, or none. The first fold must make the offer and next step understandable without forcing every element into every project.
+
+## 2. Interaction and Motion Choices
+
+A carousel or slide sequence fits only when the user has multiple distinct messages or items worth navigating. Provide visible controls, keyboard access, touch support, clear position, pause/stop for autoplay, and reduced-motion behavior. Keep static or single-panel alternatives when they communicate the task better.
+
+Consider pointer/hover feedback, scroll choreography, and transitions only when they clarify an affordance, state, or relationship. Never add motion to satisfy this reference.
+
+## 3. Example Compositions
+
+The patterns below are examples to adapt, not canonical IDs to declare or mandatory implementations.
 
 ```
 [1. Unbordered Editorial Eyebrow + Semantic Status Dot (NO rounded-full pill capsule CMP-015)]
@@ -21,16 +32,16 @@ Every First-Fold hero section must compose these five structural layers in an **
 [Verified Operational Strip: Tabular Metrics (tabular-nums) or Authentic Institutional Context]
 ```
 
-### The Three-Second Conversion Rules
-1. **Pass the "So What?" Test**: Within 3 seconds, a visitor must immediately see what the system operates on, for whom, and can interact with the centerpiece right in the first fold.
-2. **Zero Jargon & Zero Pill Taglines (`CMP-015`)**: Never stamp a bordered `rounded-full` pill badge above the `<h1>`. Use an unbordered monospace/editorial eyebrow (`flex items-center gap-2 text-xs font-mono`).
-3. **Living Interactive Centerpiece**: The right column (or lower workbench deck) MUST contain stateful micro-interactions from `../../maxilun-motion/references/ui-motion-recipes.md` (e.g. `SlidingPillNav`, `DraggableWorkbenchCard`, `PerspectiveCard`, or live filterable rows), never a dead static box.
+### Selection checks
+1. Make the offer and next step understandable for this audience and viewport.
+2. Use a kicker, status marker, CTA cluster, or proof strip only when it adds useful information.
+3. A static visual is valid; interactive centerpieces are optional and must serve a real task.
 
 ---
 
-## 2. Canonical Domain Hero Archetypes (`domain-recipe-matrix.md` Binding)
+## 4. Additional Hero Examples
 
-Every project or redesign MUST declare and implement one of these 5 canonical IDs:
+The domain compositions below are examples only. Select, adapt, or reject them from the Brief; no archetype, centerpiece, slide, or motion pattern is mandatory.
 
 ### `HERO-EDTECH-01`: Asymmetric Split-Screen Live Academic Ledger
 - **Target Domain**: EdTech, School Portals, CBT Exam Systems, Academic LMS, University Administration.

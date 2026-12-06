@@ -1,17 +1,17 @@
 ---
 name: maxilun-craft
 description: >
-  UI/UX craft and brand identity specialist. Designs, builds, repairs, and reviews
-  interfaces so every visual value is a stated decision, not the model's average, then
-  proves it with a scan and a render. Use it for any task that changes what a person
-  sees (dashboards, forms, tables, landing pages, Apps Script web apps, React/Tailwind/HTML),
-  before the first component of a new frontend, and for SVG logos and brand PDFs.
+  UI/UX and brand identity specialist. Designs, builds, repairs, and reviews
+  interfaces so visual decisions are deliberate and proven with scans and renders. Use
+  it for any task that changes a UI, before new frontend components, and for SVG logos
+  and brand PDFs.
   Triggers: "/maxilun-craft", "/maxilun-ui", "/msal-ui", "design UI", "desain UI",
   "ganti UI UX", "redesign", "restyle", "polish", "rapikan tampilan", "review UI",
   "AI slop", "deslop", "generic", "generik", "kurang rapi", "buat logo", "logo design process",
   "brand identity", "design system", "extract design tokens", "feature illustration",
   "responsive", "aksesibilitas", "dark mode", "hero section", "font", "desain selalu sama", "monoton",
-  "referensi desain", "seperti behance", "seperti dribbble", "template figma", "showcase".
+  "referensi desain", "seperti behance", "seperti dribbble", "template figma", "showcase",
+  "compare UI variants", "test interface states", "stress-test a UI", "focused interface audit".
 metadata:
   version: "1.3.0"
   ecosystem: maxilun
@@ -129,6 +129,22 @@ In Repair, read the request before planning. An explicit "redesign" or "rombak U
 | The user supplied reference images or links (Figma, Behance, Dribbble, screenshots) | `references/reference-analysis.md` (build the Reference Sheet first), `references/showcase-registers.md` | `references/visual-devices.md`, `references/design-extraction.md` |
 | Rich, image-led, staged or dark-glass surface (product hero, brand site, gaming or media console, crypto, editor, dashboard as product) | `references/showcase-registers.md`, `references/visual-devices.md` (showcase devices), `references/tokens.md` (depth and glass tokens) | `references/motion.md` (showcase posture) |
 
+### 1.2 Compare Variants and Stress Scenarios
+
+When structure or interaction has more than one plausible answer, compare at most three variants against the same Brief and criteria. Change one consequential choice at a time; capture the same viewport and relevant state for each, then record the selected option and why.
+
+For state or content stress, name the scenario before rendering: long or unbroken text, extreme but valid values, empty/error/pending data, narrow viewport, or rapid repeated interaction. Exercise only scenarios relevant to the surface. Screenshots establish appearance for the captured state and viewport, not functional correctness, full state coverage, accessibility, or performance; send those checks to `maxilun-verify`, and runtime state wiring to `maxilun-frontend`.
+
+For a focused review, state the requested dimension and scope. Use the full audit matrix only when the user asks for a broad review or the evidence shows a cross-layer issue.
+
+**Template-convergence gate (required for generic repairs and redesigns):** Model the user's actual workflow before selecting an Origin object or visual device: sequence, decisions, exceptions, and completion. Write two competing hypotheses that differ in organizing principle or interaction structure, and name the stock pattern each avoids. Render both with identical content, task, viewport, and state; choose by task clarity and distinctness, not palette. If both still read as familiar templates, reject both. A domain object is not a design rationale by itself: keep it only when it improves the task. After rendering, remove the signature treatment mentally; if the remaining composition is still a stock pattern, revisit structure.
+
+**Typography complaint gate:** When a user calls typography generic, inspect the rendered font actually in use and compare it with the authoritative brand/type source and current design decisions; surface conflicts instead of swapping in another popular family by taste. Compare the current treatment with a credible, source-backed alternative using the same copy and viewport; judge silhouette, hierarchy, wrapping, and readability, not the family name alone. Hero eyebrows must add specific, non-redundant context; avoid generic three-noun taxonomies separated by dots. Remove them when no useful context remains. Keep a kicker only when it is readable at its role size (normally at least 14px) and supports the hero rather than decorating it. Verify the selected font loads and inspect the rendered result at the target viewport.
+
+**Display-scale gate:** Treat browser zoom and operating-system display scaling as separate from CSS viewport size. Never assume a laptop uses 100% OS scaling or browser zoom; design and verify against the actual CSS viewport reported by the browser. Default comparisons to browser zoom 100%, then reproduce a user's stated setup (for example, 150% OS scaling with 80% browser zoom) as a separate scenario. Do not change browser zoom to hide layout defects; fix responsive sizing and reflow instead.
+
+**Interaction and hero exploration gate:** Before finalizing a screen, inventory meaningful icon, pointer/hover, keyboard/touch, scroll, transition, and motion opportunities. Add only treatments that improve recognition, feedback, orientation, or task flow; record why an absent modality adds no value. For marketing or showcase pages, prototype a deliberate scroll choreography rather than defaulting to static sections or fade-only reveals; progressive blur/reveal is a valid candidate. For heroes, treat `hero-section-archetypes.md` as an option library, not a required recipe. Compare distinct structures when the content supports them; a carousel/slide is valid only for genuinely multiple messages and must provide accessible controls, pause/reduced-motion behavior, and touch support. Never impose a motion, icon, or carousel quota.
+
 Always: `references/tokens.md` and `references/tells.md` once per task. Domain context (Indonesian school, cooperative, clinic, government, shop, farm, wallet, transport, food, news, village events) lives in `references/domain-briefs/index.md`; read the one matching brief before the Brief is written. Everything else in the frontmatter list is deep reference, opened by name from the files above.
 
 ## 2. The Loop
@@ -169,32 +185,11 @@ Each layer has its own rules in `references/craft-layers.md` (ยง4.1 Structure, ย
 
 Task-specific references, opened only on a matching request: `references/design-extraction.md` (public-site tokens to starter files), `references/feature-illustration.md` (abstract SVG spot art), `references/logo-design-workflow.md` (brief to logo files; the geometry stays in `brand-logo-guidelines.md`), `references/interface-polish-details.md` (last-five-percent details), `references/design-review-loop.md` (intake, decision log, severity review, deslop, regression guard).
 
-## 4.1 Mandatory Visual Depth & Tactile Craft (Anti-Flat Law)
+## 4.1 Visual Depth Is a Design Choice
 
-Never output flat 1px-bordered boxes on a single solid background. Every screen MUST implement all 5 depth layers directly in CSS tokens before writing components:
+Choose surface depth, texture, typography contrast, and tactile feedback from the Brief, the product's actual tasks, platform constraints, and rendered evidence. They are options, not a mandatory stack. A plain ground, restrained type, or static control is correct when it better serves a dense utility, accessibility, performance, or the product's visual character.
 
-1. **3-Tier Surface Hierarchy (No Flat Canvas)**:
-   - Define distinct luminance steps: `--bg-canvas` (base), `--bg-surface` (cards/panels), and `--bg-elevated` (modals/popovers/hover).
-   - Add subtle atmospheric depth to the canvas (e.g., a low-opacity radial mesh gradient `radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in oklch, var(--accent) 14%, transparent), transparent)` or subtle dot/grid pattern).
-
-2. **Tactile Borders & Specular Highlights**:
-   - Replace dead flat borders with layered edges: `border: 1px solid var(--border-subtle)` combined with an inner top light catch:
-     - Dark surfaces: `box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 4px 24px -4px rgba(0, 0, 0, 0.4);`
-     - Light surfaces: `box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(0,0,0,0.04), 0 12px 32px -8px rgba(0,0,0,0.08);`
-
-3. **Expressive Typography Contrast**:
-   - Pair a characterful display font (`Plus Jakarta Sans`, `Bricolage Grotesque`, `Space Grotesk`, or `Instrument Serif`) with a clean UI sans and `JetBrains Mono` for metrics/IDs.
-   - Enforce dramatic scale contrast: Hero/Page Title `clamp(2rem, 4.5vw, 3.75rem)` with `letter-spacing: -0.03em; line-height: 1.05;` vs body `0.9375rem` with `line-height: 1.6`.
-
-4. **Physical Micro-Interactions**:
-   - Interactive cards and primary buttons MUST have tactile feedback:
-     - Hover: `transform: translateY(-2px); border-color: var(--border-strong);`
-     - Active: `transform: translateY(0) scale(0.98);`
-     - Easing: `transition: all 220ms cubic-bezier(0.16, 1, 0.3, 1);`
-   - Primary CTA uses a subtle vertical sheen (`linear-gradient(180deg, rgba(255,255,255,0.14) 0%, transparent 100%)`) over `--accent` plus an inner top highlight.
-
-5. **Default Register = Crafted Showcase**:
-   - Unless the user explicitly asks for a bare-bones terminal/spreadsheet, default to rich visual craft: asymmetric focal hierarchy, generous whitespace (`clamp(1.5rem, 3vw, 2.5rem)` section padding), custom `::selection`, and crisp monochrome SVG icons.
+The Brief's `utility` or `showcase` register decides the visual register; neither is the default. Do not add atmospheric backgrounds, layered highlights, display-font pairings, CTA sheen, hover lift, or extra whitespace just to satisfy this section. Use `references/tokens.md` for any chosen treatment and explain the decision in the Brief. Keep all controls legible and keyboard/touch usable; motion must also pass `maxilun-motion`'s purpose and reduced-motion rules.
 
 ## 5. Repairing a Locked Foundation
 

@@ -78,6 +78,10 @@ Fill these fields; keep the answers short.
 | Risk | Layout shift, paint or composite cost, autoplay or sound policy, focus impact, pause controls |
 | Proof required | Desktop, phone, and reduced-motion captures; a short frame sequence; build result |
 
+### A6. Select, Apply, Refine
+
+For a component-level transition, inspect the before/after states, trigger, repetition rate, and input modes. Choose the smallest behavior that explains or confirms the change, using the runtime matrix in A3 and existing project tokens. Apply only after the user asks for implementation; for a review-only request, report findings and leave files untouched. Re-check the same trigger, including interruption or rapid repetition when relevant, and record the viewport, state, and method used. A screenshot is evidence of appearance only; frame rate, keyboard behavior, and interruption reliability require the corresponding runtime checks in B1-B2.
+
 ---
 
 ## Part B. Audit

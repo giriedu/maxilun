@@ -2,6 +2,8 @@
 
 Kontrak kepemilikan dan aturan kohesi routing lintas-skill ada di [SKILL-CONTRACTS.md](SKILL-CONTRACTS.md) dan [ROUTING-MATRIX.md](ROUTING-MATRIX.md). Aturan Purity Gate publik ada di [PURITY-GATE.md](PURITY-GATE.md).
 
+> **Catatan bahasa**: Dokumen ini katalog ringkas berbahasa Indonesia. Aturan operasional yang berlaku ada di `skills/<nama-skill>/SKILL.md` dan ditulis dalam bahasa Inggris; contoh boleh mengikuti bahasa produk, dan jawaban mengikuti bahasa pengguna.
+
 | No | Nama Skill | Fungsi Utama | Pemicu Khas |
 |:---:|---|---|---|
 | 1 | **maxilun** | Orchestrator: triase keputusan berbasis reversibilitas, penunjukan satu pemilik kohesif per permukaan kerja, koordinasi wave lintas-domain, dan gate bukti nyata tanpa seremoni HUD. | `/maxilun`, `mode maxilun` |
@@ -16,8 +18,8 @@ Kontrak kepemilikan dan aturan kohesi routing lintas-skill ada di [SKILL-CONTRAC
 | 10 | **maxilun-insight** | Diagnostik & Audit Codebase: pencarian akar masalah berbasis bukti, profiling CPU/memori/DB, penelusuran radius dampak via graf, dan daftar pangkas (*cut-list*) berprioritas. | `/maxilun-insight`, `/msal-audit`, `root cause` |
 | 11 | **maxilun-deploy** | Cloud & Operasi: pipeline CI/CD bersih, container Docker multi-stage non-root, validasi environment fail-fast, rollout zero-downtime, dan uji pemulihan backup. | `/maxilun-deploy`, `CI/CD`, `Docker`, `deploy` |
 | 12 | **maxilun-docsmith** | Spesifikasi & Dokumentasi Engineer: Feature PRD/RFC kontekstual, kontrak OpenAPI 3.1 + RFC 9457, README teknis, ADR, runbook insiden, dan `llms.txt`. | `/maxilun-docsmith`, `/msal-docs`, `tulis RFC`, `ADR` |
-| 13 | **maxilun-craft** | Sistem Desain & UI/UX Kontekstual: arsitektur antarmuka autentik sesuai domain produk, protokol pembongkaran kunci desain lama (clean cutover), token OKLCH, 6 state data, kepatuhan WCAG, logo SVG matematis, dan Brand Guidelines PDF. | `/maxilun-craft`, `/msal-ui`, `desain UI`, `redesign` |
-| 14 | **maxilun-motion** | Desain Gerak & 3D Web: koreografi pegas kontekstual, interaksi SVG/Lottie, scene 3D/WebGL penuh, serta fallback `prefers-reduced-motion`. | `/maxilun-motion`, `animasi web`, `Three.js`, `WebGL` |
+| 13 | **maxilun-craft** | Sistem Desain & UI/UX Kontekstual: Brief, token, tata letak, state, aksesibilitas, analisis referensi, perbandingan varian terukur, uji skenario konten/state, audit UI terarah, dan bukti visual. | `/maxilun-craft`, `/msal-ui`, `desain UI`, `redesign`, `compare UI variants`, `stress-test a UI` |
+| 14 | **maxilun-motion** | Motion & 3D Web: transisi dan koreografi berbasis tujuan, review/penerapan/penyempurnaan motion, scene 3D/WebGL, serta jalur reduced-motion. | `/maxilun-motion`, `animasi web`, `Three.js`, `WebGL`, `motion review`, `transition review` |
 | 15 | **maxilun-cinecode** | Programmatic Video: komposisi frame React/Remotion deterministik, sinkronisasi audio, dan pipeline render MP4/WebM/GIF headless via FFmpeg. | `/maxilun-cinecode`, `video programatik`, `render video` |
 | 16 | **maxilun-diagrams** | Visualisasi Sistem: diagram alur, sequence, ER, dan state machine berlabel aktif via Mermaid serta ekspor SVG/HTML mandiri. | `/maxilun-diagrams`, `/msal-diagram`, `buat diagram` |
 | 17 | **maxilun-content** | Copywriting Produk: teks antarmuka berorientasi tugas, pemulihan error kontekstual, lokalisasi tepat sasaran, dan naskah beat video ringkas. | `/maxilun-content`, `/msal-copy`, `copywriting` |

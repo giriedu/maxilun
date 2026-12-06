@@ -1,13 +1,13 @@
 # UI Motion Recipes & Micro-Interaction Vault
 
-> **Status**: Reference Document (Mandatory Load for UI/UX, Interactive Controls, Dashboards & Redesign)  
+> **Status**: Optional reference; load when the requested interaction benefits from motion.
 > **Specialist**: `maxilun-motion` & `maxilun-craft`  
 > **Runtime Stack (3-Tier Bundle Gate)**:  
 > 1. **Tier 1 (`0 KB`)**: CSS transitions, `@keyframes`, `linear()` tokens (`scripts/spring_linear.py`), and WAAPI.  
 > 2. **Tier 2 (`~18 KB` gzip)**: `motion/react` with `<LazyMotion features={domAnimation} strict>` + `m.*` for enters/exits and panels.  
 > 3. **Tier 3 (Lazy chunk)**: Dynamically load `domMax` only on specific routes/islands requiring `layoutId` shared transitions or pointer drag.
 
-This vault provides production-calibrated micro-interaction recipes built to eliminate flat static controls while preserving clarity. Every recipe adheres to the 60 FPS GPU compositor invariant (`transform`, `opacity`), runs with zero layout shift (`CLS = 0`), prioritizes `motion/react` `LazyMotion` or zero-dependency React/WAAPI patterns, and honors `prefers-reduced-motion`. Animate strictly when motion clarifies spatial origin, continuous drag response, or asynchronous state transitions — there is no fixed recipe count quota (`../maxilun/references/orchestration.md`).
+This reference collects micro-interaction patterns for cases where motion clarifies state, feedback, or spatial change. Choose a fitting pattern only when it improves the task; a static control is correct when motion adds no meaning. Each chosen recipe follows the compositor, reduced-motion, and layout-shift constraints below; there is no required recipe count.
 
 ---
 

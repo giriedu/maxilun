@@ -35,7 +35,7 @@ Loaded from `../SKILL.md` §4 and §6. Read the section for the layer you are bu
 
 ### 4.5 Components and States
 - One radius decision derived from the Voice; nested radius = outer radius − padding. Full pills only for literal tags and toggles; no decorative pill above the headline (`CMP-015`).
-- One icon family, one size, one stroke, coloured by text role. No emoji as icons (`CMP-003`); no icons in pastel rounded squares (`CMP-021`). An icon that only repeats the label beside it can go.
+- Use one icon family and consistent size/stroke when icons clarify navigation, status, or action. Audit for missing icons where users need recognition or affordance, but do not add decorative or label-repeating icons; no emoji (`CMP-003`) or pastel rounded icon boxes (`CMP-021`).
 - Every interactive element has hover, focus-visible, active, and disabled. Every dynamic data region (not every page) covers all 6 states: idle, loading, populated, empty, pending, and error; a static page needs only the states its interactive parts have (a form: idle, pending, success, error). A region without its empty state is half a region.
 - Forms: label above the field and always visible; help text before the error happens; error text says what to do; one primary button per form; typed data is never lost on a failed submit.
 - Tables: text left, numbers right, quiet header, consistent row height, actions at the row end; never zebra plus borders plus hover at once.
@@ -50,10 +50,9 @@ Loaded from `../SKILL.md` §4 and §6. Read the section for the layer you are bu
 
 ### 4.7 Motion & Micro-Interactions
 When the Brief calls for motion, read `references/motion.md`; open `../maxilun-motion/references/ui-motion-recipes.md` only for the recipe you are about to use.
-- Motion earns its place: add a micro-interaction where it explains a change of state, confirms an action, or shows a relationship the static screen cannot (`../maxilun-motion/references/ui-motion-recipes.md` holds ready recipes). There is no quota. A dense tool used all day may need almost none; a first-visit landing page may carry a few. Every motion you add is named in the report with the state change it explains.
-- High-frequency operational controls use crisp `120ms–220ms` spring responses (`cubic-bezier(0.16, 1, 0.3, 1)` or Framer Motion `stiffness: 320–380, damping: 28–30`) and `active:scale-[0.97]` tactile press feedback.
-- Animate only composite properties (`transform`, `opacity`) or zero-CLS grid disclosure (`grid-template-rows: 0fr -> 1fr`). Respect `prefers-reduced-motion` everywhere.
-- Provide Dual-Runtime resilience: use Framer Motion primitives (`layoutId`, `variants`, `dragConstraints`, `useAnimationControls`) when installed, or the paired Zero-Dependency React + CSS Spring recipes in `../maxilun-motion/references/ui-motion-recipes.md` when not installed.
+- For marketing/showcase pages, actively explore scroll choreography and layered reveals (including progressive blur) to prevent a static sequence from feeling monotonous. Preserve intended richness when it serves the story; measure the cost rather than removing it reflexively. Test reduced-motion behavior and provide a clear static fallback.
+- Evaluate transitions and hover/pointer feedback where they explain affordance or state. Test mouse, keyboard, and touch equivalents where applicable.
+- Read `references/motion.md` when motion is chosen; use `../maxilun-motion/references/ui-motion-recipes.md` for the selected recipe. Animate only composite properties or zero-CLS disclosures, and honor `prefers-reduced-motion`.
 
 ### 4.8 Imagery
 - App screens rarely need illustration. Their richness is real content set with care: a well-drawn chart, real photos, a properly typeset document.

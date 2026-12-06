@@ -59,12 +59,12 @@
     "node": ">=18"
   },
   "bin": {
-    "maxilun": "./bin/maxilun.js",
-    "maxilun-harness": "./bin/maxilun-harness.js"
+    "maxilun": "bin/maxilun.js",
+    "maxilun-harness": "bin/maxilun-harness.js"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/giriedu/maxilun.git"
+    "url": "git+https://github.com/giriedu/maxilun.git"
   },
   "scripts": {
     "test": "python scripts/test-suite.py",
