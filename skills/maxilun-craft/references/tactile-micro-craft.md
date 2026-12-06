@@ -79,7 +79,7 @@ For technical, terminal, developer, or archival editorial brands where generic g
 
 ---
 
-## 6. High-Leverage Interface Polish & Live Design-System Extraction
+## 6. High-Impact Interface Polish & Live Design-System Extraction
 
 - **Neutral 1px media outlines**: separate photos, screenshots, and thumbnails from matching page grounds with a pure achromatic `1 px` inner/outer hairline (`rgb(0 0 0 / 0.10)` on light surfaces, `rgb(255 255 255 / 0.10)` on dark surfaces)—avoid tinted borders that look muddy over photographic edges.
 - **Optical alignment & wrapping**: nudge asymmetric icons (play triangles, right arrows) `1–2 px` visually when geometric centering looks off; pair `text-wrap: balance` on headings with `text-wrap: pretty` on body paragraphs; apply `-webkit-font-smoothing: antialiased` on dark high-DPI layouts only when readability improves.

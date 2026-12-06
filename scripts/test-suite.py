@@ -1616,8 +1616,9 @@ def test_n8n_validator():
 
 def run_py(script: Path, args, stdin="", env=None):
     import subprocess
+    merged = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8", **(env or {})}
     return subprocess.run([sys.executable, str(script)] + list(args), input=stdin, capture_output=True,
-                          text=True, encoding="utf-8", env={**os.environ, **(env or {})})
+                          text=True, encoding="utf-8", env=merged)
 
 
 def test_council_hook():

@@ -634,6 +634,11 @@ def _arg_value(argv, flag, default):
 
 
 def main(argv):
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
     register = _arg_value(argv, "--register", "utility")
     if register not in ("utility", "showcase"):
         print("usage: --register {utility,showcase}")
@@ -691,7 +696,7 @@ def main(argv):
     score = max(0, 100 - sum(WEIGHT[f["level"]] for f in findings))
     if as_json:
         print(json.dumps({"files": len(files), "score": score, "counts": counts,
-                          "findings": findings}, indent=2, ensure_ascii=False))
+                          "findings": findings}, indent=2, ensure_ascii=True))
     else:
         order = {E: 0, W: 1, I: 2}
         for f in sorted(findings, key=lambda x: (order[x["level"]], x["file"], x["line"])):

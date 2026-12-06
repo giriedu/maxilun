@@ -11,7 +11,7 @@ Use all six stages for quarterly or product-wide plans; compress to stages 1, 3,
 1. **Situation Analysis**: Inventory verified product capabilities, current funnel baselines (`[CONFIRMED]` vs `[UNCERTAIN]`), organic/paid traffic mix, and direct alternatives buyers use today (including spreadsheets or doing nothing).
 2. **Objectives**: Set 1–3 falsifiable outcomes with a numeric target and deadline (e.g., *increase trial-to-activated-workspace rate from X% to Y% within 60 days*). Reject vague goals like *"increase brand awareness"*.
 3. **Strategy**: Define the target **ICP**, sharp **positioning angle**, primary acquisition engine (product-led, content/SEO, outbound sales, partner/community), and explicit **non-targets** (who you refuse to chase this quarter).
-4. **Tactics**: Select at most 2–3 high-leverage channels aligned with where the ICP already evaluates solutions. Map each tactic to a concrete artifact (interactive demo, comparison page, teardown email, partner webinar).
+4. **Tactics**: Select at most 2–3 high-impact channels aligned with where the ICP already evaluates solutions. Map each tactic to a concrete artifact (interactive demo, comparison page, teardown email, partner webinar).
 5. **Action Plan**: Sequence dependencies by week with a single owner per deliverable and clear handoffs (`maxilun-craft`, `maxilun-content`, `maxilun-studio`, `maxilun-frontend`).
 6. **Control**: Specify the weekly review cadence, leading indicators (activation rate, qualified replies, CAC payback), and explicit kill criteria to cut underperforming experiments early.
 

@@ -6,7 +6,7 @@ Diagnose where qualified visitors hesitate or drop off, then test structural imp
 
 ## 1. CRO Diagnostic Audit Order
 
-Inspect pages and flows in descending order of conversion leverage:
+Inspect pages and flows in descending order of conversion impact:
 
 1. **Message-Market Match (First Fold)**: Does the visitor immediately see *what it is*, *who it serves*, *concrete proof*, and *one clear next step* matching the ad/link that brought them there?
 2. **Friction & Cognitive Load**: Count required fields, forced account creation before seeing value, unclear pricing/limits, and unexpected redirects. Remove or defer every field not strictly needed for the first success moment.
