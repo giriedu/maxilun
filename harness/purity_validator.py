@@ -21,6 +21,9 @@ class Violation:
     severity: str = "ERROR"  # "ERROR" or "WARNING"
 
 
+_UI_LINTER_MODULES: dict = {}
+
+
 @dataclass
 class ValidationResult:
     passed: bool
@@ -209,9 +212,13 @@ class PurityValidator:
             linter_path = Path(__file__).resolve().parent.parent / "scripts" / "ui-purity-linter.py"
             if not linter_path.exists():
                 return
-            spec = importlib.util.spec_from_file_location("ui_linter_mod", str(linter_path))
-            mod = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(mod)
+            # Loading the linter compiles every regex; reloading it per file cost ~600 ms each.
+            mod = _UI_LINTER_MODULES.get(linter_path)
+            if mod is None:
+                spec = importlib.util.spec_from_file_location("ui_linter_mod", str(linter_path))
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                _UI_LINTER_MODULES[linter_path] = mod
             linter = mod.UIPurityLinter()
             if file_path and Path(file_path).is_file():
                 for tv in linter.scan_file(Path(file_path)):

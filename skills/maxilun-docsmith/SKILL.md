@@ -14,7 +14,7 @@ metadata:
   version: "1.3.0"
   ecosystem: maxilun
   author: Maxilun Architecture
-  license: Free-to-Use
+  license: Apache-2.0
   platforms:
     - claude-code
     - opencode

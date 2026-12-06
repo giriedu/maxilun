@@ -336,6 +336,10 @@ def install() -> None:
 
 
 if __name__ == "__main__":
+    # Hosts read hook output as UTF-8; a piped Windows console defaults to cp1252 and mangles the reminder's section sign.
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding="utf-8")
     args = sys.argv[1:]
     rest = [a for a in args if not a.startswith("--")]
     if "--on" in args or "--off" in args:

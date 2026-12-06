@@ -13,14 +13,21 @@ jobs:
   validate:
     name: Test Suite & Purity Gate (${{ matrix.os }}, py${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
         python-version: ['3.9', '3.11']
+        exclude:
+          # ubuntu-latest (Ubuntu 26.04) ships no Python 3.9 build for setup-python; 3.9 stays covered on Windows.
+          - os: ubuntu-latest
+            python-version: '3.9'
     steps:
       - name: Checkout code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -47,3 +54,11 @@ jobs:
 
       - name: Run UI Purity Linter on generated dashboard
         run: python cli.py lint maxilun-out/dashboard.html
+
+      - name: Validate npm package tarball
+        if: runner.os == 'Linux' && matrix.python-version == '3.11'
+        run: npm pack --dry-run
+
+      - name: Validate pyproject.toml manifest
+        if: runner.os == 'Linux' && matrix.python-version == '3.11'
+        run: python -c "import tomllib; d = tomllib.load(open('pyproject.toml', 'rb')); assert d['project']['license']['text'] == 'Apache-2.0'"

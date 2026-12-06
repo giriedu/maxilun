@@ -1,0 +1,53 @@
+name: Bug Report
+description: Report a defect in a Maxilun skill, harness runtime, CLI, or installer
+title: "[bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue. For security vulnerabilities, use our private reporting channel in `SECURITY.md` instead of a public issue.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      options:
+        - Skills (skills/)
+        - Agents (agents/)
+        - Harness Runtime (harness/)
+        - Unified CLI (cli.py)
+        - Knowledge Graph (skills/maxilun-knowledge-graph/)
+        - Installers (scripts/install.*)
+        - Documentation (docs/ / README)
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction Steps
+      description: Exact command, input prompt, or file path that triggered the issue.
+      placeholder: |
+        1. Run `python harness/cli.py check ...`
+        2. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+      description: What happened vs what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, Node version, and host AI editor (Claude Code, Antigravity, Cursor, Codex, OpenCode, Zed).
+      placeholder: |
+        - OS:
+        - Python:
+        - Node:
+        - Host / Editor:
+    validations:
+      required: true
+

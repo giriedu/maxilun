@@ -50,7 +50,18 @@
     "bug-bounty"
   ],
   "author": "Maxilun Architecture",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/giriedu/maxilun#readme",
+  "bugs": {
+    "url": "https://github.com/giriedu/maxilun/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "maxilun": "./bin/maxilun.js",
+    "maxilun-harness": "./bin/maxilun-harness.js"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/giriedu/maxilun.git"
@@ -67,12 +78,16 @@
   },
   "files": [
     "cli.py",
+    "bin/",
     "skills/",
     "agents/",
+    "vendor/100x/",
     "!skills/**/__pycache__/**",
     "!skills/**/*.pyc",
     "!skills/**/.maxilun/**",
     "!skills/**/maxilun-out/**",
+    "!vendor/100x/**/.100x/**",
+    "!vendor/100x/**/__pycache__/**",
     "scripts/install.ps1",
     "scripts/install.sh",
     "scripts/uninstall.ps1",
@@ -89,12 +104,19 @@
     "README.id.md",
     "CONTRIBUTING.md",
     "CHANGELOG.md",
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md",
     "LICENSE",
+    "NOTICE",
+    "pyproject.toml",
+    "MANIFEST.in",
     "plugin.json",
     "mcp_config.json",
     "skills.sh.json",
     "harness/",
     "!harness/**/__pycache__/**",
-    "!harness/**/*.pyc"
+    "!harness/**/*.pyc",
+    "!harness/**/.maxilun/**",
+    "!harness/**/maxilun-out/**"
   ]
 }

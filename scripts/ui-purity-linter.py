@@ -425,6 +425,9 @@ class UIPurityLinter:
     def _balanced_css_classes(text: str) -> set:
         """Extracts CSS class selectors whose rules declare `text-wrap: balance`."""
         balanced = set()
+        # The rule regex below is quadratic on large brace-free text; no declaration means no match.
+        if not re.search(r"text-wrap\s*:\s*balance", text, re.IGNORECASE):
+            return balanced
         for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", text):
             if re.search(r"text-wrap\s*:\s*balance", m.group(2), re.IGNORECASE):
                 for cls in re.findall(r"\.([a-zA-Z0-9_-]+)", m.group(1)):

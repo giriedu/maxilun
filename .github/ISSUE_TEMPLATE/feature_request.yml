@@ -1,0 +1,29 @@
+name: Feature or Skill Proposal
+description: Propose an enhancement, new specialist capability, or integration
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: Describe the concrete engineering workflow or gap this addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design
+      description: Outline which skill(s), CLI commands, or harness modules would change and how it can be tested deterministically.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Alignment
+      options:
+        - label: I checked existing skills in `docs/SKILLS.md` to confirm this is not already covered.
+          required: true
+        - label: I am willing to submit a pull request for this change.
+          required: false
+

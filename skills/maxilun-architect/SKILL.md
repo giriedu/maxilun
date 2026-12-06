@@ -14,7 +14,7 @@ metadata:
   ecosystem: maxilun
   author: Maxilun Architecture
   maintainer: Maxilun Core Team
-  license: Free-to-Use
+  license: Apache-2.0
   platforms:
     - claude-code
     - opencode

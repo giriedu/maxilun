@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a Security Vulnerability
+    url: https://github.com/giriedu/maxilun/security/advisories/new
+    about: Please report security issues privately rather than opening a public issue.
+  - name: Skills Directory (skills.sh)
+    url: https://skills.sh/giriedu/maxilun
+    about: Browse published Maxilun skills and installation commands.
+

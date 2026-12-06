@@ -8,6 +8,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- **OSI-approved Apache-2.0 License**: Migrated repository license from *Maxilun Free-to-Use License* to **Apache License, Version 2.0** (`LICENSE`, `NOTICE`, `package.json`, `pyproject.toml`, all 28 `SKILL.md` frontmatters, `README.md`, `README.id.md`, `CONTRIBUTING.md`, and `scripts/test-suite.py`). Third-party `vendor/100x/` retains its upstream MIT license (`vendor/100x/LICENSE` and `vendor/100x/NOTICE.md`).
+- **Open-Source Governance & Packaging**: Added `SECURITY.md`, `CODE_OF_CONDUCT.md`, `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md`, `pyproject.toml` + `MANIFEST.in` (`maxilun` / `maxilun-harness` scripts), and Node `bin/` wrappers (`bin/maxilun.js`, `bin/maxilun-harness.js`); hardened `.github/workflows/validate-skills.yml` (`persist-credentials: false`, `timeout-minutes: 15`, package validation).
+
 ### Added
 - **28th skill `maxilun-100x`**: thin wrapper that dispatches "100x" and its 12 modes to `vendor/100x/skills/<mode>/SKILL.md` and the vendored CLI; the skill-count invariant moves from 27 to 28 in tests, installers, harness, docs and `skills.sh.json`; router token `100x`.
 - **Vendored 100x engineer skill** (`vendor/100x/`): verbatim MIT copy (skills, CLI `bin/100x.mjs`, `lib/`, `verify/`, docs without images/i18n, `LICENSE`, `NOTICE.md`). Kept outside `skills/`; explicit exception to L-005 recorded as L-006. Block-level verification method is referenced from `maxilun-verify`.

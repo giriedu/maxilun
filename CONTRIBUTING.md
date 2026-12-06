@@ -1,6 +1,20 @@
 # Contributing to Maxilun
 
-Thank you for your interest in contributing to Maxilun. This document covers how to add skills, where shared rules live, testing requirements, and code style conventions.
+Thank you for your interest in contributing to Maxilun. This document covers our workflow, how to add skills, where shared rules live, testing requirements, and code style conventions.
+
+Participation in this project is governed by our [Code of Conduct](CODE_OF_CONDUCT.md). For security vulnerabilities, see [SECURITY.md](SECURITY.md) instead of opening a public issue.
+
+## Pull Request Workflow
+
+1. Fork `giriedu/maxilun` and create a topic branch from `main` (e.g., `feat/<topic>` or `fix/<issue>`).
+2. Keep changes focused and minimal; avoid unrelated edits outside your task scope.
+3. Run the verification suite locally before pushing:
+   ```bash
+   python scripts/test-suite.py
+   python harness/cli.py check .
+   python cli.py lint skills/
+   ```
+4. Open a pull request against `main` using the PR template and paste your verification output.
 
 ## Adding a New Specialist Skill
 
@@ -24,7 +38,7 @@ metadata:
   version: "1.3.0"
   ecosystem: maxilun
   author: Maxilun Architecture
-  license: Free-to-Use
+  license: Apache-2.0
   platforms:
     - claude-code
     - opencode
@@ -72,7 +86,7 @@ Add the new skill name to `EXPECTED_SKILLS` list in `scripts/test-suite.py`. PRs
 
 There is no `rules/` directory. Shared material lives inside the orchestrator skill so it survives `npx skills add`, which copies skill folders only.
 
-1. Rule applies to every skill → edit the `CORE-RULES` block in `skills/maxilun/SKILL.md`, then copy it verbatim into the other 26 skills.
+1. Rule applies to every skill → edit the `CORE-RULES` block in `skills/maxilun/SKILL.md`, then copy it verbatim into the other 27 skills.
 2. Rule needs explanation longer than the block → add or edit a file in `skills/maxilun/references/` and link it from the block or from the relevant section.
 3. Rule applies to one domain only → put it in that skill's `## 1. Engine Overrides` section.
 
@@ -97,11 +111,10 @@ PRs that fail the test suite will not be merged.
 
 ## Code Style
 
-- **Body text**: Indonesian (Bahasa Indonesia) for SKILL.md content and user-facing documentation.
+- **Documentation language**: English or Indonesian (Bahasa Indonesia) for `SKILL.md` references and docs; keep CLI output and public docs clear and consistent.
 - **Technical terms**: English (e.g., "Server Components", "ORM", "CI/CD", "frontmatter").
-- **Code blocks**: English identifiers, comments in Indonesian only when explaining non-obvious logic.
-- **Naming**: `msal-<noun>` for specialists, kebab-case throughout.
-- **Comments**: Explain *why*, never *what*. Delete commented-out code.
+- **Code blocks**: English identifiers and comments explaining *why*, never *what*. Delete commented-out code.
+- **Naming**: `maxilun-<name>` for specialists, kebab-case throughout.
 
 ## Changelog
 
@@ -109,4 +122,4 @@ Update `CHANGELOG.md` under the appropriate section (`Added`, `Changed`, `Fixed`
 
 ## License Acceptance
 
-By submitting a contribution, you agree that your work will be licensed under the project's current license. Ensure all submitted code is original or properly attributed.
+By submitting a contribution, you agree that your work will be licensed under the project's **Apache License, Version 2.0** ([LICENSE](LICENSE)), per Section 5 of that license. Ensure all submitted code is original or properly attributed.

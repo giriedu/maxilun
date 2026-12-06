@@ -8,9 +8,9 @@
 
 [![CI](https://github.com/giriedu/maxilun/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/giriedu/maxilun/actions/workflows/validate-skills.yml)
 [![Version](https://img.shields.io/badge/version-1.3.0-7c3aed?style=flat-square)](CHANGELOG.md)
-[![Skills](https://img.shields.io/badge/skills-27_skills-06b6d4?style=flat-square)](docs/SKILLS.md)
+[![Skills](https://img.shields.io/badge/skills-28_skills-06b6d4?style=flat-square)](docs/SKILLS.md)
 [![Agents](https://img.shields.io/badge/agents-21_autonomous-3b82f6?style=flat-square)](docs/AGENTS.md)
-[![License](https://img.shields.io/badge/license-Free_to_Use-22c55e?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache_2.0-22c55e?style=flat-square)](LICENSE)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub_Sponsors-ea4aaa?style=flat-square)](https://github.com/sponsors/giriedu)
 [![Platform](https://img.shields.io/badge/runs_on-Claude_·_Cursor_·_Codex_·_Antigravity_·_Zed_·_Troupe-white?style=flat-square)](#dukungan-platform-ai)
 [![skills.sh](https://skills.sh/b/giriedu/maxilun?style=flat-square)](https://skills.sh/giriedu/maxilun)
@@ -251,6 +251,8 @@ Di OMP/Troupe, agen terpasang ke `~/.omp/agent/agents`.
 | [docs/RELEASE.md](docs/RELEASE.md) | Alur rilis GitHub Release otomatis & pembaruan metadata |
 | [CHANGELOG.md](CHANGELOG.md) | Riwayat pembaruan versi ekosistem |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Standar kontribusi & pengujian test-suite |
+| [SECURITY.md](SECURITY.md) | Kebijakan pelaporan kerentanan keamanan |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Kode etik komunitas kontributor |
 
 ---
 
@@ -274,4 +276,4 @@ Maxilun dibangun sebagai infrastruktur rekayasa tanpa dependensi eksternal. Jika
 
 ## Lisensi
 
-Didistribusikan di bawah **Maxilun Free-to-Use License** — gratis dan bebas digunakan untuk kebutuhan personal maupun komersial. Dilarang memodifikasi, mengadaptasi, atau mendistribusikan ulang versi modifikasi. Lihat detail lengkap di [LICENSE](LICENSE).
+Dilisensikan di bawah **Apache License, Version 2.0** (disetujui OSI) — bebas digunakan, dimodifikasi, dan didistribusikan untuk proyek personal maupun komersial sesuai ketentuan pada [LICENSE](LICENSE) dan atribusi pada [NOTICE](NOTICE). Komponen pihak ketiga di bawah `vendor/100x/` tetap mengikuti lisensi MIT aslinya (`vendor/100x/LICENSE` dan `vendor/100x/NOTICE.md`).

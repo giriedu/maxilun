@@ -182,8 +182,8 @@ def test_frontmatter():
             passed = False
         else:
             versions.add(version_match.group(1))
-        if "license: Free-to-Use" not in fm:
-            print(f"  ❌ {skill}: License is not Free-to-Use")
+        if "license: Apache-2.0" not in fm:
+            print(f"  ❌ {skill}: License is not Apache-2.0")
             passed = False
         if not re.search(r"^  ecosystem:\s*maxilun\s*$", fm, re.MULTILINE):
             print(f"  ❌ {skill}: Missing ecosystem: maxilun marker")
@@ -512,6 +512,14 @@ def test_referenced_paths():
         REPO_ROOT / "README.md",
         REPO_ROOT / "README.id.md",
         REPO_ROOT / "LICENSE",
+        REPO_ROOT / "NOTICE",
+        REPO_ROOT / "SECURITY.md",
+        REPO_ROOT / "CODE_OF_CONDUCT.md",
+        REPO_ROOT / "pyproject.toml",
+        REPO_ROOT / "MANIFEST.in",
+        REPO_ROOT / "bin" / "maxilun.js",
+        REPO_ROOT / "bin" / "maxilun-harness.js",
+        REPO_ROOT / "bin" / "run-python.js",
         REPO_ROOT / "package.json",
         REPO_ROOT / "skills.sh.json",
         REPO_ROOT / "docs" / "HARNESS.md",
@@ -547,6 +555,10 @@ def test_referenced_paths():
             all_ok = False
         else:
             print(f"  ✅ {p.relative_to(REPO_ROOT)}")
+    license_text = (REPO_ROOT / "LICENSE").read_text(encoding="utf-8")
+    if "Apache License" not in license_text or "Version 2.0" not in license_text:
+        print("  ❌ LICENSE does not contain standard Apache License 2.0 text")
+        all_ok = False
     return all_ok
 
 

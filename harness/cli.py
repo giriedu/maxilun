@@ -661,7 +661,7 @@ def main():
     meet_parser.add_argument("--max-turns", type=int, default=10, help="Max turns per speaker loop")
 
     # skills
-    subparsers.add_parser("skills", help="List and inspect all 27 Maxilun ecosystem skills (1 orchestrator + 27 specialists)")
+    subparsers.add_parser("skills", help="List and inspect all 28 Maxilun ecosystem skills (1 orchestrator + 27 specialists)")
     subparsers.add_parser("doctor", help="Run diagnostic healthcheck on environment, 28 skills, and 21 agents")
 
     # dashboard

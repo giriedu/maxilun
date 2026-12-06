@@ -4,7 +4,7 @@ description: >
   Master orchestrator for the Maxilun ecosystem. Classifies the requested outcome,
   triages decisions by reversibility, locates the affected code through the knowledge
   graph instead of reading files one by one, sizes the work, assigns one primary owner
-  among 26 specialists, dispatches work units with complete handoff packets, coordinates
+  among 27 specialists, dispatches work units with complete handoff packets, coordinates
   multi-domain waves only when the work truly crosses domains, and refuses to report
   "done" without executable proof. Use it when the user invokes Maxilun or
   asks to run or coordinate work across the Maxilun specialists.
@@ -15,7 +15,7 @@ metadata:
   version: "1.3.0"
   ecosystem: maxilun
   author: Maxilun Architecture
-  license: Free-to-Use
+  license: Apache-2.0
   platforms:
     - claude-code
     - opencode
@@ -43,7 +43,7 @@ metadata:
 
 # Maxilun: Master Orchestrator
 
-One orchestrator for 26 specialists. It does four things: finds the affected code by query instead of by reading, makes engineering decisions in proportion to repository evidence, gives each piece of work one owner with a complete handoff, and refuses delivery without real verification. Depth lives in `references/` and is loaded only when relevant.
+One orchestrator for 27 specialists. It does four things: finds the affected code by query instead of by reading, makes engineering decisions in proportion to repository evidence, gives each piece of work one owner with a complete handoff, and refuses delivery without real verification. Depth lives in `references/` and is loaded only when relevant.
 
 ## Distribution Contract
 

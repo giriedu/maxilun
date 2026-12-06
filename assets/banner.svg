@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="100%" height="100%" role="img" aria-labelledby="maxilun-banner-title maxilun-banner-desc">
   <title id="maxilun-banner-title">Maxilun Multi-Agent Engineering Harness</title>
-  <desc id="maxilun-banner-desc">Asymmetric architectural overview showing 27 skills (1 orchestrator and 26 specialists), 21 autonomous agents, Knowledge Graph AST indexing, and mechanical Purity Gate verification.</desc>
+  <desc id="maxilun-banner-desc">Asymmetric architectural overview showing 28 skills (1 orchestrator and 27 specialists), 21 autonomous agents, Knowledge Graph AST indexing, and mechanical Purity Gate verification.</desc>
 
   <!-- Flat surface & crisp grid (9 intentional WCAG-AA palette hex colors) -->
   <rect width="1280" height="420" fill="#090d16"/>
@@ -30,7 +30,7 @@
     <g>
       <text x="0" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700" fill="#f8fafc">27</text>
       <text x="44" y="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8" fill="#f8fafc">ECOSYSTEM SKILLS</text>
-      <text x="44" y="30" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">1 orchestrator, 26 specialists</text>
+      <text x="44" y="30" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">1 orchestrator, 27 specialists</text>
     </g>
 
     <line x1="242" y1="-6" x2="242" y2="38" stroke="#1e293b" stroke-width="1"/>
