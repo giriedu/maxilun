@@ -51,6 +51,8 @@ python harness/cli.py chat
 python harness/cli.py run "Baca package.json dan verifikasi skrip build"
 ```
 
+**Batas keamanan `execute_bash`.** Secara bawaan alat ini berjalan dalam mode terbatas: satu program per panggilan dari allowlist (`git`, `python`, `pytest`, `node`, `npm`, `grep`, `ls`, `cat`, dan sejenisnya), tanpa shell (`shell=False`), jadi pipa, `&&`, `;`, redirect, dan substitusi ditolak. `python -c` dan `node -e` ditolak, opsi global `git` ditolak, setiap argumen berbentuk path harus berada di dalam workspace, dan variabel lingkungan yang namanya memuat KEY/TOKEN/SECRET/PASSWORD dibuang dari proses anak. Ini membatasi apa yang bisa diminta agen, bukan sandbox tingkat OS: program yang diizinkan (misalnya skrip Python di workspace) tetap berjalan dengan hak pengguna, jadi model yang tidak tepercaya sebaiknya dijalankan di container atau VM. `MAXILUN_BASH_UNRESTRICTED=1` mengembalikan perilaku lama (`shell=True`, variabel rahasia tetap dibuang).
+
 ### B. Inspeksi 28 Skill & 21 Agen Ekosistem
 Memeriksa status, kepatuhan batas baris (`≤ 300`), dan pemicu seluruh spesialis:
 ```bash

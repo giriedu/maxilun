@@ -1987,6 +1987,46 @@ def test_eval_runner():
     return ok_all
 
 
+def test_bash_tool_restricted():
+    """execute_bash must refuse non-allowlisted programs, shell operators, inline code, and paths outside the workspace."""
+    print("\n🧪 Validating restricted execute_bash (allowlist, shell=False, workspace paths, env scrub)...")
+    sys.path.insert(0, str(REPO_ROOT))
+    from harness.tools.bash_tool import BashTool, UNRESTRICTED_ENV
+    saved = {k: os.environ.get(k) for k in (UNRESTRICTED_ENV, "MAXILUN_TEST_SECRET_TOKEN")}
+    os.environ.pop(UNRESTRICTED_ENV, None)
+    os.environ["MAXILUN_TEST_SECRET_TOKEN"] = "must-not-leak"
+    ok = True
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "probe.py").write_text("import os;print(os.environ.get('MAXILUN_TEST_SECRET_TOKEN'))", encoding="utf-8")
+            bash = BashTool(Path(tmp))
+            blocked = ["rm -rf probe.py", "python -c print(1)", "node -e 1", "echo a && echo b", "python probe.py > out.txt",
+                       "cat ../x", "cat /etc/passwd", "git -c core.pager=x status", "npm exec foo", "python $(whoami)", ""]
+            for cmd in blocked:
+                res = bash.execute(cmd)
+                if res["exit_code"] != 126 or "[BLOCKED]" not in res["stderr"]:
+                    print(f"  ❌ not blocked: {cmd!r} -> {res['exit_code']} {res['stderr'][:80]}")
+                    ok = False
+            res = bash.execute("python probe.py")
+            if res["exit_code"] != 0 or "must-not-leak" in res["stdout"]:
+                print(f"  ❌ allowed command failed or leaked a secret env var: {res}")
+                ok = False
+            os.environ[UNRESTRICTED_ENV] = "1"
+            res = bash.execute("python probe.py")
+            if res["exit_code"] != 0 or "must-not-leak" in res["stdout"]:
+                print(f"  ❌ unrestricted mode leaked a secret env var: {res}")
+                ok = False
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    if ok:
+        print("  ✅ execute_bash: allowlist, operators, inline code, path escape, and env-secret scrub verified")
+    return ok
+
+
 def test_direction_selftest():
     """direction.py ships its own selftest (device ids defined, ground budget, English domains, design-md picks); it must run in CI."""
     print("\n🧪 Validating craft direction generator selftest...")
@@ -2078,6 +2118,7 @@ def main():
         test_motion_cinecode_greenfield_and_verify(),
         test_repo_parity_and_gates(),
         test_eval_runner(),
+        test_bash_tool_restricted(),
         test_direction_selftest(),
         test_install_drift(),
     ]

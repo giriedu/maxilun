@@ -118,7 +118,7 @@ class ToolRegistry:
                 "type": "function",
                 "function": {
                     "name": "execute_bash",
-                    "description": "Execute a terminal shell command.",
+                    "description": "Run ONE allowlisted program inside the workspace (git, python, pytest, node, npm, grep, ls, cat, ...). No pipes, &&, ;, redirects, or substitution; no python -c or node -e; paths must stay inside the workspace.",
                     "parameters": {
                         "type": "object",
                         "properties": {
