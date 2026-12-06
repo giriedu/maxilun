@@ -1991,6 +1991,11 @@ def test_install_drift():
     """Warn (never fail) when installed copies across user hosts differ from this checkout."""
     print("\n🧪 Checking installed copies across hosts against this checkout...")
     import filecmp
+    def _same_bytes_ignoring_eol(a, b):
+        # A Windows checkout may hold CRLF while installers write LF; content equality is what matters.
+        if filecmp.cmp(a, b, shallow=False):
+            return True
+        return a.read_bytes().replace(b"\r\n", b"\n") == b.read_bytes().replace(b"\r\n", b"\n")
     home = Path.home()
     hosts = [
         ("~/.claude", home / ".claude" / "skills", home / ".claude" / "agents"),
@@ -2015,7 +2020,7 @@ def test_install_drift():
                 dst = dst_root / src.relative_to(src_root)
                 if src_root == SKILLS_DIR and not (dst_root / src.relative_to(src_root).parts[0]).is_dir():
                     continue
-                if not dst.is_file() or not filecmp.cmp(src, dst, shallow=False):
+                if not dst.is_file() or not _same_bytes_ignoring_eol(src, dst):
                     stale.append(str(src.relative_to(REPO_ROOT)))
         if stale:
             stale_by_host.append(f"{label} ({len(stale)} files; e.g. {stale[0]})")
