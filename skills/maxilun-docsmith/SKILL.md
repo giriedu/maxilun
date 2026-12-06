@@ -32,6 +32,7 @@ metadata:
     - references/llms-txt-spec.md
     - references/business-reporting.md
     - references/slide-deck-pipeline.md
+    - references/pdf-production-pipeline.md
 ---
 
 # Maxilun Docsmith: Technical Specifications, Business Reports & API Contracts
@@ -63,7 +64,7 @@ Explicit user instructions and project rule files take precedence; no section of
 
 - **Purity**: Reject promotional marketing fluff in technical specifications and engineering reports. Source every metric, parameter name, and command from repository truth (`[CONFIRMED]`) or tag `[UNCERTAIN: reason]`.
 - **Surface Proportionality**: Do not force UI matrices onto headless services or CLI tools. Bind UI matrices and `../maxilun-craft/references/design-md/index.md` tokens only when documenting visual interfaces.
-- **Reference Catalog**: Read `references/index.md` before composing: `references/prd-rfc-specs.md`, `references/openapi-contracts.md`, `references/runbooks-adr.md`, `references/llms-txt-spec.md`, `references/business-reporting.md`, or `references/slide-deck-pipeline.md` (slide decks and PPTX export, including CJK content).
+- **Reference Catalog**: Read `references/index.md` before composing: `references/prd-rfc-specs.md`, `references/openapi-contracts.md`, `references/runbooks-adr.md`, `references/llms-txt-spec.md`, `references/business-reporting.md`, `references/slide-deck-pipeline.md` (slide decks and PPTX export, including CJK content), or `references/pdf-production-pipeline.md` (visual-verified PDF generation and extraction).
 
 ## 2. Disambiguation: `maxilun-docsmith` vs `maxilun-scaffold`
 

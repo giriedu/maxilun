@@ -25,6 +25,7 @@ metadata:
     - references/zero-downtime-migrations.md
     - references/query-optimization-explain.md
     - references/multi-tenant-isolation-rls.md
+    - references/convex-reactive-patterns.md
 ---
 
 # Maxilun Data: Database & Data Layer Engineering
@@ -98,7 +99,7 @@ ALTER TABLE orders VALIDATE CONSTRAINT orders_customer_fk;
 
 - **Eliminate unbounded `N+1` loops**: Do not apply an arbitrary query-count limit (such as a rigid cap of 10 queries). Remove every pattern where the number of queries grows with the length of the result list (`O(N)`). Replace queries inside a loop with an explicit `JOIN`, a batch load `WHERE parent_id = ANY($1)` (`include`/`with`/DataLoader), or a single CTE aggregation. Select specific columns instead of `SELECT *` on wide tables or large `JSONB` columns.
 - **Transaction boundaries & bulk mutations**: Keep transactions as short as possible. Never call third-party HTTP, send email, or run slow work inside an open transaction. Set an explicit `statement_timeout`, use `SELECT ... FOR UPDATE` or *optimistic locking* (`WHERE version = $v`) for concurrent mutations, and use multi-row `VALUES`, `UNNEST`, or `COPY` for bulk writes.
-- **Connection pooling**: Size the pool (`PgBouncer`, a serverless HTTP/WS driver, or an application pool) from the real `max_connections` capacity, the number of application replicas, and the database CPU cores, while reserving connection quota for admin and migrations.
+- **Connection pooling & reactive backends**: Size the pool (`PgBouncer`, a serverless HTTP/WS driver, or an application pool) from the real `max_connections` capacity, the number of application replicas, and the database CPU cores, while reserving connection quota for admin and migrations. For reactive document-relational backends such as Convex (query/mutation/action boundaries, index-first reads, per-function authz), follow `references/convex-reactive-patterns.md`.
 
 ## 4. Indexing Strategy & EXPLAIN Evidence
 

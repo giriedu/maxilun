@@ -68,6 +68,7 @@ metadata:
     - references/domain-briefs/index.md
     - references/showcase-registers.md
     - references/reference-analysis.md
+    - references/tactile-micro-craft.md
 ---
 
 # Maxilun Craft: Interfaces Decided, Not Averaged
@@ -125,7 +126,7 @@ In Repair, read the request before planning. An explicit "redesign" or "rombak U
 | Repair or review of an existing screen | `references/tells.md`, `references/ux-audit-matrix.md`, `references/design-review-loop.md` | `references/measured-design-gates.md` |
 | Logo, brand identity | `references/logo-design-workflow.md`, `references/brand-logo-guidelines.md` | `references/feature-illustration.md` |
 | Tokens from an existing site | `references/design-extraction.md`, `references/tokens.md` | `references/hue-brand-tokens.md` |
-| Last-five-percent polish | `references/interface-polish-details.md`, `references/interface-engineering.md` | `references/tactile-interface-craft.md` |
+| Last-five-percent polish, collapsible rail, zero-jump scrollbar, morphing menu, grainy cover, dither reveal, or codebase design-system page | `references/tactile-micro-craft.md`, `references/interface-polish-details.md` | `references/interface-engineering.md`, `references/tactile-interface-craft.md` |
 | The user supplied reference images or links (Figma, Behance, Dribbble, screenshots) | `references/reference-analysis.md` (build the Reference Sheet first), `references/showcase-registers.md` | `references/visual-devices.md`, `references/design-extraction.md` |
 | Rich, image-led, staged or dark-glass surface (product hero, brand site, gaming or media console, crypto, editor, dashboard as product) | `references/showcase-registers.md`, `references/visual-devices.md` (showcase devices), `references/tokens.md` (depth and glass tokens) | `references/motion.md` (showcase posture) |
 

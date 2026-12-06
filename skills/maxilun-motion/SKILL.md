@@ -44,6 +44,8 @@ metadata:
     - references/text-animation-catalog.md
     - references/motion-direction-audit.md
     - references/svg-typography-view-transitions.md
+    - references/react-view-transitions.md
+    - references/isometric-svg-motion.md
 ---
 
 # Maxilun Motion: Interactive Motion, 3D Scenes & Frame Choreography
@@ -110,7 +112,8 @@ Implementation detail lives in `references/motion-components.md`. The scaffolds 
 |---|---|---|
 | **Motion Primitives** | `Reveal`, `Cascade`, `Spring` (`scripts/spring_linear.py` CSS `linear()`), `Trace`, `Morph`, `Drag` | CSS (`animation-timeline: view()`, `@property`) / WAAPI / Observer / Canvas; compositor-only (`references/animation-craft.md`, `references/svg-typography-view-transitions.md`) |
 | **Component & Agent Transitions** | Swaps, counters, `grid-template-rows` sizing, `role="status"` agent progress indicators | Follow `references/css-transition-recipes.md`, `references/ui-motion-recipes.md`, and `references/agent-state-indicators.md` |
-| **Interactive Orchestration** | GSAP ScrollTrigger (`ctx.revert()`), `motion/react` (`LazyMotion` + `m.*`), React Spring, Rive, Lottie, View Transitions API (`references/interactive-choreography-playbook.md`) | Dynamic `domAnimation`/`domMax` split, `startTransition` view-transition names, reduced-motion fallback required |
+| **Interactive Orchestration & View Transitions** | GSAP ScrollTrigger (`ctx.revert()`), `motion/react` (`LazyMotion` + `m.*`), React Spring, Rive, Lottie, native React `<ViewTransition>` (`references/interactive-choreography-playbook.md`, `references/react-view-transitions.md`) | Dynamic `domAnimation`/`domMax` split, hierarchical vs lateral `addTransitionType`, reduced-motion fallback required |
+| **Isometric 3D-to-2D SVG Motion** | Per-frame 3D pose projection into SVG paths, ballistic arcs, 3D exit-plane clipping, velocity-scaled motion echo (`references/isometric-svg-motion.md`) | Single rAF loop, `IntersectionObserver` offscreen pause, static hero keyframe under reduced motion |
 | **Text Kinetics & SVG** | `MaskReveal`, `Elastic`, `Scramble`, `Typewriter`, `HighlightSweep`, `CounterOdometer` (`tabular-nums`), variable-font axes, SVG `feDisplacementMap` | DOM with full `aria-label` on parent and `aria-hidden="true"` on split fragments (`references/svg-typography-view-transitions.md`) |
 | **Web3D Engines & Shaders** | Three.js, R3F, GLSL `ShaderMaterial`, `InstancedMesh`, `CatmullRomCurve3` rails, `@react-three/postprocessing`, Babylon.js, Blender headless (`references/shaders-postprocessing-rails.md`, `references/blender-headless-pipeline.md`) | WebGL/WebGPU; draw calls $\le 100$ ($\le 50$ mobile), postprocessing $\le 2$ passes, ORM packed textures, deep GPU disposal |
 | **2D Camera & 3D Scene** | `Portal Iris Wipe`, `Rack Focus`, `Parallax Planes`, `Light Sweep`, plus multi-zone 3D environments, lighting, and interactive cameras | CSS / SVG Filter / Three.js / React Three Fiber (`references/3d-scenes.md`) |

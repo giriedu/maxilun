@@ -36,6 +36,7 @@ metadata:
     - references/motion-graphics-remotion.md
     - references/component-registry-workflow.md
     - references/generative-media-direction.md
+    - references/editorial-tutorial-edits.md
 ---
 
 # Maxilun CineCode: Remotion Video Composition & Motion Graphics
@@ -75,7 +76,7 @@ Apply `references/remotion-workflow.md` and `references/video-production-pipelin
 1. **Composition Registration**: Register `<Composition>` with `width`, `height`, `fps`, and `durationInFrames` (or `calculateMetadata()` for dynamic durations).
 2. **Scene Arrangement**: Structure scenes using `<Sequence>`, `<Series>`, or `<TransitionSeries>`. Drive continuous property transitions through `interpolate()`, `spring()`, and `Easing`.
 3. **Layer Hierarchy**: Organize backgrounds, product footage (`<OffthreadVideo>`, `<Img>`), kinetic text, and HUD overlays into distinct z-index layers.
-4. **Registry & Generative Routing**: Adopt copy-in component registries via `references/component-registry-workflow.md` (setup, storyboard, upgrades, licences). Route AI-generated images/clips via `references/generative-media-direction.md`; exact text, logos, UI, and data stay as Remotion layers.
+4. **Registry, Generative & Editorial/Tutorial Routing**: Adopt copy-in component registries via `references/component-registry-workflow.md` (setup, storyboard, upgrades, licences). Route AI-generated images/clips via `references/generative-media-direction.md`; exact text, logos, UI, and data stay as Remotion layers. For presenter archival films or screen-capture technical tutorials, follow `references/editorial-tutorial-edits.md`.
 
 ## 3. Soundtrack, Audio Ducking & Kinetic Typography Synchronization
 
