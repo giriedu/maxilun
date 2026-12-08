@@ -42,7 +42,7 @@ opened? A dashboard nobody acts on is a poster.
 - Page title is the scope. Add a period control next to it only when the
   data has two or more periods to choose between; with one period, state it
   in the title or subtitle and omit the control (no dead controls).
-- Filters live in one row above the content they filter.
+- Filters live in **one aligned inline row** (`height <= 48px`, `items-center`, no heavy outer card wrapper, zero orphaned label voids) directly above the content they filter. Never duplicate the same filter dimension across two controls (e.g., segmented pills plus a `<select>` for the same field), and never insert a numbered `01/02/03/04` section jump-bar card or scroll-percentage badge above dashboard metrics.
 - Sample data is allowed when labelled as sample (`contoh`); never invent
   policies, prices, legal facts, testimonials or metrics shown as real.
 

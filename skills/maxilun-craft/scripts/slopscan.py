@@ -535,7 +535,7 @@ def scan_file(path, register="utility", require_motion=False, require_scroll=Fal
                 "use crisp institutional sans-serif (IBM Plex Sans, Public Sans, Libre Franklin, Figtree, Hanken Grotesk, Plus Jakarta Sans) + tabular-nums; reserve serifs for editorial/publication products",
                 m_serif_dash.group(0)[:80])
 
-        # Monospace abused on body paragraphs / prose descriptions (wireframe AI cliché)
+        # Monospace abused on body paragraphs, subtitles, or editorial/step tags (AI archive cliché)
         m_mono_prose = re.search(
             r"<p\b[^>]*\bfont-mono\b[^>]*>([^<]{24,})</p>|"
             r"<(?:div|span|small|figcaption)\b[^>]*\bfont-mono\b[^>]*>([A-Za-z][^<>{}\n]{35,})</(?:div|span|small|figcaption)>",
@@ -547,6 +547,18 @@ def scan_file(path, register="utility", require_motion=False, require_scroll=Fal
                 "monospace font applied to prose paragraph or subtitle (reads like raw AI wireframe)",
                 "use the UI sans-serif family for paragraphs/subtitles; reserve monospace strictly for IDs, code, or tabular numeric tokens",
                 m_mono_prose.group(0).splitlines()[0][:80])
+
+        m_mono_tag = re.search(
+            r"<(?:span|div|p|small|a|button|label)\b[^>]*\bfont-mono\b[^>]*>[^<]{0,60}"
+            r"(?:Tahap\s*0?\d|Step\s*0?\d|Indeks\s+\w+|Atlas\s+\w+|0[1-4]\s+[A-Za-z]{3,}|[A-Z]{3,}\s*[·•/]\s*[A-Z]{3,})",
+            text, re.I,
+        )
+        if m_mono_tag:
+            ln = text[:m_mono_tag.start()].count("\n") + 1
+            add("mono-tag-cliche", W, ln,
+                "monospace numbered eyebrow or archive tag cliché (e.g. 'Tahap 01', '01 Ringkasan', 'Indeks Dasbor')",
+                "use clean UI sans-serif for navigation, section labels, and status pills; keep monospace strictly for raw IDs, code, or tabular figures",
+                m_mono_tag.group(0).splitlines()[0][:80])
 
         # Crowded horizontal topbar (>= 7 interactive controls in one top header/nav row)
         for m_hdr in re.finditer(r"<(?:header|nav)\b([^>]*)>([\s\S]{0,2800}?)</(?:header|nav)>", text, re.I):
@@ -561,7 +573,8 @@ def scan_file(path, register="utility", require_motion=False, require_scroll=Fal
                     "apps with >= 5 navigation routes + account/utility controls must use a collapsible left sidebar rail",
                     m_hdr.group(0).splitlines()[0][:80])
 
-        # Brutalist grid-paper + pure black #111 wireframe cliché on operational/public apps
+        # Grid-paper background & brutalist wireframe cliché on operational/public apps
+        is_login_view = bool(re.search(r"\b(?:masuk|login|sign\s*in|kata\s*sandi|password|portal\s*masuk)\b", text, re.I))
         has_grid_paper = bool(re.search(
             r"linear-gradient\([^)]*1px,\s*transparent\s+1px\)|background-size\s*:\s*(?:16|20|24|28|32|40)px\s+(?:16|20|24|28|32|40)px",
             text, re.I,
@@ -575,9 +588,13 @@ def scan_file(path, register="utility", require_motion=False, require_scroll=Fal
                 "grid-paper background + stark black CTA on operational/public app (AI brutalist wireframe cliché)",
                 "use a cohesive institutional accent colour, soft two-layer neutral surface elevation, and crisp sans-serif hierarchy",
                 "grid-paper + bg-black CTA")
+        if (is_dashboard_view or is_login_view) and has_grid_paper:
+            add("grid-paper-cliche", E, 1,
+                "decorative graph-paper grid lines behind operational dashboard or login panel (AI paper-archive cliché)",
+                "use a crisp neutral software canvas (#F6F7F9 / white sheet) with clean typographic hierarchy instead of grid-paper textures",
+                "graph-paper linear-gradient / background-size grid")
 
         # Filter bar bloated inside a padded rounded card on dashboards (token-agnostic, order-agnostic)
-        is_login_view = bool(re.search(r"\b(?:masuk|login|sign\s*in|kata\s*sandi|password|portal\s*masuk)\b", text, re.I))
         if is_dashboard_view:
             for m_fcard in re.finditer(r"<(?:div|section|form)\b([^>]*)>([\s\S]{0,1400}?)</(?:div|section|form)>", text, re.I):
                 f_attrs, f_body = m_fcard.group(1), m_fcard.group(2)
@@ -593,6 +610,51 @@ def scan_file(path, register="utility", require_motion=False, require_scroll=Fal
                         "tear down the filter card wrapper into a compact single-row inline toolbar so primary charts/tables sit above the 720px fold",
                         m_fcard.group(0).splitlines()[0][:80])
                     break
+
+        # Nested bordered rounded cards inside a bordered rounded card (box-soup cliché)
+        for m_outer in re.finditer(r"<(?:section|div|article)\b([^>]*)>", text, re.I):
+            o_attrs = m_outer.group(1)
+            o_rounded = bool(re.search(r"\brounded-(?:xl|2xl|3xl)\b", o_attrs, re.I))
+            o_border = bool(re.search(r"\bborder(?:\b|-(?:gray|slate|zinc|neutral|stone|\[))|\bring-1\b", o_attrs, re.I))
+            o_surface = bool(re.search(r"\b(?:bg-white|bg-card|bg-surface|bg-paper|bg-\[var\(|surface-card)\b", o_attrs, re.I))
+            if not (o_rounded and o_border and o_surface):
+                continue
+            window = text[m_outer.end():m_outer.end() + 2000]
+            stop_m = re.search(r"</(?:section|main)>", window, re.I)
+            if stop_m:
+                window = window[:stop_m.start()]
+            inner_cards = 0
+            for m_in in re.finditer(r"<(?:div|article|li|button)\b([^>]*)>", window, re.I):
+                i_attrs = m_in.group(1)
+                if (
+                    re.search(r"\brounded-(?:lg|xl|2xl)\b", i_attrs, re.I)
+                    and re.search(r"\bborder(?:\b|-(?:gray|slate|zinc|neutral|stone|\[))", i_attrs, re.I)
+                    and re.search(r"\b(?:p-(?:3|4|5|6)|py-(?:3|4|5)|px-(?:4|5|6))\b", i_attrs, re.I)
+                ):
+                    inner_cards += 1
+            has_map_loop = bool(re.search(r"\.map\s*\(", window))
+            if (inner_cards >= 2 or (has_map_loop and inner_cards >= 1)) and not any(f["rule"] == "nested-cards" for f in findings):
+                ln = text[:m_outer.start()].count("\n") + 1
+                add("nested-cards", E, ln,
+                    "bordered rounded cards nested inside an outer bordered rounded card (box-soup AI layout)",
+                    "flatten to one elevated container with hairline divide-y rows and zero double borders",
+                    m_outer.group(0)[:80])
+                break
+
+        # Fake scroll gimmick chrome (Back-to-top floating pills, scroll-% badges, numbered dashboard index bars, login step timelines)
+        if is_dashboard_view or is_login_view:
+            m_gimmick = (
+                re.search(r"fixed\b[^\"'>]*bottom-[^\"'>]*>[\s\S]{0,180}(?:Ke atas|Back to top|Scroll to top)", text, re.I)
+                or re.search(r"(?:scrollPercent|scrollPct|scrollProgress)[\s\S]{0,60}%", text, re.I)
+                or (is_dashboard_view and re.search(r"Indeks Dasbor|01\s+\w+[\s\S]{0,220}02\s+\w+[\s\S]{0,220}03\s+\w+", text, re.I))
+                or (is_login_view and re.search(r"Tahap\s*0?1[\s\S]{0,600}Tahap\s*0?2|Step\s*0?1[\s\S]{0,600}Step\s*0?2", text, re.I))
+            )
+            if m_gimmick:
+                ln = text[:m_gimmick.start()].count("\n") + 1
+                add("scroll-gimmick-chrome", E, ln,
+                    "fake scroll gimmick chrome (floating 'Ke atas' pill, scroll % badge, numbered dashboard jump-bar, or marketing 01/02/03 timeline on login)",
+                    "keep scroll choreography invisible and organic: subtle 2px top progress hairline, sticky table header shadow on scroll, and clean whileInView row/section reveals without extra widgets",
+                    m_gimmick.group(0).splitlines()[0][:80])
 
         # 50/50 split login cliché with 3 static stat numbers on a solid wall (grid or flex agnostic)
         has_split_shell = bool(re.search(

@@ -213,7 +213,7 @@ def with_playwright(
                     print(f"{spng}  (squint {w}px: blur 6px + grey)")
 
             svg_metrics = {"clashes": 0, "clipped": 0}
-            dom_metrics = {"header_clashes": 0, "text_overflow_clip": 0, "sticky_occlusion": 0, "glued_text_siblings": 0}
+            dom_metrics = {"header_clashes": 0, "text_overflow_clip": 0, "sticky_occlusion": 0, "glued_text_siblings": 0, "fold_toolbar_bloat": 0}
             if is_svg:
                 svg_metrics = page.evaluate("""() => {
                     const svg = document.querySelector('svg');
@@ -309,7 +309,24 @@ def with_playwright(
                             }
                         }
                     }
-                    return {header_clashes, text_overflow_clip, sticky_occlusion, glued_text_siblings};
+                    // 5. Bloated multi-row dashboard filter toolbar (>115px tall on desktop >=1024px) pushing data off the 720px fold
+                    let fold_toolbar_bloat = 0;
+                    if (scopeRoot && window.innerWidth >= 1024) {
+                        const candidates = [...scopeRoot.querySelectorAll('div, section, form')].filter(el => {
+                            if (!isVis(el)) return false;
+                            if (el.querySelector('input[type="password"], textarea')) return false;
+                            const selects = el.querySelectorAll('select');
+                            const inputs = el.querySelectorAll('input:not([type="hidden"])');
+                            if (selects.length < 2 && !(selects.length >= 1 && inputs.length >= 1)) return false;
+                            if (el.querySelector('table, canvas, h1')) return false;
+                            const r = el.getBoundingClientRect();
+                            return r.top < 460 && r.height > 115 && r.height < 360;
+                        });
+                        // Keep innermost bloated filter wrapper(s) so nested divs don't double-count
+                        const leafBloated = candidates.filter(el => !candidates.some(other => other !== el && el.contains(other)));
+                        fold_toolbar_bloat = leafBloated.length;
+                    }
+                    return {header_clashes, text_overflow_clip, sticky_occlusion, glued_text_siblings, fold_toolbar_bloat};
                 }""")
 
             if idx == len(widths) - 1:
@@ -357,6 +374,7 @@ def with_playwright(
                 and dom_metrics["text_overflow_clip"] == 0
                 and dom_metrics["sticky_occlusion"] == 0
                 and dom_metrics["glued_text_siblings"] == 0
+                and dom_metrics["fold_toolbar_bloat"] == 0
             )
             results.append({
                 "w": w,
@@ -373,6 +391,7 @@ def with_playwright(
                 "text_overflow_clip": dom_metrics["text_overflow_clip"],
                 "sticky_occlusion": dom_metrics["sticky_occlusion"],
                 "glued_text_siblings": dom_metrics["glued_text_siblings"],
+                "fold_toolbar_bloat": dom_metrics["fold_toolbar_bloat"],
                 "page_errors": len(vp_page_errors),
                 "console_errors": len(vp_console_errors),
                 "passed": passed,
@@ -386,7 +405,8 @@ def with_playwright(
                         f"  DOM_COLLISIONS(header_clashes={dom_metrics['header_clashes']},"
                         f" text_overflow_clip={dom_metrics['text_overflow_clip']},"
                         f" sticky_occlusion={dom_metrics['sticky_occlusion']},"
-                        f" glued_text_siblings={dom_metrics['glued_text_siblings']})"
+                        f" glued_text_siblings={dom_metrics['glued_text_siblings']},"
+                        f" fold_toolbar_bloat={dom_metrics['fold_toolbar_bloat']})"
                     )
                 print(f"{png}  ({w}x{h}){note}")
             page.close()

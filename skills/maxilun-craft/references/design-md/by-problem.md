@@ -3,7 +3,7 @@
 Pick references by the problem in your Brief (density, reading length, trust, imagery, surface), not by brand fame.
 The groups below are a shortlist by the problem each brief addresses: read the catalog line, then open at most two files.
 
-Gap: the corpus has no school, government, or Indonesian public-service systems. For those, use the domain's own documents (report cards, letters, forms, timetables) as the Origin and borrow only structure from here.
+For school, government, or Indonesian public-service software, draw surface craft, optical density, hairline discipline, and interaction polish from modern precision workspaces in this corpus (`dub.md`, `stripe.md`, `linear.app.md`, `mercury.md`, `ibm.md`, `tailscale.md`, `github.md`, `vercel.md`), and use the domain for authentic terminology, real workflow hierarchy, and institutional accent hue — never default to skeuomorphic warm-cream paper, graph-paper grids, or numbered `01/02/03` archive stamps.
 
 ## Problem finder
 

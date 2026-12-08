@@ -1859,7 +1859,7 @@ def test_slopscan_rules():
             failures.append("Plus Jakarta Sans should be permitted without default-font warning")
 
         render_src = (SKILLS_DIR / "maxilun-craft" / "scripts" / "render.py").read_text(encoding="utf-8")
-        for probe_key in ("header_clashes", "text_overflow_clip", "sticky_occlusion", "glued_text_siblings"):
+        for probe_key in ("header_clashes", "text_overflow_clip", "sticky_occlusion", "glued_text_siblings", "fold_toolbar_bloat"):
             if probe_key not in render_src:
                 failures.append(f"render.py missing DOM collision probe '{probe_key}'")
 
@@ -1963,6 +1963,37 @@ def test_slopscan_rules():
         ws_rules = {f["rule"] for f in json.loads(res_ws.stdout)["findings"]}
         if res_ws.returncode != 0 or "missing-scroll-motion" in ws_rules:
             failures.append(f"slopscan --require-scroll should pass when useScroll + whileInView are present (rc={res_ws.returncode}, rules={sorted(ws_rules)})")
+
+        # Verify L-017: nested-cards, scroll-gimmick-chrome, grid-paper-cliche (ERRORs) and mono-tag-cliche (WARN)
+        gimmick_file = Path(tmpd2) / "gimmick-archive.tsx"
+        gimmick_file.write_text(
+            "// :root { --bg: #f8f7f3; }\n"
+            "export function ArchiveSlop() {\n"
+            "  const scrollPercent = 51;\n"
+            "  return (\n"
+            "    <main style={{ backgroundImage: 'linear-gradient(to right, #eee 1px, transparent 1px)', backgroundSize: '24px 24px' }}>\n"
+            "      <header><span>{scrollPercent}%</span></header>\n"
+            "      <h1>Dasbor Dana</h1>\n"
+            "      <span className='font-mono'>Indeks Dasbor</span>\n"
+            "      <section className='rounded-2xl border bg-white p-6'>\n"
+            "        <div className='rounded-xl border p-4'>Blimbing</div>\n"
+            "        <div className='rounded-xl border p-4'>Klojen</div>\n"
+            "      </section>\n"
+            "      <button className='fixed bottom-4 right-4'>Ke atas</button>\n"
+            "    </main>\n"
+            "  );\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        res_gm = run_py(SKILLS_DIR / "maxilun-craft" / "scripts" / "slopscan.py", [str(gimmick_file), "--json"])
+        gm_map = {f["rule"]: f["level"] for f in json.loads(res_gm.stdout)["findings"]}
+        if res_gm.returncode != 1:
+            failures.append(f"L-017 archive/gimmick fixture must fail with exit code 1 (got {res_gm.returncode})")
+        for err_rule in ("nested-cards", "scroll-gimmick-chrome", "grid-paper-cliche"):
+            if gm_map.get(err_rule) != "error":
+                failures.append(f"L-017 {err_rule} must be ERROR on gimmick-archive.tsx (got {gm_map})")
+        if "mono-tag-cliche" not in gm_map:
+            failures.append(f"L-017 mono-tag-cliche not flagged on gimmick-archive.tsx (got {gm_map})")
 
     from harness.router import MaxilunRouter
     r_ui_motion = MaxilunRouter().route("maxilun audit UI UX nya dan redesign total agar UI UX jadi lebih hidup gunakan micro interaction dan motion")
