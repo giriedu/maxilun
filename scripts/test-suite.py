@@ -1859,7 +1859,7 @@ def test_slopscan_rules():
             failures.append("Plus Jakarta Sans should be permitted without default-font warning")
 
         render_src = (SKILLS_DIR / "maxilun-craft" / "scripts" / "render.py").read_text(encoding="utf-8")
-        for probe_key in ("header_clashes", "text_overflow_clip", "sticky_occlusion"):
+        for probe_key in ("header_clashes", "text_overflow_clip", "sticky_occlusion", "glued_text_siblings"):
             if probe_key not in render_src:
                 failures.append(f"render.py missing DOM collision probe '{probe_key}'")
 
@@ -1893,10 +1893,89 @@ def test_slopscan_rules():
             if req_rule not in weak_rules:
                 failures.append(f"{req_rule} not reported on weak-motion.tsx (got {sorted(weak_rules)})")
 
+        # Verify L-016: token-backed filter card & flex login split are ERRORs; --require-scroll enforces real scroll primitives
+        token_bloat = Path(tmpd2) / "token-bloat.tsx"
+        token_bloat.write_text(
+            "// :root { --surface: #fff; }\n"
+            "export function TokenDash() {\n"
+            "  return (\n"
+            "    <main>\n"
+            "      <h1>Dasbor Anggaran</h1>\n"
+            "      <div className='rounded-2xl p-4 bg-card shadow-sm'>\n"
+            "        <select><option>Blimbing</option></select>\n"
+            "        <select><option>SDN</option></select>\n"
+            "      </div>\n"
+            "      <section className='flex lg:flex-row'>\n"
+            "        <div className='lg:w-1/2'>\n"
+            "          <div className='flex gap-6'>\n"
+            "            <div className='text-3xl'>239</div>\n"
+            "            <div className='text-3xl'>5</div>\n"
+            "            <div className='text-3xl'>22</div>\n"
+            "          </div>\n"
+            "        </div>\n"
+            "        <form><label>Kata sandi</label><input type='password' /><button>Masuk</button></form>\n"
+            "      </section>\n"
+            "    </main>\n"
+            "  );\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        res_tb = run_py(SKILLS_DIR / "maxilun-craft" / "scripts" / "slopscan.py", [str(token_bloat), "--json"])
+        tb_findings = {f["rule"]: f["level"] for f in json.loads(res_tb.stdout)["findings"]}
+        if res_tb.returncode != 1 or tb_findings.get("filter-card-bloat") != "error" or tb_findings.get("login-split-stat-cliche") != "error":
+            failures.append(f"L-016 token-backed filter-card-bloat / flex login-split-stat-cliche must be ERRORs (rc={res_tb.returncode}, got {tb_findings})")
+
+        no_scroll_file = Path(tmpd2) / "no-scroll.tsx"
+        no_scroll_file.write_text(
+            "// :root { --bg: #fafaf9; }\n"
+            "export function DashNoScroll() {\n"
+            "  return (\n"
+            "    <main className='motion-reduce:transition-none'>\n"
+            "      <div initial={{ opacity: 0 }} layoutId='tab' className='active:scale-[0.98]'>\n"
+            "        <button className='focus-visible:ring-2' onClick={() => {}}>Filter</button>\n"
+            "      </div>\n"
+            "    </main>\n"
+            "  );\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        res_ns = run_py(SKILLS_DIR / "maxilun-craft" / "scripts" / "slopscan.py", [str(no_scroll_file), "--require-motion", "--require-scroll", "--json"])
+        ns_rules = {f["rule"] for f in json.loads(res_ns.stdout)["findings"]}
+        if res_ns.returncode != 1 or "missing-scroll-motion" not in ns_rules:
+            failures.append(f"slopscan --require-scroll must fail with missing-scroll-motion when no scroll primitive exists (rc={res_ns.returncode}, rules={sorted(ns_rules)})")
+
+        with_scroll_file = Path(tmpd2) / "with-scroll.tsx"
+        with_scroll_file.write_text(
+            "// :root { --bg: #fafaf9; }\n"
+            "export function DashWithScroll() {\n"
+            "  const { scrollYProgress } = useScroll();\n"
+            "  return (\n"
+            "    <main className='motion-reduce:transition-none'>\n"
+            "      <section whileInView={{ opacity: 1, y: 0 }} layoutId='active-nav' className='active:scale-[0.98]'>\n"
+            "        <button className='focus-visible:ring-2' onClick={() => {}}>Ekspor</button>\n"
+            "      </section>\n"
+            "    </main>\n"
+            "  );\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        res_ws = run_py(SKILLS_DIR / "maxilun-craft" / "scripts" / "slopscan.py", [str(with_scroll_file), "--require-motion", "--require-scroll", "--json"])
+        ws_rules = {f["rule"] for f in json.loads(res_ws.stdout)["findings"]}
+        if res_ws.returncode != 0 or "missing-scroll-motion" in ws_rules:
+            failures.append(f"slopscan --require-scroll should pass when useScroll + whileInView are present (rc={res_ws.returncode}, rules={sorted(ws_rules)})")
+
     from harness.router import MaxilunRouter
     r_ui_motion = MaxilunRouter().route("maxilun audit UI UX nya dan redesign total agar UI UX jadi lebih hidup gunakan micro interaction dan motion")
     if r_ui_motion.primary_owner != "maxilun-craft" or "maxilun-motion" not in r_ui_motion.companions:
         failures.append(f"router failed to pair maxilun-craft + maxilun-motion on motion redesign request: {r_ui_motion.primary_owner} / {r_ui_motion.companions}")
+    r_ui_scroll = MaxilunRouter().route("maxilun redesign UI UX nya saya ingin ada motion interactivenya dan animasi scroll yang bagus")
+    if (
+        r_ui_scroll.primary_owner != "maxilun-craft"
+        or "maxilun-motion" not in r_ui_scroll.companions
+        or "--require-scroll" not in r_ui_scroll.pre_flight
+        or "SYS-004" not in r_ui_scroll.pre_flight
+    ):
+        failures.append(f"router failed L-016 scroll redesign routing/pre_flight: {r_ui_scroll.primary_owner} / {r_ui_scroll.companions} / {r_ui_scroll.pre_flight}")
 
     bare_py_rx = re.compile(r"`python3?\s+(?:\.\./[\w-]+/)?scripts/[^`]+`")
     for sm in sorted(SKILLS_DIR.glob("*/SKILL.md")):

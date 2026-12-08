@@ -5,8 +5,10 @@ Usage:
   slopscan.py <file-or-dir> [more paths]   scan UI source files
   slopscan.py <path> --json                machine-readable output
   slopscan.py <path> --strict              warnings also fail (exit 1)
-  slopscan.py <path> --require-motion      user asked for motion/micro-interactions: missing
-                                           tactile motion becomes an error (exit 1)
+  slopscan.py <path> --require-motion      user asked for motion/micro-interactions: requires
+                                           >=2 motion layers (entrance/stateful + tactile) (exit 1)
+  slopscan.py <path> --require-scroll      user asked for scroll animations: missing scroll-driven
+                                           or viewport-reveal motion becomes an error (exit 1)
   slopscan.py <path> --register showcase   staged/rich register: gradient, glow, glass, blobs,
                                            800-900 weight, oversize type become notes; adds
                                            discipline checks (default register: utility)
@@ -367,7 +369,7 @@ def _showcase_pass(text, lines, findings, add):
             "oversize display type", SHOWCASE_HINT)
 
 
-def scan_file(path, register="utility", require_motion=False):
+def scan_file(path, register="utility", require_motion=False, require_scroll=False):
     findings, stats = [], {}
     try:
         raw_text = open(path, encoding="utf-8", errors="ignore").read()
@@ -574,28 +576,41 @@ def scan_file(path, register="utility", require_motion=False):
                 "use a cohesive institutional accent colour, soft two-layer neutral surface elevation, and crisp sans-serif hierarchy",
                 "grid-paper + bg-black CTA")
 
-        # Filter bar bloated inside a giant padded white rounded card on dashboards
-        m_fcard = re.search(
-            r"<(?:div|section|form)\b[^>]*\bbg-white\b[^>]*\brounded-(?:xl|2xl)\b[^>]*\bp-(?:5|6|8)\b[^>]*>[\s\S]{0,1200}?"
-            r"(?:<select\b[\s\S]{0,600}?<select\b|<select\b[\s\S]{0,600}?<input\b)",
-            text, re.I,
-        )
-        if is_dashboard_view and m_fcard:
-            ln = text[:m_fcard.start()].count("\n") + 1
-            add("filter-card-bloat", W, ln,
-                "dashboard filter bar wrapped in a heavy padded white card pushes primary data below the fold",
-                "use a compact single-row inline filter toolbar without a separate card wrapper so primary charts/tables sit above the fold",
-                m_fcard.group(0).splitlines()[0][:80])
-
-        # 50/50 split login cliché with 3 static stat numbers on a solid wall
+        # Filter bar bloated inside a padded rounded card on dashboards (token-agnostic, order-agnostic)
         is_login_view = bool(re.search(r"\b(?:masuk|login|sign\s*in|kata\s*sandi|password|portal\s*masuk)\b", text, re.I))
-        if is_login_view and re.search(r"\b(?:lg:|md:)?grid-cols-2\b", text) and re.search(r"\bgrid-cols-3\b", text):
-            m_ls = re.search(r"\bgrid-cols-3\b", text)
+        if is_dashboard_view:
+            for m_fcard in re.finditer(r"<(?:div|section|form)\b([^>]*)>([\s\S]{0,1400}?)</(?:div|section|form)>", text, re.I):
+                f_attrs, f_body = m_fcard.group(1), m_fcard.group(2)
+                has_card_surface = bool(re.search(r"\b(?:bg-white|bg-card|bg-surface|bg-paper|bg-\[var\(|surface-card)\b", f_attrs, re.I))
+                has_card_radius = bool(re.search(r"\brounded-(?:xl|2xl|3xl)\b", f_attrs, re.I))
+                has_card_pad = bool(re.search(r"\b(?:p-(?:4|5|6|8)|py-(?:4|5|6)|px-(?:5|6|8)|shadow-(?:sm|md|lg))\b", f_attrs, re.I))
+                select_cnt = len(re.findall(r"<select\b", f_body, re.I))
+                input_cnt = len(re.findall(r"<input\b", f_body, re.I))
+                if has_card_surface and has_card_radius and has_card_pad and (select_cnt >= 2 or (select_cnt >= 1 and input_cnt >= 1)):
+                    ln = text[:m_fcard.start()].count("\n") + 1
+                    add("filter-card-bloat", E, ln,
+                        "dashboard filter bar wrapped in a heavy padded rounded card pushes primary data below the fold",
+                        "tear down the filter card wrapper into a compact single-row inline toolbar so primary charts/tables sit above the 720px fold",
+                        m_fcard.group(0).splitlines()[0][:80])
+                    break
+
+        # 50/50 split login cliché with 3 static stat numbers on a solid wall (grid or flex agnostic)
+        has_split_shell = bool(re.search(
+            r"\b(?:lg:|md:|xl:)?grid-cols-(?:2|\[[^\]]+fr[^\]]+\])\b|"
+            r"\b(?:lg:|md:)?col-span-(?:5|6|7)\b[\s\S]{0,1200}?\b(?:lg:|md:)?col-span-(?:5|6|7)\b|"
+            r"\b(?:lg:|md:)?flex-row\b[\s\S]{0,600}?\b(?:lg:|md:)?w-1/2\b",
+            text, re.I,
+        ))
+        has_three_stat_row = bool(re.search(r"\bgrid-cols-3\b", text)) or (
+            len(re.findall(r"class(?:Name)?=[\"'][^\"']*\btext-(?:2xl|3xl|4xl)\b[^\"']*[\"'][^>]*>\s*\d[\d.,]*\s*<", text)) >= 3
+        )
+        if is_login_view and has_split_shell and has_three_stat_row:
+            m_ls = re.search(r"\bgrid-cols-3\b|\btext-(?:2xl|3xl|4xl)\b", text)
             ln = text[:m_ls.start()].count("\n") + 1 if m_ls else 1
-            add("login-split-stat-cliche", W, ln,
+            add("login-split-stat-cliche", E, ln,
                 "generic 50/50 split login with 3 static stat counters on a solid wall (stock AI auth template)",
-                "use a focused single-canvas auth stage or replace the 3 static counters with a real domain artifact (interactive preview or spatial map)",
-                "grid-cols-2 + grid-cols-3 login split")
+                "replace the 50/50 solid wall + 3 stat numbers with a focused single-canvas auth stage or a live domain artifact (interactive map/preview)",
+                "split login + 3 static stat counters")
 
     # Multiline Symmetric 3-Card Triad (LAY-008)
     for m_tri in re.finditer(r"\b(?:md:|lg:)?grid-cols-3\b[\s\S]{0,800}", text, re.I):
@@ -619,7 +634,7 @@ def scan_file(path, register="utility", require_motion=False):
             add("generic-button", I, ln, "generic button label", "verb + object, e.g. 'Simpan data siswa'", m_btn.group(0)[:80])
 
     choreo_rx = re.compile(
-        r"@keyframes\s+\w+|staggerChildren|beforeChildren|\bAnimatePresence\b|\binitial\s*=\s*\{\{|\bwhileInView\s*=|\banimate-\[|gsap\.(?:from|fromTo|to|timeline)\s*\(",
+        r"@keyframes\s+\w+|staggerChildren|beforeChildren|\bAnimatePresence\b|\binitial\s*=\s*(?:\{\{|[\"'])|\bvariants\s*=\s*\{|\bwhileInView\s*=|\banimate-\[|gsap\.(?:from|fromTo|to|timeline)\s*\(",
         re.I,
     )
     stateful_rx = re.compile(
@@ -631,11 +646,17 @@ def scan_file(path, register="utility", require_motion=False):
         r"active:scale-|\bwhileTap\b|\bwhileHover\b|hover:-translate-y-|hover:translate-y-|translate3d\(|rotateX\(|radial-gradient\([^)]*circle at|dragConstraints",
         re.I,
     )
+    scroll_rx = re.compile(
+        r"\bwhileInView\s*=|\buseScroll\s*\(|\buseTransform\s*\(|\bScrollTrigger\b|\bIntersectionObserver\b|"
+        r"animation-timeline\s*:\s*(?:view|scroll)\(|scroll-timeline-name\s*:|view-timeline-name\s*:|data-scroll-reveal",
+        re.I,
+    )
     has_choreo = bool(choreo_rx.search(text))
     has_stateful = bool(stateful_rx.search(text))
     has_tactile_ctrl = bool(tactile_ctrl_rx.search(text))
+    has_scroll = bool(scroll_rx.search(text))
     motion_cats = int(has_choreo) + int(has_stateful) + int(has_tactile_ctrl)
-    has_tactile = has_choreo or has_stateful or has_tactile_ctrl
+    has_tactile = has_choreo or has_stateful or has_tactile_ctrl or has_scroll
     has_deep_motion = motion_cats >= 2 and (has_choreo or has_stateful)
 
     is_interactive_view = bool(re.search(r"<button|<a\s|<input|onClick", text)) and len(lines) >= (12 if require_motion else 45)
@@ -667,6 +688,7 @@ def scan_file(path, register="utility", require_motion=False):
     stats["motion_choreo"] = has_choreo
     stats["motion_stateful"] = has_stateful
     stats["motion_tactile_ctrl"] = has_tactile_ctrl
+    stats["motion_scroll"] = has_scroll
     stats["reduced"] = bool(re.search(r"@media\s*\([^)]*prefers-reduced-motion|motion-reduce:|motion-safe:|"
                                       r"useReducedMotion|reducedMotion", text))
     stats["interactive"] = bool(re.search(r"<button|<a\s|<input|onClick", text))
@@ -790,7 +812,8 @@ def main(argv):
         print("%.2f:1  %s" % (r, verdict))
         return 0 if r >= 4.5 else 1
 
-    as_json, strict, require_motion = "--json" in argv, "--strict" in argv, "--require-motion" in argv
+    as_json, strict = "--json" in argv, "--strict" in argv
+    require_motion, require_scroll = "--require-motion" in argv, "--require-scroll" in argv
     paths = [a for a in argv if not a.startswith("--")]
     if not paths:
         print(__doc__)
@@ -801,10 +824,10 @@ def main(argv):
         return 2
 
     findings, agg = [], {"motion": False, "tactile_motion": False, "motion_choreo": False,
-                         "motion_stateful": False, "motion_tactile_ctrl": False,
+                         "motion_stateful": False, "motion_tactile_ctrl": False, "motion_scroll": False,
                          "reduced": False, "interactive": False, "focus": False, "tokens": False}
     for f in files:
-        fs, st = scan_file(f, register, require_motion=require_motion)
+        fs, st = scan_file(f, register, require_motion=require_motion, require_scroll=require_scroll)
         findings += fs
         for k in agg:
             agg[k] = agg[k] or st.get(k, False)
@@ -821,6 +844,10 @@ def main(argv):
             project("missing-requested-motion", E,
                     "user requested motion/micro-interactions (--require-motion) but project lacks >=2 motion layers (entrance/stateful + tactile)",
                     "implement entrance/data reveal + stateful transitions (layoutId/useSpring/keyframes) + tactile feedback with prefers-reduced-motion")
+    if not all_svg and require_scroll and not agg["motion_scroll"]:
+        project("missing-scroll-motion", E,
+                "user requested scroll animations (--require-scroll) but no scroll-driven or viewport-reveal primitives were found",
+                "add scroll progress / sticky header morph (useScroll/useTransform or animation-timeline: scroll()) and viewport-triggered section/list reveals (whileInView / IntersectionObserver / ScrollTrigger) with prefers-reduced-motion")
     if not all_svg and agg["motion"] and not agg["reduced"] and not has_per_file_rm_warn:
         project("no-reduced-motion", W, "motion present but no reduced-motion handling",
                 "add the global prefers-reduced-motion guard")

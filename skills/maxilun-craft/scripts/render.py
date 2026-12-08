@@ -213,7 +213,7 @@ def with_playwright(
                     print(f"{spng}  (squint {w}px: blur 6px + grey)")
 
             svg_metrics = {"clashes": 0, "clipped": 0}
-            dom_metrics = {"header_clashes": 0, "text_overflow_clip": 0, "sticky_occlusion": 0}
+            dom_metrics = {"header_clashes": 0, "text_overflow_clip": 0, "sticky_occlusion": 0, "glued_text_siblings": 0}
             if is_svg:
                 svg_metrics = page.evaluate("""() => {
                     const svg = document.querySelector('svg');
@@ -289,7 +289,27 @@ def with_playwright(
                             }
                         }
                     }
-                    return {header_clashes, text_overflow_clip, sticky_occlusion};
+                    // 4. Heading + adjacent sibling badge/counter glued on the same row with < 4px gap
+                    let glued_text_siblings = 0;
+                    const scopeRoot = document.querySelector('main') || document.body;
+                    if (scopeRoot) {
+                        const headings = [...scopeRoot.querySelectorAll('h1, h2, h3, h4')].filter(isVis);
+                        for (const h of headings) {
+                            const sib = h.nextElementSibling;
+                            if (!sib || !isVis(sib)) continue;
+                            const ht = (h.innerText || h.textContent || '').trim();
+                            const st = (sib.innerText || sib.textContent || '').trim();
+                            if (ht.length < 3 || st.length < 2) continue;
+                            const a = h.getBoundingClientRect();
+                            const b = sib.getBoundingClientRect();
+                            const sameRow = Math.abs(a.top - b.top) < Math.max(a.height, b.height) * 0.7;
+                            const gapX = b.left - a.right;
+                            if (sameRow && b.left >= a.left && gapX < 4) {
+                                glued_text_siblings++;
+                            }
+                        }
+                    }
+                    return {header_clashes, text_overflow_clip, sticky_occlusion, glued_text_siblings};
                 }""")
 
             if idx == len(widths) - 1:
@@ -336,6 +356,7 @@ def with_playwright(
                 and dom_metrics["header_clashes"] == 0
                 and dom_metrics["text_overflow_clip"] == 0
                 and dom_metrics["sticky_occlusion"] == 0
+                and dom_metrics["glued_text_siblings"] == 0
             )
             results.append({
                 "w": w,
@@ -351,6 +372,7 @@ def with_playwright(
                 "header_clashes": dom_metrics["header_clashes"],
                 "text_overflow_clip": dom_metrics["text_overflow_clip"],
                 "sticky_occlusion": dom_metrics["sticky_occlusion"],
+                "glued_text_siblings": dom_metrics["glued_text_siblings"],
                 "page_errors": len(vp_page_errors),
                 "console_errors": len(vp_console_errors),
                 "passed": passed,
@@ -363,7 +385,8 @@ def with_playwright(
                     note += (
                         f"  DOM_COLLISIONS(header_clashes={dom_metrics['header_clashes']},"
                         f" text_overflow_clip={dom_metrics['text_overflow_clip']},"
-                        f" sticky_occlusion={dom_metrics['sticky_occlusion']})"
+                        f" sticky_occlusion={dom_metrics['sticky_occlusion']},"
+                        f" glued_text_siblings={dom_metrics['glued_text_siblings']})"
                     )
                 print(f"{png}  ({w}x{h}){note}")
             page.close()

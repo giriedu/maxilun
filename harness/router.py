@@ -169,12 +169,27 @@ class MaxilunRouter:
                 "tema baru", "desain ulang", "landing page", "buat ui", "bikin ui",
                 "buat halaman", "bikin halaman", "dashboard baru"
             ])
+            wants_motion = any(k in p for k in [
+                "3d", "three.js", "r3f", "webgl", "motion", "animasi",
+                "scrolltrigger", "gsap", "framer motion", "micro interaction",
+                "micro-interaction", "mikro interaksi", "lebih hidup",
+                "scroll", "interactive", "interaktif"
+            ])
+            wants_scroll = any(k in p for k in ["scroll", "animasi scroll", "scrolltrigger", "scroll reveal"])
             if is_ui_intent or any(k in p for k in ["next.js", "nextjs", "react", "app router", "rsc", "server action", "html", "css", "web"]):
                 companions.append("maxilun-frontend")
-            if any(k in p for k in ["3d", "three.js", "r3f", "webgl", "motion", "animasi", "scrolltrigger", "gsap", "framer motion", "micro interaction", "micro-interaction", "mikro interaksi", "lebih hidup"]):
+            if wants_motion:
                 companions.append("maxilun-motion")
             if is_ui_intent:
                 companions.append("maxilun-verify")
+                pre_flight += " Enforce Redesign != Reskin (SYS-004): change >=2 structural layout primitives per page (report BEFORE -> AFTER topology)."
+            if wants_motion:
+                gate_flags = "--require-motion --require-scroll" if wants_scroll else "--require-motion"
+                pre_flight += f" Gate with slopscan.py {gate_flags}"
+                if wants_scroll:
+                    pre_flight += " and load maxilun-motion/references/scroll-spines-and-transitions.md."
+                else:
+                    pre_flight += "."
 
         elif any(k in p for k in ["app router", "rsc", "server component", "server action", "next.js", "nextjs", "hydration", "flight"]):
             if any(k in p for k in ["halaman", "landing", "tampilan", "ui", "dashboard", "web", "desain"]):
