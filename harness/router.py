@@ -182,14 +182,16 @@ class MaxilunRouter:
                 companions.append("maxilun-motion")
             if is_ui_intent:
                 companions.append("maxilun-verify")
-                pre_flight += " Enforce Redesign != Reskin (SYS-004): change >=2 structural layout primitives per page (report BEFORE -> AFTER topology)."
+                pre_flight += " Enforce Redesign != Reskin (SYS-004): open references/creative-dashboard-archetypes.md, pick a sculpted archetype with >=2 distinct SVG visualizations and >=1 contrast anchor, and change >=2 structural layout primitives per page (report BEFORE -> AFTER topology)."
             if wants_motion:
-                gate_flags = "--require-motion --require-scroll" if wants_scroll else "--require-motion"
+                gate_flags = "--register showcase --require-motion --require-scroll" if wants_scroll else "--register showcase --require-motion"
                 pre_flight += f" Gate with slopscan.py {gate_flags}"
                 if wants_scroll:
                     pre_flight += " and load maxilun-motion/references/scroll-spines-and-transitions.md."
                 else:
                     pre_flight += "."
+            elif is_ui_intent:
+                pre_flight += " Gate with slopscan.py --register showcase."
 
         elif any(k in p for k in ["app router", "rsc", "server component", "server action", "next.js", "nextjs", "hydration", "flight"]):
             if any(k in p for k in ["halaman", "landing", "tampilan", "ui", "dashboard", "web", "desain"]):

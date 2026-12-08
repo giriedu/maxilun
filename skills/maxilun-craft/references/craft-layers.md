@@ -28,7 +28,7 @@ Loaded from `../SKILL.md` §4 and §6. Read the section for the layer you are bu
 - One neutral ramp, lightly tinted toward the Origin, carries backgrounds, surfaces, lines, and the three text roles (primary, secondary, muted).
 - One accent, spent with a strict **One-Solid-Accent Budget**: at most one solid filled primary CTA per viewport. Active sidebar items, segmented controls, and tabs use a quiet tonal tint (`accent/10` + `accent` ink or a `2px` active indicator), never 3–4 competing solid accent blocks screaming at once.
 - Status colours (success, warning, danger, info) are reserved for status, toned to live with the ramp, and never decorate.
-- No hue-to-hue gradients (`CLR-001`), glows, coloured shadows, or blurred colour blobs (the dark developer-tool recipe in `references/bento-dashboard-recipes.md` section 2 is the one labelled exception, for that register only). Depth is at most two crisp optical levels built from a quiet neutral canvas (`#F6F7F9` / cool off-white) plus a white `#FFFFFF` primary sheet with hairline ring (`0 0 0 1px rgba(15,23,42,0.06)`) and micro shadow (`0 1px 2px rgba(15,23,42,0.04)`); never default to muddy beige paper or graph-paper grid lines (`grid-paper-cliche`).
+- No hue-to-hue rainbow gradients (`CLR-001`) or uncalibrated neon blobs (`CMP-016`). In `utility` mode, depth is built from crisp surface steps and hairlines. In `showcase` / Creative Product Hybrid redesigns (`references/creative-dashboard-archetypes.md`), use generous organic radii (`20px–28px`), soft ground-tinted shadows (`0 10px 30px -12px rgb(15 23 42 / 0.08)`), sculpted shells, and at least one dramatic dark or deep-brand contrast anchor instead of flat white boxes on grey (`LAY-014`); never default to muddy beige paper or graph-paper grid lines (`grid-paper-cliche`).
 - **Showcase exception (4.4).** In the `showcase` register: one gradient family only (neutral plus one hue, within a 60 degree arc), one glow colour from the accent token with one light direction, at most two `backdrop-filter` elements, and any text over imagery or gradient sits on a named scrim token that holds 4.5:1. The glow ban above stays in force for `utility`.
 - Text contrast 4.5:1; large text and UI boundaries 3:1. WCAG AA beats any OKLCH lightness range in `references/tokens.md`: those ranges are starting points, verify with a measurement (`python scripts/color.py contrast <fg> <bg>` or `python scripts/slopscan.py --contrast <fg> <bg>`) and adjust until it passes.
 - Never rely on colour alone for meaning; pair it with a word, shape, or icon.
@@ -37,7 +37,7 @@ Loaded from `../SKILL.md` §4 and §6. Read the section for the layer you are bu
 - One radius decision derived from the Voice; nested radius = outer radius − padding. Full pills only for literal tags and toggles; no decorative pill above the headline (`CMP-015`).
 - Use one icon family and consistent size/stroke when icons clarify navigation, status, or action. Audit for missing icons where users need recognition or affordance, but do not add decorative or label-repeating icons; no emoji (`CMP-003`) or pastel rounded icon boxes (`CMP-021`).
 - Every interactive element has hover, focus-visible, active, and disabled. Every dynamic data region (not every page) covers all 6 states: idle, loading, populated, empty, pending, and error; a static page needs only the states its interactive parts have (a form: idle, pending, success, error). A region without its empty state is half a region.
-- Forms: label above the field and always visible; help text before the error happens; error text says what to do; one primary button per form; typed data is never lost on a failed submit.
+- Forms: label above the field and always visible; help text before the error happens; error text says what to do; one primary button per form; typed data is never lost on a failed submit; always style `input:-webkit-autofill` with inset `box-shadow` matching the input surface token so browser autofill never flashes jarring default blue.
 - Tables: text left, numbers right, quiet header, consistent row height, actions at the row end; never zebra plus borders plus hover at once.
 - Charts: type follows the question, one series carries the accent, grid and labels muted, direct labels beat legends.
 
@@ -55,10 +55,10 @@ When the Brief calls for motion, read `references/motion.md`; open `../maxilun-m
 - When the user explicitly asks for micro-interactions or motion, ship at least two visible motion layers (entrance/data reveal choreography + stateful transitions such as `layoutId`/spring bar updates + live hover tooltips/tactile press) rather than a single hidden `active:scale-`, and verify with `slopscan.py --require-motion`.
 - Read `references/motion.md` when motion is chosen; use `../maxilun-motion/references/ui-motion-recipes.md` for the selected recipe. Animate only composite properties or zero-CLS disclosures, and honor `prefers-reduced-motion`.
 
-### 4.8 Imagery
-- App screens rarely need illustration. Their richness is real content set with care: a well-drawn chart, real photos, a properly typeset document.
-- Marketing screens show the actual product or a concrete object from the Origin. No abstract blobs, orbs, meshes, 3D shapes, robots, or brains (`CMP-016`).
-- When an image is needed and cannot be produced, leave a correctly sized slot and put the exact image description in the report. Never ship a grey box labelled "image".
+### 4.8 Imagery, Custom SVG Art & Rich Data Visuals
+- Operational dashboards, hero banners, and login stages benefit strongly from **bespoke inline SVG spot illustrations, schematic domain maps, and multi-type SVG data visualizations** (semi-circle radial target arcs, multi-segment donut rings, rounded vertical capsule bars, smooth area sparklines, and visual chevron pipelines — see `references/creative-dashboard-archetypes.md` and `references/feature-illustration.md`). Never leave a login screen as a bare white box floating on a flat gray void (`sterile-centered-auth`) or stack plain HTML tables where rich interactive charts explain the data faster.
+- Marketing and hero screens show the actual product, bespoke vector spot art, or a concrete object from the Origin. No abstract generic purple blobs, orbs, meshes, robots, or brains (`CMP-016`).
+- When a photograph is needed and cannot be produced, leave a correctly sized slot and put the exact image description in the report. Never ship a grey box labelled "image".
 
 ## 6. Brand Artifacts & Native Surfaces
 

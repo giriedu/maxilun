@@ -314,7 +314,7 @@ def _scan_svg_block(svg_text, line_offset, add, full_doc_text, standalone=True):
 SHOWCASE_HINT = "allowed in showcase register if disciplined"
 # Utility-register bans that the showcase register permits (reported as notes).
 SHOWCASE_SOFT = {"gradient", "gradient-cool", "gradient-text", "glow", "blur-blob", "glass",
-                 "heavy-weight", "shout-label", "caps-css", "oversize-display"}
+                 "heavy-weight", "shout-label", "caps-css", "oversize-display", "hover-scale"}
 
 TW_HUE_DEG = {"red": 0, "orange": 30, "amber": 40, "yellow": 55, "lime": 85, "green": 130,
               "emerald": 155, "teal": 175, "cyan": 190, "sky": 200, "blue": 220,
@@ -671,8 +671,25 @@ def scan_file(path, register="utility", require_motion=False, require_scroll=Fal
             ln = text[:m_ls.start()].count("\n") + 1 if m_ls else 1
             add("login-split-stat-cliche", E, ln,
                 "generic 50/50 split login with 3 static stat counters on a solid wall (stock AI auth template)",
-                "replace the 50/50 solid wall + 3 stat numbers with a focused single-canvas auth stage or a live domain artifact (interactive map/preview)",
+                "replace the 50/50 solid wall + 3 stat numbers with a focused staged auth canvas or a live domain artifact (interactive map/illustration)",
                 "split login + 3 static stat counters")
+
+        # Sterile naked centered white-box login floating on a plain gray/white void (Shadcn boilerplate)
+        if is_login_view and not is_dashboard_view and not has_split_shell and re.search(r"<form\b", text, re.I):
+            has_centered_box = bool(
+                re.search(r"\b(?:items-center|justify-center|mx-auto)\b", text)
+                and re.search(r"\bmax-w-(?:xs|sm|md|lg|\[\d{3}px\])\b", text)
+                and re.search(r"\b(?:bg-white|bg-card|bg-surface)\b", text)
+            )
+            has_visual_stage = bool(
+                re.search(r"viewBox=[\"']0\s+0\s+(?:[1-9]\d{2,}|[5-9]\d)\b", text, re.I)
+                or re.search(r"<(?:img|canvas|video)\b|backdrop-blur|(?:linear|radial)-gradient\(|bg-gradient-to-|bg-linear-to-|bg-(?:slate|zinc|neutral|stone|emerald|teal|indigo|blue)-9(?:00|50)\b|bg-\[#0|bg-\[#1", text, re.I)
+            )
+            if has_centered_box and not has_visual_stage:
+                add("sterile-centered-auth", E, 1,
+                    "sterile centered white login card on a bare flat gray/white void with zero visual staging (stock boilerplate)",
+                    "stage the login using references/creative-dashboard-archetypes.md (Archetype E): bespoke inline SVG domain illustration/schematic, single-family radial lighting, rich surface depth, and -webkit-autofill styling",
+                    "centered white login box without visual staging")
 
     # Multiline Symmetric 3-Card Triad (LAY-008)
     for m_tri in re.finditer(r"\b(?:md:|lg:)?grid-cols-3\b[\s\S]{0,800}", text, re.I):

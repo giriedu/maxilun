@@ -1995,6 +1995,48 @@ def test_slopscan_rules():
         if "mono-tag-cliche" not in gm_map:
             failures.append(f"L-017 mono-tag-cliche not flagged on gimmick-archive.tsx (got {gm_map})")
 
+        # Verify L-018: sterile-centered-auth blocked (E), staged creative login passes under --register showcase
+        sterile_login = Path(tmpd2) / "sterile-login.tsx"
+        sterile_login.write_text(
+            "// :root { --bg: #f6f7f9; }\n"
+            "export function SterileLogin() {\n"
+            "  return (\n"
+            "    <main className='min-h-dvh flex items-center justify-center bg-slate-50'>\n"
+            "      <div className='w-full max-w-md mx-auto bg-white rounded-2xl border p-8'>\n"
+            "        <h1>Portal Masuk</h1>\n"
+            "        <form><label>Kata sandi</label><input type='password' /><button className='focus-visible:ring-2'>Masuk</button></form>\n"
+            "      </div>\n"
+            "    </main>\n"
+            "  );\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        res_sl = run_py(SKILLS_DIR / "maxilun-craft" / "scripts" / "slopscan.py", [str(sterile_login), "--json"])
+        sl_map = {f["rule"]: f["level"] for f in json.loads(res_sl.stdout)["findings"]}
+        if res_sl.returncode != 1 or sl_map.get("sterile-centered-auth") != "error":
+            failures.append(f"L-018 sterile-centered-auth must be ERROR on bare white login card (rc={res_sl.returncode}, got {sl_map})")
+
+        staged_login = Path(tmpd2) / "staged-login.tsx"
+        staged_login.write_text(
+            "// :root { --stage: #0f172a; --accent: #0d9488; }\n"
+            "export function StagedLogin() {\n"
+            "  return (\n"
+            "    <main className='min-h-dvh flex items-center justify-center' style={{ background: 'radial-gradient(circle at 20% 20%, #134e4a, #0f172a)' }}>\n"
+            "      <svg viewBox='0 0 420 280' role='img' aria-label='Peta sekolah Kota Malang'><circle cx='120' cy='120' r='80' fill='#14b8a6' /></svg>\n"
+            "      <div className='w-full max-w-md bg-white rounded-3xl p-8 hover:scale-105'>\n"
+            "        <h1>Portal Masuk</h1>\n"
+            "        <form><label>Kata sandi</label><input type='password' /><button className='focus-visible:ring-2'>Masuk</button></form>\n"
+            "      </div>\n"
+            "    </main>\n"
+            "  );\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        res_st = run_py(SKILLS_DIR / "maxilun-craft" / "scripts" / "slopscan.py", [str(staged_login), "--register", "showcase", "--json"])
+        st_rules = {f["rule"] for f in json.loads(res_st.stdout)["findings"]}
+        if res_st.returncode != 0 or "sterile-centered-auth" in st_rules:
+            failures.append(f"L-018 staged creative login should pass under --register showcase (rc={res_st.returncode}, rules={sorted(st_rules)})")
+
     from harness.router import MaxilunRouter
     r_ui_motion = MaxilunRouter().route("maxilun audit UI UX nya dan redesign total agar UI UX jadi lebih hidup gunakan micro interaction dan motion")
     if r_ui_motion.primary_owner != "maxilun-craft" or "maxilun-motion" not in r_ui_motion.companions:
@@ -2004,9 +2046,11 @@ def test_slopscan_rules():
         r_ui_scroll.primary_owner != "maxilun-craft"
         or "maxilun-motion" not in r_ui_scroll.companions
         or "--require-scroll" not in r_ui_scroll.pre_flight
+        or "--register showcase" not in r_ui_scroll.pre_flight
+        or "creative-dashboard-archetypes.md" not in r_ui_scroll.pre_flight
         or "SYS-004" not in r_ui_scroll.pre_flight
     ):
-        failures.append(f"router failed L-016 scroll redesign routing/pre_flight: {r_ui_scroll.primary_owner} / {r_ui_scroll.companions} / {r_ui_scroll.pre_flight}")
+        failures.append(f"router failed L-016/L-018 scroll redesign routing/pre_flight: {r_ui_scroll.primary_owner} / {r_ui_scroll.companions} / {r_ui_scroll.pre_flight}")
 
     bare_py_rx = re.compile(r"`python3?\s+(?:\.\./[\w-]+/)?scripts/[^`]+`")
     for sm in sorted(SKILLS_DIR.glob("*/SKILL.md")):

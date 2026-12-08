@@ -14,10 +14,9 @@ Two registers exist. Pick one per surface before choosing a direction, and write
 
 ## Which register applies
 
-- Default `utility`: back-office, CRM lists, admin tables, settings, anything opened 20+ times a day by the same person.
-- Default `showcase`: marketing and landing pages, portfolios, e-commerce hero and campaign pages, product launch pages, gaming/media/streaming consoles, crypto and trading surfaces, AI and EdTech brand sites, dashboards that are themselves the product being sold (a demo, a pitch, a public stats page).
-- Mixed: a utility tool may borrow **showcase touches** on low-frequency surfaces only: empty states, onboarding, upgrade card, login, report cover, a single hero KPI. Never on the table or the form.
-- The user's own reference decides. If they send a showcase reference, the default flips to showcase for that surface, then the product's real users adjust it (see `reference-analysis.md`, conflicts section).
+- Default `showcase` (Creative Product Hybrid): total UI/UX redesigns, creative refreshes, interactive/motion/scroll requests, executive dashboards, analytics hubs, login/onboarding portals, marketing/landing pages, portfolios, e-commerce heroes, and product-grade SaaS workbenches (`references/creative-dashboard-archetypes.md`). Uses sculpted shells, custom SVG data visualizations (radial arcs, donuts, capsule bars, area sparklines), soft airy shadows, single-family tonal gradients, and at least one dramatic dark or saturated contrast anchor while preserving full task clarity and WCAG AA contrast.
+- Default `utility`: high-frequency raw data-entry spreadsheets, bare CRUD settings forms, or austere terminal tools **only when the user asks for minimal/plain density** rather than a creative redesign.
+- The user's own references always win. When the user supplies creative/expressive visual references, scan with `--register showcase` and apply the full Showcase discipline below.
 
 ## Showcase discipline
 
