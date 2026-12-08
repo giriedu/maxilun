@@ -1,57 +1,42 @@
-# Rust Systems Migration & Behavior-Proving Protocol
+# Rust Desktop & Systems Migration Bridge
 
-A deterministic protocol for migrating performance-critical services, native CLI tools, and legacy codebases to Rust. Grounded in the behavior-recording and differential verification methodology of Erkam Yaman's rust-anything.
+Deterministic protocol for migrating performance-critical utilities, Tauri backend commands, native CLI tools, and legacy desktop components to Rust with differential behavioral proof.
+
+> **Full Polyglot Rust Porting Suite**: For incremental hot-path porting, multicore loop batching, whole-app rewrites, spec-first Rust CLIs, and 11-language semantic traps, load the canonical references in `maxilun-engineer`:
+> - `../../maxilun-engineer/references/rust-porting-and-batching.md`
+> - `../../maxilun-engineer/references/rust-whole-app-and-spec-cli.md`
+> - `../../maxilun-engineer/references/rust-polyglot-traps.md`
+> - Executable gate: `<python> "<skill-dir>/../maxilun-engineer/scripts/rust_port_gate.py"`
 
 ---
 
-## 1. The Behavior-Proving Migration Methodology
+## 1. Behavior-Proving Migration Loop
 
-Rewriting software without verifying behavioral equivalence introduces silent regressions. This protocol guarantees that the Rust rewrite behaves identically to the original before any cutover occurs:
+Rewriting native utilities without differential verification introduces silent regressions. Keep behavior proven before cutover:
 
 ```text
-[Legacy App] ──> [1. Record Baseline Traces] ──> golden_traces/ (inputs, outputs, exit codes)
+[Legacy Utility] ──> [1. Capture Golden Cases] ──> cases.jsonl (args, stdin, stdout, exit)
                                                        │
-[Rust Binary] ──> [2. Differential Replay Engine] <────┘
+[Rust Binary]    ──> [2. rust_port_gate.py diff] <─────┘
                         │
-                        ├── All traces match exactly? ──> [3. Zero-Downtime Cutover]
-                        └── Mismatch detected? ─────────> [Loopback Fix in Rust code]
+                        ├── N/N exact match + audit PASS ──> [3. Verified Cutover]
+                        └── Mismatch detected ─────────────> [Fix in Rust port, never edit fixtures]
 ```
 
 ---
 
-## 2. Four Migration Stages
+## 2. Four Desktop & Systems Stages
 
-### Stage 1: Golden Trace Recording
-Before writing any Rust code, record the existing system under realistic workloads:
-1. **CLI Tools**: Capture command-line arguments, environment variables, stdin payloads, stdout streams, stderr streams, and exact exit status codes.
-2. **HTTP/RPC Services**: Record incoming requests (headers, paths, payloads) and matching HTTP responses (status codes, JSON bodies, headers).
-3. Store records in a deterministic test suite (`tests/fixtures/golden_*.json`).
-
-### Stage 2: Modular Slice-by-Slice Porting
-Never attempt a "big-bang" whole-repo rewrite. Break the work into isolated capability slices:
-1. **Core Data Structures & Types**: Port domain entities with `serde::{Serialize, Deserialize}`.
-2. **Pure Algorithms & Business Logic**: Port domain functions with $100\%$ unit test coverage matching existing test fixtures.
-3. **I/O & Boundary Adapters**: Implement CLI parsing (`clap`), HTTP servers (`axum`), or database clients (`sqlx`).
-
-### Stage 3: Differential Verification Gate
-Replay every golden trace against the compiled Rust binary:
-- **Command**: Run the differential test runner (`cargo test --test differential`).
-- **Assertion**: Output bytes, JSON structures, error codes, and HTTP statuses must match the baseline recordings within defined tolerance (e.g., dynamic timestamps excluded).
-
-### Stage 4: Verified Cutover
-Deploy the Rust service or binary only after all golden traces pass with exit code 0.
+1. **Golden Trace Capture**: Record real argv vectors, stdin streams, config files, stdout/stderr, and exit codes into `cases.jsonl` (or HTTP/IPC payloads for Tauri/daemon boundaries).
+2. **Slice-by-Slice Porting**: Port core data types (`serde`), pure domain logic, and native I/O/IPC adapters (`clap`, `axum`, `tauri::command`) in isolated waves instead of a single big-bang rewrite.
+3. **Differential & Static Safety Gate**: Run `rust_port_gate.py audit --run-cargo` and `rust_port_gate.py diff cases.jsonl -- target/release/<bin>` until `N/N` cases pass with zero warnings.
+4. **Verified Cutover**: Swap the desktop launcher, Tauri command handler, or CLI entrypoint only after all golden cases and obligation items pass with exit code `0`.
 
 ---
 
-## 3. High-Performance Rust Engineering Invariants
+## 3. Production Rust Safety Invariants
 
-1. **Zero Unsafe Invariant**: Never use `unsafe` blocks unless interfacing with native C ABI / OS handles, and every `unsafe` block MUST carry a `// SAFETY:` invariant comment.
-2. **Error Handling Architecture**:
-   - Use `thiserror` for domain-specific library errors with explicit enums.
-   - Use `anyhow` for top-level application CLI and daemon entrypoints.
-   - **Banned in Production**: `.unwrap()` and `.expect()` on fallible I/O or user data; handle errors explicitly with `?` or `match`.
-3. **Async Concurrency**:
-   - Use `tokio` multi-threaded runtime for I/O-bound services.
-   - For CPU-bound tasks, offload to `tokio::task::spawn_blocking` or `rayon` thread pools.
-4. **Structured Tracing**:
-   - Use `tracing` and `tracing-subscriber` for JSON-formatted structured logging with spans and correlation IDs.
+1. **Zero Unexplained `unsafe`**: Restrict `unsafe` to OS handles or C FFI; every `unsafe` block must carry an adjacent `// SAFETY:` comment.
+2. **Explicit Error Propagation**: Use `thiserror` for typed library enums and `anyhow` at CLI/daemon boundaries. Ban production `.unwrap()`, `.expect()`, and `panic!()` on fallible I/O or user input.
+3. **Non-Blocking UI & Concurrency**: Keep desktop UI threads responsive by offloading heavy CPU work to `rayon` or `tokio::task::spawn_blocking`, and keep Tauri IPC payloads lean (`<= 1 MB`).
+4. **Structured Diagnostics**: Emit structured diagnostics via `tracing` to stderr so stdout remains clean for machine-readable CLI pipelines.

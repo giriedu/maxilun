@@ -69,6 +69,7 @@ metadata:
     - references/showcase-registers.md
     - references/reference-analysis.md
     - references/tactile-micro-craft.md
+    - references/design-engineering-canvases.md
 ---
 
 # Maxilun Craft: Interfaces Decided, Not Averaged
@@ -129,6 +130,7 @@ In Repair, read the request before planning. An explicit "redesign" or "rombak U
 | Last-five-percent polish, collapsible rail, zero-jump scrollbar, morphing menu, grainy cover, dither reveal, or codebase design-system page | `references/tactile-micro-craft.md`, `references/interface-polish-details.md` | `references/interface-engineering.md`, `references/tactile-interface-craft.md` |
 | The user supplied reference images or links (Figma, Behance, Dribbble, screenshots) | `references/reference-analysis.md` (build the Reference Sheet first), `references/showcase-registers.md` | `references/visual-devices.md`, `references/design-extraction.md` |
 | Rich, image-led, staged or dark-glass surface (product hero, brand site, gaming or media console, crypto, editor, dashboard as product) | `references/showcase-registers.md`, `references/visual-devices.md` (showcase devices), `references/tokens.md` (depth and glass tokens) | `references/motion.md` (showcase posture) |
+| Read-only UI polish audit, `DESIGN.md` extraction, 6–14 element taste board, interactive pan/zoom component canvas, or measured hardware device frames | `references/design-engineering-canvases.md`, `references/design-review-loop.md` | `references/design-extraction.md`, `../maxilun-frontend/references/ai-interface-primitives.md` (for AI chat surfaces) |
 
 ### 1.2 Compare Variants and Stress Scenarios
 

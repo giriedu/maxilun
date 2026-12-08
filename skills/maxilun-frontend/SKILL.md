@@ -29,6 +29,7 @@ metadata:
     - references/lightweight-reactive-islands.md
     - references/motion-webgl-transitions.md
     - references/chrome-extension-mv3.md
+    - references/ai-interface-primitives.md
 ---
 
 # Maxilun Frontend: Next.js 15 & React 19 Architecture
@@ -140,9 +141,10 @@ Pick the highest state level that is sufficient, to avoid double synchronization
 - **INP & bundle size**: Wrap heavy filter/tab transitions in `startTransition`. Split large below-the-fold components, Three.js canvases (`next/dynamic({ ssr: false })` + ErrorBoundary + `webglcontextlost`), and `<ViewTransition>` boundaries per `references/motion-webgl-transitions.md`. Virtualize long lists (`@tanstack/react-virtual`). Avoid *mega-barrel* re-exports that block *tree-shaking*.
 - **Hydration integrity**: The initial render output must be deterministic between server and browser. Never branch the initial JSX on `window`, `localStorage`, `Math.random()`, or a `new Date()` format without an explicit time zone/locale. Move browser-only reads into a post-mount `useEffect`, or format time explicitly on the server.
 
-## 6. Browser Extensions (Manifest V3)
+## 6. Browser Extensions & AI Chat Interfaces
 
-For Chrome/Chromium extensions (service worker lifecycle, messaging, permissions, CRXJS/Vite HMR, store review), read `references/chrome-extension-mv3.md`; this is separate from the Next.js runtime model above.
+- **Browser Extensions (Manifest V3)**: For Chrome/Chromium extensions (service worker lifecycle, messaging, permissions, CRXJS/Vite HMR, store review), read `references/chrome-extension-mv3.md`.
+- **AI Chat & Agent Interfaces**: For streaming chat containers, sticky scroll locking, token-buffered rendering, memoized incremental Markdown, collapsible reasoning/tool-call/steps traces, inline citation sources, autosizing prompt composers with Abort controls, and sandboxed live previews, read `references/ai-interface-primitives.md` (pair with `maxilun-craft` for tokens/states and `maxilun-ai` for retrieval/tool contracts).
 
 ## Related Skills
 

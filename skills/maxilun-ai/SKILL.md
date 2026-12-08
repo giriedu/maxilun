@@ -41,7 +41,7 @@ Engineer applications built on large language models (LLM): Retrieval-Augmented 
 - **Does not own**: general table schema implementation (owned by `maxilun-data`), general non-AI application code (owned by `maxilun-engineer`), or visual chat interface design (owned by `maxilun-craft`).
 - **Inputs**: source data (documents, knowledge bases), latency and token cost requirements, the target model specification, and factual grounding criteria.
 - **Outputs**: a deterministic retrieval pipeline, prompt regression evaluation scripts, structured JSON tool call schemas, and answer accuracy metrics.
-- **Handoff**: coordinate vector index storage (pgvector, Qdrant) with `maxilun-data`, integrate API calls into the production application through `maxilun-engineer`, escalate AI trust-boundary security and prompt injection audits to `maxilun-sentinel`, and send automated tests to `maxilun-verify`.
+- **Handoff**: coordinate vector index storage (pgvector, Qdrant) with `maxilun-data`, integrate API calls into the production application through `maxilun-engineer`, build streaming AI chat/reasoning/tool UI primitives with `maxilun-frontend` (`../maxilun-frontend/references/ai-interface-primitives.md`) and `maxilun-craft`, escalate AI trust-boundary security and prompt injection audits to `maxilun-sentinel`, and send automated tests to `maxilun-verify`.
 - **Standalone mode**: when no external vector store is available, fall back to in-memory cosine similarity or SQLite FTS5 lexical search. Do not invent new dependencies.
 - **Public package rule**: use only paths relative to the target repository. Never depend on a local machine path.
 

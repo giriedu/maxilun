@@ -46,6 +46,8 @@ metadata:
     - references/svg-typography-view-transitions.md
     - references/react-view-transitions.md
     - references/isometric-svg-motion.md
+    - references/composable-motion-primitives.md
+    - references/motion-performance-budget.md
 ---
 
 # Maxilun Motion: Interactive Motion, 3D Scenes & Frame Choreography
@@ -111,7 +113,7 @@ Implementation detail lives in `references/motion-components.md`. The scaffolds 
 | Category | Capabilities & Primitives | Target Runtime & Accessibility Rule |
 |---|---|---|
 | **Motion Primitives** | `Reveal`, `Cascade`, `Spring` (`scripts/spring_linear.py` CSS `linear()`), `Trace`, `Morph`, `Drag` | CSS (`animation-timeline: view()`, `@property`) / WAAPI / Observer / Canvas; compositor-only (`references/animation-craft.md`, `references/svg-typography-view-transitions.md`) |
-| **Component & Agent Transitions** | Swaps, counters, `grid-template-rows` sizing, `role="status"` agent progress indicators | Follow `references/css-transition-recipes.md`, `references/ui-motion-recipes.md`, and `references/agent-state-indicators.md` |
+| **Component & Agent Transitions** | Swaps, counters, `grid-template-rows` sizing, `role="status"` agent progress indicators, composable React motion primitives (morphing overlays, magnetic/tilt/spotlight, progressive blur, border trail, dock, carousel, image comparison) | Follow `references/css-transition-recipes.md`, `references/ui-motion-recipes.md`, `references/agent-state-indicators.md`, and `references/composable-motion-primitives.md` (opt-in per Brief; reduced-motion fallback required) |
 | **Interactive Orchestration & View Transitions** | GSAP ScrollTrigger (`ctx.revert()`), `motion/react` (`LazyMotion` + `m.*`), React Spring, Rive, Lottie, native React `<ViewTransition>` (`references/interactive-choreography-playbook.md`, `references/react-view-transitions.md`) | Dynamic `domAnimation`/`domMax` split, hierarchical vs lateral `addTransitionType`, reduced-motion fallback required |
 | **Isometric 3D-to-2D SVG Motion** | Per-frame 3D pose projection into SVG paths, ballistic arcs, 3D exit-plane clipping, velocity-scaled motion echo (`references/isometric-svg-motion.md`) | Single rAF loop, `IntersectionObserver` offscreen pause, static hero keyframe under reduced motion |
 | **Text Kinetics & SVG** | `MaskReveal`, `Elastic`, `Scramble`, `Typewriter`, `HighlightSweep`, `CounterOdometer` (`tabular-nums`), variable-font axes, SVG `feDisplacementMap` | DOM with full `aria-label` on parent and `aria-hidden="true"` on split fragments (`references/svg-typography-view-transitions.md`) |
@@ -147,7 +149,7 @@ Every animation must answer **YES** to at least one function below (if all are N
 5. It reinforces the product's *Motion DNA* character without slowing reading time.
 
 ### 5.2 Technical Readiness Criteria
-Before handing over, confirm all of the following. The `@media (prefers-reduced-motion: reduce)` variant works fully. No contrast flash occurs `> 3 times/second` (photosensitive safety). No looping animation targets layout properties (`width`, `height`, `top`, `left`). Screen readers still read the full text in *kinetic typography*. Event listeners, `requestAnimationFrame` loops, and WebGL geometry objects are cleaned up on unmount.
+Before handing over, confirm all of the following. The `@media (prefers-reduced-motion: reduce)` variant works fully. No contrast flash occurs `> 3 times/second` (photosensitive safety). No looping animation targets layout properties (`width`, `height`, `top`, `left`). Screen readers still read the full text in *kinetic typography*. Event listeners, `requestAnimationFrame` loops, and WebGL geometry objects are cleaned up on unmount. Run `<python> "<skill-dir>/scripts/motion_perf_audit.py" <target>` and review `references/motion-performance-budget.md` before finishing animated surfaces.
 
 ## Related Skills
 

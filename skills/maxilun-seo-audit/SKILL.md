@@ -25,6 +25,7 @@ metadata:
     - references/index.md
     - references/technical-seo-standards.md
     - references/structured-data-and-cwv.md
+    - references/metadata-remediation-checklist.md
 ---
 
 # Maxilun SEO Audit: Technical SEO & Search Performance
@@ -82,6 +83,11 @@ Calibrate metadata directly to query intent:
 2. **AI Agent Discovery (`/llms.txt`)**: Audit availability of `/llms.txt` and `/llms-full.txt` markdown maps for autonomous agent crawlability.
 
 ## 5. Audit Report Format, Remediation Priority & Verification
+
+Run the bundled deterministic `<head>` metadata & JSON-LD auditor on built HTML pages (`references/metadata-remediation-checklist.md`):
+```bash
+<python> "<skill-dir>/scripts/metadata_audit.py" path/to/dist --json
+```
 
 Format findings strictly by priority (Critical → High → Medium) without ceremonial HUD banners:
 

@@ -91,7 +91,7 @@ class MaxilunRouter:
             elif any(k in p for k in ["defensif", "crypto", "hardening", "dpop"]):
                 companions.append("maxilun-sentinel")
 
-        elif any(k in p for k in ["login", "auth", "token", "password", "oauth", "jwt", "csrf", "xss", "keamanan", "enkripsi", "secret", "totp"]):
+        elif any(k in p for k in ["login", "auth", "password", "oauth", "jwt", "csrf", "xss", "keamanan", "enkripsi", "secret", "totp"]) or bool(re.search(r"\btokens?\b", p)):
             owner = "maxilun-sentinel"
             rationale = "Authentication, authorization, or trust-boundary hardening."
             pre_flight = "Review trust boundaries, secrets storage, and session lifecycles."
@@ -186,6 +186,12 @@ class MaxilunRouter:
                 owner = "maxilun-frontend"
                 rationale = "Next.js 15 App Router topology, RSC vs Client boundaries, or Server Actions."
                 pre_flight = "Check existing app/ directory layout and 'use client' leaf boundary placement."
+        elif match_tokens(["port to rust", "migrasi ke rust", "rewrite in rust", "rust migration", "rust cli", "rust port", "migrasi rust"]) or bool(re.search(r"\b(?:port|migrasi|migrate|rewrite)\b.*\brust\b|\brust\b.*\b(?:cli|migration|port)\b", p)):
+            owner = "maxilun-engineer"
+            rationale = "Polyglot-to-Rust incremental porting, multicore loop batching, whole-app migration, or spec-first Rust CLI."
+            pre_flight = "Profile workload or capture golden cases.jsonl, read references/rust-polyglot-traps.md, and verify with scripts/rust_port_gate.py."
+            companions.append("maxilun-verify")
+
         elif match_tokens(["powerbuilder", "datawindow", "powerscript", "sqlca", "aplikasi desktop", "windows desktop", "win32", "wpf", "winui", "macos desktop", "appkit", "qt", "tauri", "desktop app"]):
             owner = "maxilun-desktop"
             rationale = "Desktop application engineering (Win32, WPF, AppKit, Qt) or PowerBuilder enterprise systems."

@@ -115,7 +115,7 @@ BANNED_WORDS = [
 
 PURE_EXEMPT_SKILLS = ["maxilun", "maxilun-content", "maxilun-docsmith"]
 
-FORBIDDEN_EXTERNAL = ["antislop", "anti-slop", "frontend-design", "brainstorming", "superpowers", "impeccable", "pbakaus", "bang-motion", "archify", "ui-ux-pro-max"]
+FORBIDDEN_EXTERNAL = ["antislop", "anti-slop", "frontend-design", "brainstorming", "superpowers", "impeccable", "pbakaus", "bang-motion", "archify", "ui-ux-pro-max", "erkam yaman", "ibelick", "rust-anything", "prompt-kit", "ui-skills"]
 FORBIDDEN_LAYOUT = ["rules/always-on.md", "rules/maxilun-global.md", "rules/code-hygiene.md", "rules/purity-catalog.md"]
 
 CORE_START = "<!-- CORE-RULES:START -->"
@@ -550,6 +550,21 @@ def test_referenced_paths():
         REPO_ROOT / "harness" / "tools" / "kg_tool.py",
         SKILLS_DIR / "maxilun-figcraft" / "references" / "canvas-rules.md",
         SKILLS_DIR / "maxilun-figcraft" / "references" / "batch-patterns.md",
+        SKILLS_DIR / "maxilun-engineer" / "references" / "rust-porting-and-batching.md",
+        SKILLS_DIR / "maxilun-engineer" / "references" / "rust-whole-app-and-spec-cli.md",
+        SKILLS_DIR / "maxilun-engineer" / "references" / "rust-polyglot-traps.md",
+        SKILLS_DIR / "maxilun-engineer" / "scripts" / "rust_port_gate.py",
+        SKILLS_DIR / "maxilun-craft" / "references" / "design-engineering-canvases.md",
+        SKILLS_DIR / "maxilun-motion" / "references" / "composable-motion-primitives.md",
+        SKILLS_DIR / "maxilun-motion" / "references" / "motion-performance-budget.md",
+        SKILLS_DIR / "maxilun-motion" / "scripts" / "motion_perf_audit.py",
+        SKILLS_DIR / "maxilun-frontend" / "references" / "ai-interface-primitives.md",
+        SKILLS_DIR / "maxilun-verify" / "references" / "accessibility-remediation.md",
+        SKILLS_DIR / "maxilun-verify" / "scripts" / "a11y_audit.py",
+        SKILLS_DIR / "maxilun-seo-audit" / "references" / "metadata-remediation-checklist.md",
+        SKILLS_DIR / "maxilun-seo-audit" / "scripts" / "metadata_audit.py",
+        SKILLS_DIR / "maxilun-cinecode" / "references" / "software-films-and-reels.md",
+        SKILLS_DIR / "maxilun-studio" / "references" / "software-photography-frames.md",
     ]
     all_ok = True
     for p in paths_to_verify:
@@ -2088,6 +2103,186 @@ def test_direction_selftest():
     return True
 
 
+def test_new_domain_auditors():
+    """Verify rust_port_gate.py, motion_perf_audit.py, a11y_audit.py, and metadata_audit.py."""
+    print("\n🧪 Validating domain auditors (Rust port gate, motion-perf, A11y, SEO metadata)...")
+    import json
+    import subprocess
+
+    passed = True
+    rust_gate = SKILLS_DIR / "maxilun-engineer" / "scripts" / "rust_port_gate.py"
+    motion_audit = SKILLS_DIR / "maxilun-motion" / "scripts" / "motion_perf_audit.py"
+    a11y_audit = SKILLS_DIR / "maxilun-verify" / "scripts" / "a11y_audit.py"
+    meta_audit = SKILLS_DIR / "maxilun-seo-audit" / "scripts" / "metadata_audit.py"
+
+    with tempfile.TemporaryDirectory() as tmpd:
+        td = Path(tmpd)
+
+        # 1. rust_port_gate.py: audit, diff, float tolerance, path escape, obligations
+        bad_rs = td / "bad.rs"
+        bad_rs.write_text(
+            "pub fn run(x: Option<i32>) -> i32 {\n"
+            "    unsafe { std::ptr::read(&x) };\n"
+            "    let _ = todo!();\n"
+            "    x.unwrap()\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        good_rs = td / "good.rs"
+        good_rs.write_text(
+            "pub fn run(x: Option<i32>) -> Result<i32, &'static str> {\n"
+            "    // SAFETY: pointer is aligned and valid for read\n"
+            "    let _ = unsafe { std::ptr::read(&x) };\n"
+            "    // INFALLIBLE: constant non-empty literal\n"
+            "    let _c = Some(1).expect(\"const\");\n"
+            "    x.ok_or(\"missing\")\n"
+            "}\n"
+            "#[cfg(test)]\n"
+            "mod tests {\n"
+            "    #[test]\n"
+            "    fn ok() { assert_eq!(super::run(Some(3)).unwrap(), 3); }\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        r_bad = subprocess.run([sys.executable, str(rust_gate), "--root", str(td), "audit", str(bad_rs), "--json"], capture_output=True, text=True, check=False)
+        r_good = subprocess.run([sys.executable, str(rust_gate), "--root", str(td), "audit", str(good_rs), "--json"], capture_output=True, text=True, check=False)
+        r_esc = subprocess.run([sys.executable, str(rust_gate), "--root", str(td), "audit", str(td.parent)], capture_output=True, text=True, check=False)
+        if r_bad.returncode != 1 or not all(code in r_bad.stdout for code in ("RS-001", "RS-002", "RS-003")):
+            print(f"  ❌ rust_port_gate audit failed to flag bad.rs (rc={r_bad.returncode})")
+            passed = False
+        if r_good.returncode != 0:
+            print(f"  ❌ rust_port_gate audit rejected clean good.rs:\n{r_good.stdout}")
+            passed = False
+        if r_esc.returncode != 2:
+            print(f"  ❌ rust_port_gate failed to block workspace escape (rc={r_esc.returncode})")
+            passed = False
+
+        echo_py = td / "runner.py"
+        echo_py.write_text("import json, sys; print(json.dumps({'val': float(sys.argv[1]) + 1e-8}))\n", encoding="utf-8")
+        cases = td / "cases.jsonl"
+        cases.write_text('{"id": "c1", "args": ["2.0"], "expected_json": {"val": 2.0}}\n', encoding="utf-8")
+        r_strict = subprocess.run([sys.executable, str(rust_gate), "--root", str(td), "diff", str(cases), "--", sys.executable, str(echo_py)], capture_output=True, text=True, check=False)
+        r_tol = subprocess.run([sys.executable, str(rust_gate), "--root", str(td), "diff", str(cases), "--float-tolerance", "1e-6", "--", sys.executable, str(echo_py)], capture_output=True, text=True, check=False)
+        if r_strict.returncode != 1 or r_tol.returncode != 0 or "[LOOSENED:" not in r_tol.stdout:
+            print(f"  ❌ rust_port_gate diff/tolerance check failed (strict={r_strict.returncode}, tol={r_tol.returncode})")
+            passed = False
+
+        obl_open = td / "obl_open.json"
+        obl_open.write_text(json.dumps({"obligations": [{"id": "O-1", "status": "open"}]}), encoding="utf-8")
+        obl_done = td / "obl_done.json"
+        obl_done.write_text(json.dumps({"obligations": [{"id": "O-1", "status": "verified", "evidence": "diff 1/1"}]}), encoding="utf-8")
+        r_o1 = subprocess.run([sys.executable, str(rust_gate), "--root", str(td), "obligations", str(obl_open)], capture_output=True, text=True, check=False)
+        r_o2 = subprocess.run([sys.executable, str(rust_gate), "--root", str(td), "obligations", str(obl_done)], capture_output=True, text=True, check=False)
+        if r_o1.returncode != 1 or r_o2.returncode != 0:
+            print(f"  ❌ rust_port_gate obligations check failed (open={r_o1.returncode}, done={r_o2.returncode})")
+            passed = False
+
+        # 2. motion_perf_audit.py
+        bad_css = td / "bad.css"
+        bad_css.write_text(
+            ".btn { transition: all 0.2s; backdrop-filter: blur(40px); }\n"
+            "@keyframes grow { from { height: 0; } to { height: 100px; } }\n",
+            encoding="utf-8",
+        )
+        bad_js = td / "bad.js"
+        bad_js.write_text("window.addEventListener('scroll', () => { const r = el.getBoundingClientRect(); });\n", encoding="utf-8")
+        good_css = td / "good.css"
+        good_css.write_text(
+            ".btn { transition: transform 180ms ease-out, opacity 180ms ease-out; }\n"
+            "@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }\n",
+            encoding="utf-8",
+        )
+        m_bad_css = subprocess.run([sys.executable, str(motion_audit), str(bad_css), "--strict", "--json"], capture_output=True, text=True, check=False)
+        m_bad_js = subprocess.run([sys.executable, str(motion_audit), str(bad_js), "--json"], capture_output=True, text=True, check=False)
+        m_good = subprocess.run([sys.executable, str(motion_audit), str(good_css), "--strict", "--json"], capture_output=True, text=True, check=False)
+        if m_bad_css.returncode != 1 or not all(k in m_bad_css.stdout for k in ("PERF-M01", "PERF-M02", "PERF-M04", "PERF-M06")):
+            print(f"  ❌ motion_perf_audit failed to flag bad.css:\n{m_bad_css.stdout}")
+            passed = False
+        if m_bad_js.returncode != 1 or "PERF-M03" not in m_bad_js.stdout:
+            print(f"  ❌ motion_perf_audit failed to flag scroll reflow in bad.js:\n{m_bad_js.stdout}")
+            passed = False
+        if m_good.returncode != 0:
+            print(f"  ❌ motion_perf_audit rejected clean good.css:\n{m_good.stdout}")
+            passed = False
+
+        # 3. a11y_audit.py
+        bad_a11y = td / "bad_a11y.html"
+        bad_a11y.write_text(
+            "<!doctype html><html><body>"
+            "<img src='a.png'><button><svg></svg></button>"
+            "<div onclick='go()'>Go</div><dialog open>Hi</dialog>"
+            "<input type='text' tabindex='2'></body></html>",
+            encoding="utf-8",
+        )
+        good_a11y = td / "good_a11y.html"
+        good_a11y.write_text(
+            "<!doctype html><html lang='en'><body><main>"
+            "<h1>Settings</h1><img src='a.png' alt='Avatar'>"
+            "<button aria-label='Close'><svg aria-hidden='true'></svg></button>"
+            "<dialog aria-label='Confirm'>Are you sure?</dialog>"
+            "<label for='email'>Email</label><input id='email' type='email'>"
+            "</main></body></html>",
+            encoding="utf-8",
+        )
+        a_bad = subprocess.run([sys.executable, str(a11y_audit), str(bad_a11y), "--json"], capture_output=True, text=True, check=False)
+        a_good = subprocess.run([sys.executable, str(a11y_audit), str(good_a11y), "--strict", "--json"], capture_output=True, text=True, check=False)
+        if a_bad.returncode != 1 or not all(k in a_bad.stdout for k in ("A11Y-001", "A11Y-002", "A11Y-003", "A11Y-004", "A11Y-005", "A11Y-006", "A11Y-009")):
+            print(f"  ❌ a11y_audit failed to flag bad_a11y.html:\n{a_bad.stdout}")
+            passed = False
+        if a_good.returncode != 0:
+            print(f"  ❌ a11y_audit rejected clean good_a11y.html:\n{a_good.stdout}")
+            passed = False
+
+        # 4. metadata_audit.py
+        bad_meta = td / "bad_meta.html"
+        bad_meta.write_text(
+            "<!doctype html><html><head>"
+            "<title>A</title><title>B</title>"
+            "<meta name='description' content=''>"
+            "<link rel='canonical' href='/relative'>"
+            "<meta name='robots' content='index, noindex'>"
+            "<script type='application/ld+json'>{broken</script>"
+            "</head><body></body></html>",
+            encoding="utf-8",
+        )
+        good_meta = td / "good_meta.html"
+        good_meta.write_text(
+            "<!doctype html><html lang='en'><head>"
+            "<meta charset='utf-8'>"
+            "<meta name='viewport' content='width=device-width, initial-scale=1'>"
+            "<title>Maxilun Engineering Platform Overview</title>"
+            "<meta name='description' content='Deterministic engineering skills, AST knowledge graph, and automated quality gates for modern software teams.'>"
+            "<link rel='canonical' href='https://example.com/overview'>"
+            "<link rel='icon' href='/favicon.svg'>"
+            "<meta property='og:title' content='Maxilun Engineering Platform'>"
+            "<meta property='og:description' content='Deterministic engineering skills and verification gates.'>"
+            "<meta property='og:image' content='https://example.com/og.png'>"
+            "<meta name='twitter:card' content='summary_large_image'>"
+            "<script type='application/ld+json'>{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"Maxilun\"}</script>"
+            "</head><body><main><h1>Maxilun</h1></main></body></html>",
+            encoding="utf-8",
+        )
+        s_bad = subprocess.run([sys.executable, str(meta_audit), str(bad_meta), "--json"], capture_output=True, text=True, check=False)
+        s_good = subprocess.run([sys.executable, str(meta_audit), str(good_meta), "--strict", "--json"], capture_output=True, text=True, check=False)
+        if s_bad.returncode != 1 or not all(k in s_bad.stdout for k in ("META-001", "META-003", "META-005", "META-007", "META-008")):
+            print(f"  ❌ metadata_audit failed to flag bad_meta.html:\n{s_bad.stdout}")
+            passed = False
+        if s_good.returncode != 0:
+            print(f"  ❌ metadata_audit rejected clean good_meta.html:\n{s_good.stdout}")
+            passed = False
+
+    # 5. Router picks maxilun-engineer (+ maxilun-verify) for Rust ports even when 'tokenizer' appears
+    from harness.router import MaxilunRouter
+    r_rust = MaxilunRouter().route("port this hot Python tokenizer to rust with differential tests")
+    if r_rust.primary_owner != "maxilun-engineer" or "maxilun-verify" not in r_rust.companions:
+        print(f"  ❌ MaxilunRouter misrouted Rust tokenizer port: owner={r_rust.primary_owner}, companions={r_rust.companions}")
+        passed = False
+
+    if passed:
+        print("  ✅ rust_port_gate.py, motion_perf_audit.py, a11y_audit.py, metadata_audit.py, and Rust router verified")
+    return passed
+
+
 def test_install_drift():
     """Warn (never fail) when installed copies across user hosts differ from this checkout."""
     print("\n🧪 Checking installed copies across hosts against this checkout...")
@@ -2168,6 +2363,7 @@ def main():
         test_eval_runner(),
         test_bash_tool_restricted(),
         test_direction_selftest(),
+        test_new_domain_auditors(),
         test_install_drift(),
     ]
 

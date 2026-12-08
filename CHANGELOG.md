@@ -8,6 +8,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **Polyglot Rust Migration & Spec-First Rust CLI (`maxilun-engineer`)**: Added original `rust-porting-and-batching.md`, `rust-whole-app-and-spec-cli.md`, `rust-polyglot-traps.md` (11 source runtimes), and zero-dependency `scripts/rust_port_gate.py` (`audit`, workspace-confined `diff`, `obligations`), plus cleaned & linked `maxilun-desktop/references/rust-systems-migration.md`.
+- **Design-Engineering Canvases, Composable Motion, AI Chat Primitives & 3 Executable Auditors**: Added original references (`design-engineering-canvases.md` in `maxilun-craft`, `composable-motion-primitives.md` & `motion-performance-budget.md` in `maxilun-motion`, `ai-interface-primitives.md` in `maxilun-frontend`, `accessibility-remediation.md` in `maxilun-verify`, `metadata-remediation-checklist.md` in `maxilun-seo-audit`, `software-films-and-reels.md` in `maxilun-cinecode`, `software-photography-frames.md` in `maxilun-studio`) and 3 executable static auditors (`motion_perf_audit.py`, `a11y_audit.py`, `metadata_audit.py`) with deterministic test coverage in `scripts/test-suite.py`.
+
 ### Changed
 - **OSI-approved Apache-2.0 License**: Migrated repository license from *Maxilun Free-to-Use License* to **Apache License, Version 2.0** (`LICENSE`, `NOTICE`, `package.json`, `pyproject.toml`, all 28 `SKILL.md` frontmatters, `README.md`, `README.id.md`, `CONTRIBUTING.md`, and `scripts/test-suite.py`). Third-party `vendor/100x/` retains its upstream MIT license (`vendor/100x/LICENSE` and `vendor/100x/NOTICE.md`).
 - **Open-Source Governance & Packaging**: Added `SECURITY.md`, `CODE_OF_CONDUCT.md`, `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md`, `pyproject.toml` + `MANIFEST.in` (`maxilun` / `maxilun-harness` scripts), and Node `bin/` wrappers (`bin/maxilun.js`, `bin/maxilun-harness.js`); hardened `.github/workflows/validate-skills.yml` (`persist-credentials: false`, `timeout-minutes: 15`, package validation).

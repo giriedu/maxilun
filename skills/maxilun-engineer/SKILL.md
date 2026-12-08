@@ -2,10 +2,11 @@
 name: maxilun-engineer
 description: >
   Implements production code, fixes bugs at their root cause, builds focused features,
-  and performs measured refactors with the smallest diff that meets the acceptance criteria.
-  Use it for any direct coding task: writing, changing, fixing, or restructuring code.
+  performs measured refactors, and ports polyglot codebases or builds spec-first CLIs in Rust
+  with differential verification. Use it for direct coding, refactoring, or Rust migration tasks.
   Triggers: "/maxilun-engineer", "tulis kode", "write code", "buat fitur", "build a feature",
-  "fix bug", "refactor kode", "refactor code", "implementasikan fungsi", "implement a function".
+  "fix bug", "refactor kode", "refactor code", "implementasikan fungsi", "implement a function",
+  "port to rust", "migrasi ke rust", "rewrite in rust", "rust cli", "rust migration".
 metadata:
   version: "1.3.0"
   ecosystem: maxilun
@@ -26,6 +27,9 @@ metadata:
     - references/root-cause-convergence.md
     - references/refactoring-cutover-discipline.md
     - references/systematic-tdd-debugging.md
+    - references/rust-porting-and-batching.md
+    - references/rust-whole-app-and-spec-cli.md
+    - references/rust-polyglot-traps.md
 ---
 
 # Maxilun Engineer: Senior Code Implementation
@@ -136,6 +140,17 @@ Apply `references/refactoring-cutover-discipline.md`:
   1. The `file:line` change point at the root cause, with the engineering reason.
   2. Caller/import verification (`callsIn:` / `importersOf:`) via `maxilun-knowledge-graph`, confirming every affected caller was updated and the dead weight left by the cutover was deleted.
   3. Deterministic before/after reproduction evidence (for bug fixes) and the actual results of the tests, typecheck, or smoke check you ran, or a list of specific checks for `maxilun-verify` to run.
+
+## 7. Polyglot Rust Porting & Spec-First Rust CLIs
+
+When porting hot paths, migrating an existing app to Rust, or building a spec-first Rust CLI:
+- Load `references/rust-porting-and-batching.md` for profile-first triage (avoiding FFI micro-port overhead), explicit end states (`replace` / `bindings` / `scaffold`), bug-preserving golden characterization (`cases.jsonl`), multicore batch classes (`FnBatch`/`FnIndex`), and shadow-mode rollout.
+- Load `references/rust-whole-app-and-spec-cli.md` for whole-app pure-Rust rewrites (architectural ADR interview, front-door strangler harness, obligation ledger, standalone lift) or spec-first greenfield Rust CLIs.
+- Load `references/rust-polyglot-traps.md` before writing Rust code for any of the 11 source runtimes (TS/JS, Python, Go, Ruby, Java, Kotlin, C, PHP, C#, PowerShell, Swift).
+- Prove every unit and binary with the bundled zero-dependency gate:
+  `<python> "<skill-dir>/scripts/rust_port_gate.py" audit <crate-dir> [--original <orig>] [--run-cargo]`
+  `<python> "<skill-dir>/scripts/rust_port_gate.py" diff <cases.jsonl> -- <cmd...>`
+  `<python> "<skill-dir>/scripts/rust_port_gate.py" obligations <ledger.json>`
 
 ## Related Skills
 

@@ -29,6 +29,7 @@ metadata:
     - references/campaign-graphic-specs.md
     - references/product-offer-discovery.md
     - references/proposals-and-webinars.md
+    - references/software-photography-frames.md
 ---
 
 # Maxilun Studio: Campaign Graphics, Product Discovery, Proposals & Webinars
@@ -62,6 +63,7 @@ Explicit user instructions and project rule files take precedence; no section of
 | Deliverable | Open First | Companion When Needed |
 |---|---|---|
 | Social posts, carousels, posters, banners, multi-platform resize/export | `references/campaign-graphic-specs.md` | `../maxilun-craft/references/tokens.md`, `../maxilun-craft/references/tells.md` |
+| Photorealistic software product photography, angled desk shots, close-up UI macros, measured device staging | `references/software-photography-frames.md` | `../maxilun-craft/references/design-engineering-canvases.md`, `../maxilun-blender/SKILL.md` |
 | Idea validation, audience JTBD, digital product / service / template packaging, launch readiness | `references/product-offer-discovery.md` | `../maxilun-growth/references/strategy-positioning.md` |
 | Client brief intake, freelance/agency proposal, pricing breakdown, webinar or live workshop deck | `references/proposals-and-webinars.md` | `../maxilun-content/SKILL.md`, `../maxilun-docsmith/SKILL.md` |
 
