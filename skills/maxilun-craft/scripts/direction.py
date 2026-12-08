@@ -390,7 +390,7 @@ def _cell(text: str) -> str:
     return str(text).replace("|", "/").replace("\n", " ")
 
 
-def render_table(chosen, excluded, domain, seed, mode, n) -> str:
+def render_table(chosen, excluded, domain, seed, mode, n, motion_requested: bool = False) -> str:
     head = ("| # | Direction | Topology | Ground | Palette | Devices | Type: system / network | Imagery | Motion | Density | Fit |\n"
             "|---|---|---|---|---|---|---|---|---|---|---|")
     rows = []
@@ -421,13 +421,19 @@ def render_table(chosen, excluded, domain, seed, mode, n) -> str:
     out.append("Pick one, write it into the Brief as Direction=<id> (topology, palette recipe, devices, type "
                "choice by Delivery), then run: direction.py --record <id> --project <name>.")
     out.append("Candidates are starting points: adapt to the Origin, and justify any change in DECISIONS.")
+    if motion_requested:
+        out.append("USER-REQUESTED MOTION PRECEDENCE ACTIVE: Load ../maxilun-motion/references/ui-motion-recipes.md and "
+                   "composable-motion-primitives.md; implement real compositor-only micro-interactions (sliding active nav/tab indicator, "
+                   "tactile press scale, smooth filter/panel transitions, metric/bar reveal with prefers-reduced-motion) and pass "
+                   "slopscan.py --require-motion.")
     return "\n".join(out)
 
 
-def render_json(chosen, excluded, domain, seed, mode) -> str:
+def render_json(chosen, excluded, domain, seed, mode, motion_requested: bool = False) -> str:
     refs, groups = reference_picks(domain, seed, chosen[0][1]) if chosen else ([], [])
     return json.dumps({
         "domain": domain, "seed": seed, "excluded": excluded, "device_overlap": mode,
+        "motion_requested": motion_requested,
         "design_md_refs": refs, "design_md_groups": groups,
         "candidates": [{**d, "fit_score": score, "fit": fit_label(score)} for score, d in chosen],
     }, indent=2, ensure_ascii=False)
@@ -492,6 +498,12 @@ def selftest() -> int:
         top = pick(directions, dom, dom, 3, [])[0][0]
         assert top[0] > 0, f"English domain {dom!r} still scores as wildcard"
     assert pick(directions, "cooperative savings", "s", 1, [])[0][0][1]["id"] != "senja-sinema", "coop must not lead with cinema"
+    # Operational/gov/school directions must not force Georgia serif or motion: none.
+    op_ids = {"stempel-dinas", "buku-kas", "rapor-kertas", "tabungan-angka", "klinik-skala"}
+    for d in directions:
+        if d["id"] in op_ids:
+            assert "georgia" not in d["type"]["system"].lower(), f"{d['id']} still prescribes Georgia"
+            assert not d["motion"].lower().startswith("none"), f"{d['id']} still disables motion"
     refs, grp = reference_picks("fintech payment dashboard", "s", directions[0])
     assert refs and all((HERE.parent / "references" / "design-md" / r).exists() for r in refs), "design-md picks missing"
     a = pick(directions, "xyz tidak dikenal", "alpha", 3, [])[0]
@@ -539,6 +551,7 @@ def main(argv=None) -> int:
     ap.add_argument("--n", type=int, default=3, help=f"candidates, 1..{MAX_N} (default 3)")
     ap.add_argument("--history", help=f"history file (default {DEFAULT_HISTORY} in cwd)")
     ap.add_argument("--json", action="store_true", help="emit JSON instead of a markdown table")
+    ap.add_argument("--motion-requested", action="store_true", help="user explicitly requested micro-interactions/motion")
     ap.add_argument("--record", metavar="DIRECTION_ID", help="append a chosen direction to history")
     ap.add_argument("--project", help="project name for --record")
     ap.add_argument("--selftest", action="store_true")
@@ -568,9 +581,9 @@ def main(argv=None) -> int:
     entries = load_history(hist_path)
     chosen, excluded, mode = pick(directions, args.domain, seed, args.n, entries)
     if args.json:
-        print(render_json(chosen, excluded, args.domain, seed, mode))
+        print(render_json(chosen, excluded, args.domain, seed, mode, motion_requested=args.motion_requested))
     else:
-        print(render_table(chosen, excluded, args.domain, seed, mode, args.n))
+        print(render_table(chosen, excluded, args.domain, seed, mode, args.n, motion_requested=args.motion_requested))
     return 0 if chosen else 1
 
 

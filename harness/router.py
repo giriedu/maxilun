@@ -171,7 +171,7 @@ class MaxilunRouter:
             ])
             if is_ui_intent or any(k in p for k in ["next.js", "nextjs", "react", "app router", "rsc", "server action", "html", "css", "web"]):
                 companions.append("maxilun-frontend")
-            if any(k in p for k in ["3d", "three.js", "r3f", "webgl", "motion", "animasi", "scrolltrigger", "gsap", "framer motion"]):
+            if any(k in p for k in ["3d", "three.js", "r3f", "webgl", "motion", "animasi", "scrolltrigger", "gsap", "framer motion", "micro interaction", "micro-interaction", "mikro interaksi", "lebih hidup"]):
                 companions.append("maxilun-motion")
             if is_ui_intent:
                 companions.append("maxilun-verify")

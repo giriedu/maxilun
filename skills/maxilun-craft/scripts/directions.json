@@ -9,9 +9,9 @@
       "ground": "white-clinical",
       "register": "utility",
       "type": {
-        "system": "Georgia, 'Times New Roman', serif for headings and numerals; system-ui, 'Segoe UI', sans-serif for labels; tabular-nums on every figure",
+        "system": "system-ui, 'Segoe UI', sans-serif at semibold weight for headings; ui-monospace with tabular-nums on every figure",
         "network": {
-          "display": "Source Serif 4",
+          "display": "IBM Plex Sans",
           "text": "Public Sans",
           "mono": "IBM Plex Mono"
         }
@@ -27,7 +27,7 @@
         "margin-notes"
       ],
       "imagery": "none or a single photographed document; numbers are the picture",
-      "motion": "none except a 120ms row highlight; totals update in place",
+      "motion": "120ms row hover/selection highlight, 160ms sliding filter/tab indicator, and smooth in-place tabular numeral transitions on filter changes (respects prefers-reduced-motion)",
       "density": "dense",
       "domain_affinity": [
         "koperasi",
@@ -107,9 +107,9 @@
       "ground": "mid-tone",
       "register": "utility",
       "type": {
-        "system": "system-ui, 'Segoe UI', sans-serif; Georgia for note titles",
+        "system": "system-ui, 'Segoe UI', sans-serif at bold weight for note titles; ui-monospace for notice IDs",
         "network": {
-          "display": "Young Serif",
+          "display": "Hanken Grotesk",
           "text": "Atkinson Hyperlegible",
           "mono": "Spline Sans Mono"
         }
@@ -155,11 +155,11 @@
       "ground": "white-clinical",
       "register": "utility",
       "type": {
-        "system": "Georgia, 'Times New Roman', serif for titles; system-ui for the form text; tabular-nums for scores",
+        "system": "system-ui, 'Segoe UI', sans-serif at bold weight for titles; tabular-nums for scores and IDs",
         "network": {
-          "display": "Literata",
+          "display": "Figtree",
           "text": "Source Sans 3",
-          "mono": "Courier Prime"
+          "mono": "IBM Plex Mono"
         }
       },
       "palette": {
@@ -173,7 +173,7 @@
         "margin-notes"
       ],
       "imagery": "none in working views; a school photo slot only on the public landing",
-      "motion": "none; focus rings carry the feedback",
+      "motion": "140ms active-tab indicator slide, 120ms tactile press feedback on primary actions, and 180ms inline validation/drawer transitions (respects prefers-reduced-motion)",
       "density": "regular",
       "domain_affinity": [
         "sekolah",
@@ -207,7 +207,7 @@
       "ground": "saturated-field",
       "register": "utility",
       "type": {
-        "system": "system-ui, 'Segoe UI', Arial, sans-serif; Georgia for the masthead only",
+        "system": "system-ui, 'Segoe UI', Arial, sans-serif; bold tight-tracked grotesque for headings; ui-monospace for document numbers",
         "network": {
           "display": "Libre Franklin",
           "text": "Noto Sans",
@@ -225,7 +225,7 @@
         "cropped-photo-slot"
       ],
       "imagery": "real photo slots for the office or place; no portraits of officials unless supplied; seal is a labelled sample until the real emblem file arrives",
-      "motion": "none; focus rings and visited-link colour carry the feedback",
+      "motion": "150ms sliding active-nav indicator, 120ms tactile press scale on primary actions, 180ms smooth filter/panel transitions, and crisp focus-visible rings (respects prefers-reduced-motion)",
       "density": "regular",
       "domain_affinity": [
         "pemerintah",
@@ -258,7 +258,7 @@
       "type": {
         "system": "system-ui, 'Segoe UI', sans-serif; ui-monospace for plot ids and coordinates",
         "network": {
-          "display": "Bitter",
+          "display": "Red Hat Display",
           "text": "Karla",
           "mono": "DM Mono"
         }
@@ -1026,7 +1026,7 @@
         "tab-dividers"
       ],
       "imagery": "no stock people; diagrams as inline SVG; any patient image is a supplied, consented slot",
-      "motion": "none beyond focus and selection; no animated numbers",
+      "motion": "140ms active-queue row highlight, 160ms detail-drawer reveal, and 120ms tactile press confirmation on triage actions (respects prefers-reduced-motion)",
       "density": "dense",
       "domain_affinity": [
         "kesehatan",
@@ -1259,10 +1259,10 @@
       "ground": "tinted-light",
       "register": "utility",
       "type": {
-        "system": "system-ui, 'Segoe UI Variable', Arial, sans-serif with tabular-nums; Georgia for the single large balance",
+        "system": "system-ui, 'Segoe UI Variable', Arial, sans-serif with heavy tabular-nums for the single large balance; ui-monospace for transaction codes",
         "network": {
-          "display": "Newsreader",
-          "text": "Schibsted Grotesk",
+          "display": "Schibsted Grotesk",
+          "text": "IBM Plex Sans",
           "mono": "Martian Mono"
         }
       },
@@ -1277,7 +1277,7 @@
         "tab-dividers"
       ],
       "imagery": "none; charts are line drawings with direct labels",
-      "motion": "none except an in-place balance update",
+      "motion": "180ms smooth balance/metric transition, 140ms active-segment slide, and 120ms tactile press scale on actions (respects prefers-reduced-motion)",
       "density": "regular",
       "domain_affinity": [
         "fintech",
@@ -1357,11 +1357,11 @@
       "register": "showcase",
       "register_notes": "One amber light source only: a static radial pool behind the focused row or hero photo plus a hairline edge light; no blur filters, no second glow, ticker stops under reduced motion.",
       "type": {
-        "system": "Georgia, 'Times New Roman', serif for dish and event names; system-ui, 'Segoe UI', sans-serif for details and prices",
+        "system": "system-ui, 'Segoe UI', sans-serif for menu items; Georgia only when offline editorial warmth is explicitly requested",
         "network": {
-          "display": "Fraunces",
-          "text": "DM Sans",
-          "mono": "DM Mono"
+          "display": "Bricolage Grotesque",
+          "text": "Albert Sans",
+          "mono": "IBM Plex Mono"
         }
       },
       "palette": {
@@ -2034,9 +2034,9 @@
       "register": "showcase",
       "register_notes": "Real photography is the depth: full-bleed images under small glass pills and one scrim at 40 percent; at most two blurred pills at once with an opaque fallback; panels are flat white, with no gradients or glow.",
       "type": {
-        "system": "Georgia, 'Times New Roman', serif for destination and property names; system-ui, 'Segoe UI', sans-serif for pills and details; tabular-nums on prices and dates",
+        "system": "system-ui, 'Segoe UI', sans-serif with tight-tracked bold display titles and crisp captions",
         "network": {
-          "display": "Fraunces",
+          "display": "Instrument Sans",
           "text": "Hanken Grotesk",
           "mono": "IBM Plex Mono"
         }

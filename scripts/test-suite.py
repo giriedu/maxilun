@@ -1776,6 +1776,128 @@ def test_slopscan_rules():
     for rule in ("legacy-motion", "state-pointer-tracking", "gsap-no-cleanup", "no-reduced-motion"):
         if rule not in tsx_hits:
             failures.append(f"{rule} not reported on comp.tsx")
+
+    # Verify L-013 rules: --require-motion, accent-border-stripe, serif-dashboard-cliche, and divide-x 4-col KPI strip
+    with tempfile.TemporaryDirectory() as tmpd2:
+        bad_dash = Path(tmpd2) / "dashboard.tsx"
+        bad_dash.write_text(
+            "export function DasborDana() {\n"
+            "  return (\n"
+            "    <div className='bg-white rounded-xl border-l-4 border-emerald-700 p-6'>\n"
+            "      <h1 className='font-serif text-2xl'>Dasbor Kebutuhan Dana Sarpras</h1>\n"
+            "      <button type='button'>Ekspor XLSX</button>\n"
+            "      <div className='grid grid-cols-4 divide-x'>\n"
+            "        <div className='p-4'><span className='text-2xl tabular-nums'>2.078</span><span>58%</span></div>\n"
+            "        <div className='p-4'><span className='text-2xl tabular-nums'>554</span><span>15%</span></div>\n"
+            "        <div className='p-4'><span className='text-2xl tabular-nums'>506</span><span>14%</span></div>\n"
+            "        <div className='p-4'><span className='text-2xl tabular-nums'>455</span><span>13%</span></div>\n"
+            "      </div>\n"
+            "    </div>\n"
+            "  );\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        res_dash = run_py(SKILLS_DIR / "maxilun-craft" / "scripts" / "slopscan.py", [str(bad_dash), "--require-motion", "--json"])
+        if res_dash.returncode != 1:
+            failures.append(f"slopscan --require-motion must fail on bad_dash (rc={res_dash.returncode})")
+        else:
+            dash_rules = {f["rule"] for f in json.loads(res_dash.stdout)["findings"]}
+            for req_rule in ("shallow-motion", "accent-border-stripe", "serif-dashboard-cliche", "symmetric-kpi-strip"):
+                if req_rule not in dash_rules:
+                    failures.append(f"{req_rule} not reported on bad_dash (got {sorted(dash_rules)})")
+
+        good_dash = Path(tmpd2) / "good-dash.tsx"
+        good_dash.write_text(
+            "// :root { --bg: oklch(0.98 0.005 240); }\n"
+            "export function GoodDash() {\n"
+            "  const reduced = useReducedMotion();\n"
+            "  return (\n"
+            "    <main className='min-h-dvh p-6'>\n"
+            "      <h1 className='text-2xl font-semibold'>Dasbor Sarpras</h1>\n"
+            "      <button className='focus-visible:ring-2 active:scale-[0.98] transition-transform' onClick={() => {}}>\n"
+            "        <span data-layout='layoutId'>Ekspor</span>\n"
+            "      </button>\n"
+            "      <div className='grid grid-cols-12 gap-4'>\n"
+            "        <section className='col-span-8'>Lead Spotlight</section>\n"
+            "        <aside className='col-span-4'>Queue</aside>\n"
+            "      </div>\n"
+            "    </main>\n"
+            "  );\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        res_good = run_py(SKILLS_DIR / "maxilun-craft" / "scripts" / "slopscan.py", [str(good_dash), "--require-motion", "--json"])
+        if res_good.returncode != 0:
+            failures.append(f"slopscan --require-motion rejected clean good_dash: {res_good.stdout}")
+
+        # Verify L-014 rules: mono-prose-abuse, topbar-crowding, brutalist-wireframe-cliche, and Plus Jakarta Sans allowed
+        bad_wire = Path(tmpd2) / "wireframe.tsx"
+        bad_wire.write_text(
+            "<style>.bg{background-image:linear-gradient(to right, #eee 1px, transparent 1px);background-size:24px 24px}</style>\n"
+            "<header className='flex items-center'>\n"
+            "  <a href='/1'>Antrean</a><a href='/2'>Dasbor</a><a href='/3'>Sheet</a>\n"
+            "  <a href='/4'>WA</a><a href='/5'>Unit</a><a href='/6'>Pengguna</a>\n"
+            "  <button>Notif</button><button>Keluar</button>\n"
+            "</header>\n"
+            "<p className='font-mono text-sm'>Satu catatan terverifikasi untuk seluruh ruang kelas dan fasilitas sekolah.</p>\n"
+            "<button className='bg-black text-white'>Masuk ke aplikasi</button>\n",
+            encoding="utf-8",
+        )
+        res_wire = run_py(SKILLS_DIR / "maxilun-craft" / "scripts" / "slopscan.py", [str(bad_wire), "--json"])
+        wire_rules = {f["rule"] for f in json.loads(res_wire.stdout)["findings"]}
+        for req_rule in ("mono-prose-abuse", "topbar-crowding", "brutalist-wireframe-cliche"):
+            if req_rule not in wire_rules:
+                failures.append(f"{req_rule} not reported on wireframe.tsx (got {sorted(wire_rules)})")
+
+        pjs_html = Path(tmpd2) / "pjs.html"
+        pjs_html.write_text(
+            '<style>:root{--font-ui:"Plus Jakarta Sans",sans-serif}</style><main><p>Bersih</p></main>\n',
+            encoding="utf-8",
+        )
+        pjs_rules = {f["rule"] for f in json.loads(run_py(SKILLS_DIR / "maxilun-craft" / "scripts" / "slopscan.py", [str(pjs_html), "--json"]).stdout)["findings"]}
+        if "default-font" in pjs_rules:
+            failures.append("Plus Jakarta Sans should be permitted without default-font warning")
+
+        render_src = (SKILLS_DIR / "maxilun-craft" / "scripts" / "render.py").read_text(encoding="utf-8")
+        for probe_key in ("header_clashes", "text_overflow_clip", "sticky_occlusion"):
+            if probe_key not in render_src:
+                failures.append(f"render.py missing DOM collision probe '{probe_key}'")
+
+        # Verify L-015: single active:scale- cannot spoof --require-motion; filter-card-bloat & login-split-stat-cliche flagged
+        weak_motion = Path(tmpd2) / "weak-motion.tsx"
+        weak_motion.write_text(
+            "// :root { --bg: #fff; }\n"
+            "export function WeakDash() {\n"
+            "  return (\n"
+            "    <main className='p-6'>\n"
+            "      <h1>Dasbor Dana</h1>\n"
+            "      <div className='bg-white rounded-xl p-6 shadow-sm'>\n"
+            "        <select><option>Semua</option></select>\n"
+            "        <input placeholder='2027' />\n"
+            "      </div>\n"
+            "      <button className='focus-visible:ring-2 active:scale-[0.98]' onClick={() => {}}>Ekspor</button>\n"
+            "      <section className='grid grid-cols-2'>\n"
+            "        <div className='grid grid-cols-3'><div>239</div><div>5</div><div>22</div></div>\n"
+            "        <form><label>Kata sandi</label><input type='password' /><button>Masuk</button></form>\n"
+            "      </section>\n"
+            "    </main>\n"
+            "  );\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        res_weak = run_py(SKILLS_DIR / "maxilun-craft" / "scripts" / "slopscan.py", [str(weak_motion), "--require-motion", "--json"])
+        weak_rules = {f["rule"] for f in json.loads(res_weak.stdout)["findings"]}
+        if res_weak.returncode != 1:
+            failures.append(f"slopscan --require-motion must reject lone active:scale- (rc={res_weak.returncode})")
+        for req_rule in ("insufficient-motion-depth", "filter-card-bloat", "login-split-stat-cliche"):
+            if req_rule not in weak_rules:
+                failures.append(f"{req_rule} not reported on weak-motion.tsx (got {sorted(weak_rules)})")
+
+    from harness.router import MaxilunRouter
+    r_ui_motion = MaxilunRouter().route("maxilun audit UI UX nya dan redesign total agar UI UX jadi lebih hidup gunakan micro interaction dan motion")
+    if r_ui_motion.primary_owner != "maxilun-craft" or "maxilun-motion" not in r_ui_motion.companions:
+        failures.append(f"router failed to pair maxilun-craft + maxilun-motion on motion redesign request: {r_ui_motion.primary_owner} / {r_ui_motion.companions}")
+
     bare_py_rx = re.compile(r"`python3?\s+(?:\.\./[\w-]+/)?scripts/[^`]+`")
     for sm in sorted(SKILLS_DIR.glob("*/SKILL.md")):
         if bare_py_rx.search(sm.read_text(encoding="utf-8")):

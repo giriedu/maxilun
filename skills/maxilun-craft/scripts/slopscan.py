@@ -5,6 +5,8 @@ Usage:
   slopscan.py <file-or-dir> [more paths]   scan UI source files
   slopscan.py <path> --json                machine-readable output
   slopscan.py <path> --strict              warnings also fail (exit 1)
+  slopscan.py <path> --require-motion      user asked for motion/micro-interactions: missing
+                                           tactile motion becomes an error (exit 1)
   slopscan.py <path> --register showcase   staged/rich register: gradient, glow, glass, blobs,
                                            800-900 weight, oversize type become notes; adds
                                            discipline checks (default register: utility)
@@ -38,9 +40,10 @@ SPACING_PREFIX = (r"(?:p[xytrbl]?|m[xytrbl]?|gap(?:-[xy])?|space-[xy]|"
 
 # What a model picks when nobody chose. Matched only as the primary family, so a
 # system-stack fallback like `"Segoe UI", Roboto, sans-serif` stays quiet.
+# Deliberate modern UI grotesques (Plus Jakarta Sans, DM Sans, Geist, Manrope, Outfit,
+# IBM Plex Sans, Figtree, Instrument Sans, Hanken Grotesk, Public Sans) are permitted.
 SATURATED_FONTS = (r"Inter|Roboto|Open[ _+]Sans|Poppins|Montserrat|Lato|Nunito|Space[ _+]Grotesk|"
-                   r"Plus[ _+]Jakarta[ _+]Sans|DM[ _+]Sans|Outfit|Manrope|Sora|Geist(?:[ _+](?:Sans|Mono))?|"
-                   r"Satoshi|Urbanist|Lexend|Playfair[ _+]Display|Instrument[ _+]Serif|Fraunces|Syne|"
+                   r"Urbanist|Playfair[ _+]Display|Instrument[ _+]Serif|Fraunces|Syne|"
                    r"Clash[ _+]Display|JetBrains[ _+]Mono|Fira[ _+]Code|Space[ _+]Mono")
 
 # (id, level, regex, message, fix)
@@ -364,7 +367,7 @@ def _showcase_pass(text, lines, findings, add):
             "oversize display type", SHOWCASE_HINT)
 
 
-def scan_file(path, register="utility"):
+def scan_file(path, register="utility", require_motion=False):
     findings, stats = [], {}
     try:
         raw_text = open(path, encoding="utf-8", errors="ignore").read()
@@ -483,17 +486,116 @@ def scan_file(path, register="utility"):
             "%d generic white rounded cards with light borders/shadows (LAY-014)" % white_cards,
             "declare an authentic archetype (e.g. Technical Ledger, Deep Space Obsidian, Swiss High-Contrast); avoid generic white boxes on light-gray background")
 
-    # Multiline Symmetric 4/5 KPI Card Strip (LAY-017)
+    # Multiline Symmetric 4/5 KPI Card Strip (LAY-017) — covers both rounded cards and flat divide-x stat strips
     for m_kpi in re.finditer(r"\b(?:md:|lg:|xl:)?grid-cols-(?:4|5)\b[\s\S]{0,650}", text, re.I):
         window = m_kpi.group(0)
         if not re.search(r"\bcol-span-(?:2|3|4|5|6|7|8)\b", window):
             card_children = len(re.findall(r"\brounded-(?:lg|xl|2xl|3xl)\b[^\"'>]*(?:p-|border|bg-|shadow)", window))
-            if card_children >= 2 and not any(f["rule"] == "symmetric-kpi-strip" for f in findings):
+            flat_stat_strip = (
+                bool(re.search(r"\bdivide-x\b", window))
+                and bool(re.search(r"tabular-nums|%|Rp\s|\btext-(?:xl|2xl|3xl)\b", window))
+            )
+            if (card_children >= 2 or flat_stat_strip) and not any(f["rule"] == "symmetric-kpi-strip" for f in findings):
                 ln = text[:m_kpi.start()].count("\n") + 1
                 add("symmetric-kpi-strip", E, ln,
-                    "symmetrical 4 or 5 KPI card strip across parent/child nodes (LAY-017)",
+                    "symmetrical 4 or 5 KPI strip across equal columns (LAY-017)",
                     "rank the metrics: let the one that matters lead (wider, alone, or as a chart) and set the rest as a quiet ledger row",
                     window.splitlines()[0][:80])
+
+    # Decorative colored accent stripe on white cards (border-l-4 / border-t-4 AI card cliché)
+    if not is_svg:
+        m_stripe = re.search(
+            r"(?:bg-white|rounded-(?:lg|xl|2xl))[^\"'\n>]*\bborder-[lt]-(?:4|\[[3-6]px\])\b|"
+            r"\bborder-[lt]-(?:4|\[[3-6]px\])\b[^\"'\n>]*(?:bg-white|rounded-(?:lg|xl|2xl))|"
+            r"\.(?:card|panel|kpi|stat|login)[^\{]{0,40}\{[^\}]{0,260}border-(?:left|top)\s*:\s*[3-6]px\s+solid\b",
+            text, re.I,
+        )
+        if m_stripe:
+            ln = text[:m_stripe.start()].count("\n") + 1
+            add("accent-border-stripe", W, ln,
+                "decorative thick left/top accent border stripe on white card (AI template cliché)",
+                "use tonal surface elevation, typography weight, or spacing hierarchy instead of colored card stripes",
+                m_stripe.group(0).splitlines()[0][:80])
+
+        # Editorial serif on operational / government / admin dashboards
+        is_dashboard_view = bool(re.search(
+            r"\b(?:dasbor|dashboard|sidebar|anggaran|verifikasi|rekap|ekspor|kpi|admin)\b", text, re.I
+        ))
+        m_serif_dash = re.search(
+            r"(?:font-family\s*:\s*[^;\n}]*(?:Georgia|Times New Roman|Newsreader|Source Serif|Literata|Bitter)|"
+            r"\bfont-serif\b)",
+            text, re.I,
+        )
+        if is_dashboard_view and m_serif_dash:
+            ln = text[:m_serif_dash.start()].count("\n") + 1
+            add("serif-dashboard-cliche", W, ln,
+                "editorial serif font used on an operational/admin dashboard or KPI screen",
+                "use crisp institutional sans-serif (IBM Plex Sans, Public Sans, Libre Franklin, Figtree, Hanken Grotesk, Plus Jakarta Sans) + tabular-nums; reserve serifs for editorial/publication products",
+                m_serif_dash.group(0)[:80])
+
+        # Monospace abused on body paragraphs / prose descriptions (wireframe AI cliché)
+        m_mono_prose = re.search(
+            r"<p\b[^>]*\bfont-mono\b[^>]*>([^<]{24,})</p>|"
+            r"<(?:div|span|small|figcaption)\b[^>]*\bfont-mono\b[^>]*>([A-Za-z][^<>{}\n]{35,})</(?:div|span|small|figcaption)>",
+            text, re.I,
+        )
+        if m_mono_prose:
+            ln = text[:m_mono_prose.start()].count("\n") + 1
+            add("mono-prose-abuse", W, ln,
+                "monospace font applied to prose paragraph or subtitle (reads like raw AI wireframe)",
+                "use the UI sans-serif family for paragraphs/subtitles; reserve monospace strictly for IDs, code, or tabular numeric tokens",
+                m_mono_prose.group(0).splitlines()[0][:80])
+
+        # Crowded horizontal topbar (>= 7 interactive controls in one top header/nav row)
+        for m_hdr in re.finditer(r"<(?:header|nav)\b([^>]*)>([\s\S]{0,2800}?)</(?:header|nav)>", text, re.I):
+            h_attrs, h_body = m_hdr.group(1), m_hdr.group(2)
+            if re.search(r"\b(?:flex-col|sidebar|w-64|w-60|w-56)\b", h_attrs, re.I):
+                continue
+            ctrl_count = len(re.findall(r"<(?:a|button|Link|NavLink)\b", h_body))
+            if ctrl_count >= 7 and not any(f["rule"] == "topbar-crowding" for f in findings):
+                ln = text[:m_hdr.start()].count("\n") + 1
+                add("topbar-crowding", W, ln,
+                    f"horizontal topbar crowds {ctrl_count} interactive items in one row (risks text overlap & clipping)",
+                    "apps with >= 5 navigation routes + account/utility controls must use a collapsible left sidebar rail",
+                    m_hdr.group(0).splitlines()[0][:80])
+
+        # Brutalist grid-paper + pure black #111 wireframe cliché on operational/public apps
+        has_grid_paper = bool(re.search(
+            r"linear-gradient\([^)]*1px,\s*transparent\s+1px\)|background-size\s*:\s*(?:16|20|24|28|32|40)px\s+(?:16|20|24|28|32|40)px",
+            text, re.I,
+        ))
+        has_stark_black_cta = bool(re.search(
+            r"<button\b[^>]*\b(?:bg-black|bg-neutral-950|bg-zinc-950|bg-\[#111|#000\])",
+            text, re.I,
+        ))
+        if is_dashboard_view and has_grid_paper and has_stark_black_cta:
+            add("brutalist-wireframe-cliche", W, 1,
+                "grid-paper background + stark black CTA on operational/public app (AI brutalist wireframe cliché)",
+                "use a cohesive institutional accent colour, soft two-layer neutral surface elevation, and crisp sans-serif hierarchy",
+                "grid-paper + bg-black CTA")
+
+        # Filter bar bloated inside a giant padded white rounded card on dashboards
+        m_fcard = re.search(
+            r"<(?:div|section|form)\b[^>]*\bbg-white\b[^>]*\brounded-(?:xl|2xl)\b[^>]*\bp-(?:5|6|8)\b[^>]*>[\s\S]{0,1200}?"
+            r"(?:<select\b[\s\S]{0,600}?<select\b|<select\b[\s\S]{0,600}?<input\b)",
+            text, re.I,
+        )
+        if is_dashboard_view and m_fcard:
+            ln = text[:m_fcard.start()].count("\n") + 1
+            add("filter-card-bloat", W, ln,
+                "dashboard filter bar wrapped in a heavy padded white card pushes primary data below the fold",
+                "use a compact single-row inline filter toolbar without a separate card wrapper so primary charts/tables sit above the fold",
+                m_fcard.group(0).splitlines()[0][:80])
+
+        # 50/50 split login cliché with 3 static stat numbers on a solid wall
+        is_login_view = bool(re.search(r"\b(?:masuk|login|sign\s*in|kata\s*sandi|password|portal\s*masuk)\b", text, re.I))
+        if is_login_view and re.search(r"\b(?:lg:|md:)?grid-cols-2\b", text) and re.search(r"\bgrid-cols-3\b", text):
+            m_ls = re.search(r"\bgrid-cols-3\b", text)
+            ln = text[:m_ls.start()].count("\n") + 1 if m_ls else 1
+            add("login-split-stat-cliche", W, ln,
+                "generic 50/50 split login with 3 static stat counters on a solid wall (stock AI auth template)",
+                "use a focused single-canvas auth stage or replace the 3 static counters with a real domain artifact (interactive preview or spatial map)",
+                "grid-cols-2 + grid-cols-3 login split")
 
     # Multiline Symmetric 3-Card Triad (LAY-008)
     for m_tri in re.finditer(r"\b(?:md:|lg:)?grid-cols-3\b[\s\S]{0,800}", text, re.I):
@@ -516,18 +618,44 @@ def scan_file(path, register="utility"):
         if not any(f["rule"] == "generic-button" and f["line"] == ln for f in findings):
             add("generic-button", I, ln, "generic button label", "verb + object, e.g. 'Simpan data siswa'", m_btn.group(0)[:80])
 
-    tactile_rx = re.compile(
-        r"cubic-bezier\(0\.16,\s*1,\s*0\.3,\s*1\)|layoutId|useSpring|useAnimationControls|"
-        r"staggerChildren|beforeChildren|dragConstraints|active:scale-|translate3d\(|"
-        r"rotateX\(|radial-gradient\([^)]*circle at|gridTemplateRows|grid-template-rows|"
-        r"requestAnimationFrame|@keyframes\s+\w+", re.I
+    choreo_rx = re.compile(
+        r"@keyframes\s+\w+|staggerChildren|beforeChildren|\bAnimatePresence\b|\binitial\s*=\s*\{\{|\bwhileInView\s*=|\banimate-\[|gsap\.(?:from|fromTo|to|timeline)\s*\(",
+        re.I,
     )
-    has_tactile = bool(tactile_rx.search(text))
-    is_interactive_view = bool(re.search(r"<button|<a\s|<input|onClick", text)) and len(lines) >= 45
-    if is_interactive_view and not has_tactile and path.lower().endswith((".tsx", ".jsx", ".vue", ".svelte", ".html")):
-        add("shallow-motion", I, 1,
-            "no motion primitives found in an interactive screen",
-            "check the renders: add motion only where a state change is otherwise hard to follow (ui-motion-recipes.md)")
+    stateful_rx = re.compile(
+        r"\blayoutId\b|\buseSpring\b|\buseMotionValue\b|\buseAnimationControls\b|\bViewTransition\b|\bstartViewTransition\b|"
+        r"gridTemplateRows|grid-template-rows|linear\(\s*0\s*,|cubic-bezier\(0\.16,\s*1,\s*0\.3,\s*1\)|data-\[state=open\]|requestAnimationFrame",
+        re.I,
+    )
+    tactile_ctrl_rx = re.compile(
+        r"active:scale-|\bwhileTap\b|\bwhileHover\b|hover:-translate-y-|hover:translate-y-|translate3d\(|rotateX\(|radial-gradient\([^)]*circle at|dragConstraints",
+        re.I,
+    )
+    has_choreo = bool(choreo_rx.search(text))
+    has_stateful = bool(stateful_rx.search(text))
+    has_tactile_ctrl = bool(tactile_ctrl_rx.search(text))
+    motion_cats = int(has_choreo) + int(has_stateful) + int(has_tactile_ctrl)
+    has_tactile = has_choreo or has_stateful or has_tactile_ctrl
+    has_deep_motion = motion_cats >= 2 and (has_choreo or has_stateful)
+
+    is_interactive_view = bool(re.search(r"<button|<a\s|<input|onClick", text)) and len(lines) >= (12 if require_motion else 45)
+    if is_interactive_view and path.lower().endswith((".tsx", ".jsx", ".vue", ".svelte", ".html")):
+        if not has_tactile:
+            add("shallow-motion", E if require_motion else I, 1,
+                "no tactile micro-interactions or motion primitives found in an interactive screen"
+                + (" (--require-motion active)" if require_motion else ""),
+                "load ../maxilun-motion/references/ui-motion-recipes.md and composable-motion-primitives.md to add compositor-only motion with prefers-reduced-motion")
+        elif require_motion and not has_deep_motion:
+            missing = []
+            if not has_choreo:
+                missing.append("entrance/data reveal choreography (@keyframes, AnimatePresence, initial->animate stagger)")
+            if not has_stateful:
+                missing.append("stateful transition (layoutId, useSpring, grid-template-rows, spring cubic-bezier/linear)")
+            if not has_tactile_ctrl:
+                missing.append("tactile pointer feedback (active:scale-, whileTap/whileHover, hover:-translate-y)")
+            add("insufficient-motion-depth", E, 1,
+                "only 1 superficial motion signal found under --require-motion (e.g. lone active:scale- without real choreography/transitions)",
+                "add at least 2 motion layers including entrance/stateful transitions: " + "; ".join(missing))
 
     has_heavy_motion = bool(re.search(r"@keyframes\b|\bmotion\.|\bm\.[a-z]+\b|\bgsap\.|\bScrollTrigger\b|\banimate-(?:pulse|bounce|spin|ping)", text))
     has_gsap = bool(re.search(r"\bgsap\.(?:to|from|fromTo|timeline|matchMedia)\s*\(|\bScrollTrigger\.create\s*\(", text))
@@ -536,6 +664,9 @@ def scan_file(path, register="utility"):
     stats["motion"] = bool(re.search(r"(?:transition\s*:|@keyframes\b|\banimate-(?:pulse|ping|bounce|spin)|\bmotion\.|\bgsap\.)", text))
     stats["heavy_motion"] = has_heavy_motion
     stats["tactile_motion"] = has_tactile
+    stats["motion_choreo"] = has_choreo
+    stats["motion_stateful"] = has_stateful
+    stats["motion_tactile_ctrl"] = has_tactile_ctrl
     stats["reduced"] = bool(re.search(r"@media\s*\([^)]*prefers-reduced-motion|motion-reduce:|motion-safe:|"
                                       r"useReducedMotion|reducedMotion", text))
     stats["interactive"] = bool(re.search(r"<button|<a\s|<input|onClick", text))
@@ -659,7 +790,7 @@ def main(argv):
         print("%.2f:1  %s" % (r, verdict))
         return 0 if r >= 4.5 else 1
 
-    as_json, strict = "--json" in argv, "--strict" in argv
+    as_json, strict, require_motion = "--json" in argv, "--strict" in argv, "--require-motion" in argv
     paths = [a for a in argv if not a.startswith("--")]
     if not paths:
         print(__doc__)
@@ -669,10 +800,11 @@ def main(argv):
         print("no UI source files found")
         return 2
 
-    findings, agg = [], {"motion": False, "reduced": False, "interactive": False,
-                         "focus": False, "tokens": False}
+    findings, agg = [], {"motion": False, "tactile_motion": False, "motion_choreo": False,
+                         "motion_stateful": False, "motion_tactile_ctrl": False,
+                         "reduced": False, "interactive": False, "focus": False, "tokens": False}
     for f in files:
-        fs, st = scan_file(f, register)
+        fs, st = scan_file(f, register, require_motion=require_motion)
         findings += fs
         for k in agg:
             agg[k] = agg[k] or st.get(k, False)
@@ -682,6 +814,13 @@ def main(argv):
                          "message": msg, "fix": fix, "sample": ""})
     all_svg = all(f.lower().endswith(".svg") for f in files)
     has_per_file_rm_warn = any(f["rule"] == "no-reduced-motion" for f in findings)
+    agg_motion_cats = int(agg["motion_choreo"]) + int(agg["motion_stateful"]) + int(agg["motion_tactile_ctrl"])
+    has_project_deep_motion = agg_motion_cats >= 2 and (agg["motion_choreo"] or agg["motion_stateful"])
+    if not all_svg and require_motion and agg["interactive"] and not has_project_deep_motion:
+        if not any(f["rule"] in ("shallow-motion", "insufficient-motion-depth") for f in findings):
+            project("missing-requested-motion", E,
+                    "user requested motion/micro-interactions (--require-motion) but project lacks >=2 motion layers (entrance/stateful + tactile)",
+                    "implement entrance/data reveal + stateful transitions (layoutId/useSpring/keyframes) + tactile feedback with prefers-reduced-motion")
     if not all_svg and agg["motion"] and not agg["reduced"] and not has_per_file_rm_warn:
         project("no-reduced-motion", W, "motion present but no reduced-motion handling",
                 "add the global prefers-reduced-motion guard")

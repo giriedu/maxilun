@@ -213,6 +213,7 @@ def with_playwright(
                     print(f"{spng}  (squint {w}px: blur 6px + grey)")
 
             svg_metrics = {"clashes": 0, "clipped": 0}
+            dom_metrics = {"header_clashes": 0, "text_overflow_clip": 0, "sticky_occlusion": 0}
             if is_svg:
                 svg_metrics = page.evaluate("""() => {
                     const svg = document.querySelector('svg');
@@ -230,6 +231,65 @@ def with_playwright(
                             if (hit(r, boxes[j].r)) clashes++;
                     }
                     return {clashes, clipped};
+                }""")
+            else:
+                dom_metrics = page.evaluate("""() => {
+                    const isVis = (el) => {
+                        const cs = getComputedStyle(el);
+                        if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity || '1') === 0) return false;
+                        const r = el.getBoundingClientRect();
+                        return r.width > 1 && r.height > 1;
+                    };
+                    // 1. Header/top-nav sibling overlap (e.g. nav link colliding with notification icon)
+                    let header_clashes = 0;
+                    const bars = [...document.querySelectorAll('header, nav')].filter(b => {
+                        if (!isVis(b)) return false;
+                        const r = b.getBoundingClientRect();
+                        return r.top < 120 && r.height <= 140 && r.width > 240;
+                    });
+                    for (const bar of bars) {
+                        const items = [...bar.querySelectorAll('a, button, [role="button"]')].filter(isVis);
+                        for (let i = 0; i < items.length; i++) {
+                            for (let j = i + 1; j < items.length; j++) {
+                                if (items[i].contains(items[j]) || items[j].contains(items[i])) continue;
+                                const a = items[i].getBoundingClientRect();
+                                const b = items[j].getBoundingClientRect();
+                                const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+                                const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+                                if (ox > 2 && oy > 2) header_clashes++;
+                            }
+                        }
+                    }
+                    // 2. Controls/badges whose text spills outside their own border box
+                    let text_overflow_clip = 0;
+                    const ctrlEls = [...document.querySelectorAll('header a, header button, nav a, nav button, header span, nav span, button')].filter(isVis);
+                    for (const el of ctrlEls) {
+                        if (el.scrollWidth > el.clientWidth + 3 && el.clientWidth > 0) {
+                            const cs = getComputedStyle(el);
+                            if (cs.overflowX !== 'auto' && cs.overflowX !== 'scroll') {
+                                text_overflow_clip++;
+                            }
+                        }
+                    }
+                    // 3. Sticky/fixed top header overlapping main content controls/headings below it
+                    let sticky_occlusion = 0;
+                    const stickyBar = [...document.querySelectorAll('header, nav')].find(el => {
+                        if (!isVis(el)) return false;
+                        const cs = getComputedStyle(el);
+                        const r = el.getBoundingClientRect();
+                        return (cs.position === 'sticky' || cs.position === 'fixed') && r.top <= 4 && r.height >= 32 && r.width >= window.innerWidth * 0.5;
+                    });
+                    if (stickyBar) {
+                        const hr = stickyBar.getBoundingClientRect();
+                        const targets = [...document.querySelectorAll('main h1, main h2, main label, main input, main select, main button')].filter(el => !stickyBar.contains(el) && isVis(el));
+                        for (const el of targets.slice(0, 16)) {
+                            const r = el.getBoundingClientRect();
+                            if (r.top < hr.bottom - 2 && r.bottom > hr.top + 2) {
+                                sticky_occlusion++;
+                            }
+                        }
+                    }
+                    return {header_clashes, text_overflow_clip, sticky_occlusion};
                 }""")
 
             if idx == len(widths) - 1:
@@ -266,7 +326,17 @@ def with_playwright(
 
             console_errors.extend(vp_console_errors)
             page_errors.extend(vp_page_errors)
-            passed = overflow <= 0 and not vp_page_errors and not vp_console_errors and not metrics["emptyBody"] and svg_metrics["clashes"] == 0 and svg_metrics["clipped"] == 0
+            passed = (
+                overflow <= 0
+                and not vp_page_errors
+                and not vp_console_errors
+                and not metrics["emptyBody"]
+                and svg_metrics["clashes"] == 0
+                and svg_metrics["clipped"] == 0
+                and dom_metrics["header_clashes"] == 0
+                and dom_metrics["text_overflow_clip"] == 0
+                and dom_metrics["sticky_occlusion"] == 0
+            )
             results.append({
                 "w": w,
                 "h": h,
@@ -278,6 +348,9 @@ def with_playwright(
                 "empty_body": metrics["emptyBody"],
                 "svg_text_clashes": svg_metrics["clashes"],
                 "svg_text_clipped": svg_metrics["clipped"],
+                "header_clashes": dom_metrics["header_clashes"],
+                "text_overflow_clip": dom_metrics["text_overflow_clip"],
+                "sticky_occlusion": dom_metrics["sticky_occlusion"],
                 "page_errors": len(vp_page_errors),
                 "console_errors": len(vp_console_errors),
                 "passed": passed,
@@ -286,6 +359,12 @@ def with_playwright(
                 note = f"  HORIZONTAL OVERFLOW {overflow}px" if overflow > 0 else "  no horizontal overflow"
                 if is_svg:
                     note += f"  svg_text_clashes={svg_metrics['clashes']} svg_text_clipped={svg_metrics['clipped']}"
+                elif any(dom_metrics.values()):
+                    note += (
+                        f"  DOM_COLLISIONS(header_clashes={dom_metrics['header_clashes']},"
+                        f" text_overflow_clip={dom_metrics['text_overflow_clip']},"
+                        f" sticky_occlusion={dom_metrics['sticky_occlusion']})"
+                    )
                 print(f"{png}  ({w}x{h}){note}")
             page.close()
         for st in states or []:
