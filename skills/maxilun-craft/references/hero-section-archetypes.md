@@ -68,6 +68,19 @@ The domain compositions below are examples only. Select, adapt, or reject them f
 - **Visual Motif**: Deep charcoal (`oklch(0.11 0.01 265)`), razor-sharp monospace metadata tracks, zero fake 3D particle meshes (`CMP-016`).
 - **Interactive Centerpiece**: Interactive command/prompt preset switcher that streams deterministic AST/execution trace lines with `tabular-nums` latency metrics.
 
+### `HERO-CINEMATIC-06`: Full-Bleed Atmospheric Hero + Overlapping Sculpted Dock (`references/creative-website-craft.md` Archetype A & E)
+- **Target Domain**: Travel, Real Estate, Multi-Service Booking, Hospitality, Consumer Platforms, Product Launches.
+- **Visual Motif**: Full-bleed art-directed photography or 3D miniature diorama (generated in one cohesive batch via `references/creative-website-craft.md` §2 when user assets are not provided) with measured directional scrim (`>= 4.5:1`), floating translucent navbar, mixed two-colour or upright+italic display headline, and 1–2 floating contextual callout cards.
+- **Interactive Centerpiece**: An **overlapping `-mt-12` sculpted search/command dock** (with optional inverted-corner upper category tab ear and `layoutId` active indicator) bridging hero imagery and the first content band.
+
+### `HERO-DIAGONAL-07`: Diagonal `clip-path` Chapters & Pop-Out Subject (`references/creative-website-craft.md` Archetype B)
+- **Target Domain**: Gaming, Esports, Hardware Launches, Automotive, Creative Studios, Bold Youth Brands.
+- **Visual Motif**: Bold alternating full-bleed color chapters (deep ink, bright off-white, saturated brand field) sliced by angled `clip-path: polygon(...)` seams rather than flat horizontal boxes, with a featured character or product cutout breaking cleanly across the section edge (`z-20`).
+
+### `HERO-ORGANIC-08`: Sculpted SVG Contour / Brush-Mask Editorial Hero (`references/creative-website-craft.md` Archetype C & D)
+- **Target Domain**: Eco-Tourism, Lifestyle, Cultural Portals, Conservation, Architecture, Boutique Hospitality.
+- **Visual Motif**: Hero visual framed inside an organic SVG `<clipPath>` wave contour or painterly brush-stroke `<mask>`, paired with curved SVG wave dividers, asymmetric photo collages, mixed upright + italic serif accent headlines, and a full-bleed tinted mid-page impact band.
+
 ---
 
 ## 3. Blueprint A (`HERO-EDTECH-01`): Split-Screen Live Academic & CBT Ledger Hero

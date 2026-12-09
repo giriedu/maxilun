@@ -2037,6 +2037,26 @@ def test_slopscan_rules():
         if res_st.returncode != 0 or "sterile-centered-auth" in st_rules:
             failures.append(f"L-018 staged creative login should pass under --register showcase (rc={res_st.returncode}, rules={sorted(st_rules)})")
 
+        # Verify L-019: generate_assets.py offline --self-test & --plan batch manifest
+        gen_py = SKILLS_DIR / "maxilun-craft" / "scripts" / "generate_assets.py"
+        if run_py(gen_py, ["--self-test"]).returncode != 0:
+            failures.append("generate_assets.py --self-test failed")
+        mf_path = Path(tmpd2) / "assets-manifest.json"
+        mf_path.write_text(json.dumps({
+            "style_anchor": "Editorial coastal photography, warm sunlit turquoise water, crisp shadows",
+            "assets": [
+                {"filename": "hero.png", "role": "hero", "aspect_ratio": "16:9", "alt": "Coastal cliffs at sunrise", "prompt": "Wide ocean cliff horizon with open sky on left"},
+                {"filename": "card-1.png", "role": "card", "aspect_ratio": "4:3", "alt": "Wooden island dock", "prompt": "Clear lagoon with timber jetty"},
+            ],
+        }), encoding="utf-8")
+        res_plan = run_py(gen_py, ["--manifest", str(mf_path), "--workspace", tmpd2, "--out", "public/images", "--plan"])
+        if res_plan.returncode != 0:
+            failures.append(f"generate_assets.py --plan failed: {res_plan.stderr}")
+        else:
+            plan_data = json.loads(res_plan.stdout)
+            if plan_data.get("batch_count") != 2 or "Editorial coastal photography" not in plan_data["assets"][0]["prompt"]:
+                failures.append(f"generate_assets.py --plan returned unexpected payload: {plan_data}")
+
     from harness.router import MaxilunRouter
     r_ui_motion = MaxilunRouter().route("maxilun audit UI UX nya dan redesign total agar UI UX jadi lebih hidup gunakan micro interaction dan motion")
     if r_ui_motion.primary_owner != "maxilun-craft" or "maxilun-motion" not in r_ui_motion.companions:
@@ -2051,6 +2071,15 @@ def test_slopscan_rules():
         or "SYS-004" not in r_ui_scroll.pre_flight
     ):
         failures.append(f"router failed L-016/L-018 scroll redesign routing/pre_flight: {r_ui_scroll.primary_owner} / {r_ui_scroll.companions} / {r_ui_scroll.pre_flight}")
+    r_web_creative = MaxilunRouter().route("maxilun buat website travel landing page yang creative dengan hero sinematik dan animasi scroll")
+    if (
+        r_web_creative.primary_owner != "maxilun-craft"
+        or "maxilun-motion" not in r_web_creative.companions
+        or "creative-website-craft.md" not in r_web_creative.pre_flight
+        or "generate_assets.py" not in r_web_creative.pre_flight
+        or "--register showcase" not in r_web_creative.pre_flight
+    ):
+        failures.append(f"router failed L-019 creative website routing/pre_flight: {r_web_creative.primary_owner} / {r_web_creative.companions} / {r_web_creative.pre_flight}")
 
     bare_py_rx = re.compile(r"`python3?\s+(?:\.\./[\w-]+/)?scripts/[^`]+`")
     for sm in sorted(SKILLS_DIR.glob("*/SKILL.md")):

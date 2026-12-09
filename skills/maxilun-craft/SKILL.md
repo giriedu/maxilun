@@ -71,6 +71,7 @@ metadata:
     - references/tactile-micro-craft.md
     - references/design-engineering-canvases.md
     - references/creative-dashboard-archetypes.md
+    - references/creative-website-craft.md
 ---
 
 # Maxilun Craft: Interfaces Decided, Not Averaged
@@ -121,7 +122,7 @@ In Repair, read the request before planning. An explicit "redesign", "rombak UI/
 
 | Task | Open first (in order) | Open later only if the task reaches it |
 |---|---|---|
-| Landing or marketing page | `references/visual-devices.md`, `references/hero-section-archetypes.md`, `references/patterns.md` (landing) | `references/design-md/by-problem.md`, `references/motion.md` |
+| Landing, brand website, portfolio, or marketing page | `references/creative-website-craft.md`, `references/hero-section-archetypes.md`, `references/visual-devices.md` | `references/patterns.md` (landing), `references/design-md/by-problem.md`, `references/motion.md` |
 | Dashboard, back-office, data table, or app redesign | `references/creative-dashboard-archetypes.md`, `references/patterns.md` (dashboard, table), `references/surface-state-topology.md` | `references/bento-dashboard-recipes.md`, `references/cognitive-friction-audit.md` |
 | Form, onboarding, checkout | `references/patterns.md` (form), `references/resilient-interaction-recovery.md`, `references/task-flow-choreography.md` | `references/cognitive-friction-audit.md` |
 | Mobile-first or low-end Android | `references/component-mobile-patterns.md`, `references/platform-surface-specs.md` | `references/interaction-telemetry-benchmarks.md` |
@@ -171,7 +172,7 @@ Eleven lines derived from the product in front of you.
 - **Voice.** Three adjectives plus one boundary, like `steady, plain, local - serious but not stern`. Words that fit every product are not allowed: clean, modern, minimal, sleek, premium, elegant, professional, simple.
 - **Origin.** Where the visual material comes from, in priority order: (1) the real brand when one exists; (2) the operational workflow and modern precision software references (`references/design-md/by-problem.md`: `dub`, `stripe`, `linear.app`, `mercury`, `ibm`, `tailscale`, `vercel`); (3) local culture and domain terminology for tone, accent hue, and data hierarchy. For operational web apps, never turn Origin into skeuomorphic warm-cream paper, graph-paper grid lines, or numbered `01/02/03` archive stamps.
 - **Density.** Airy, regular, or dense, with the reason. Tools used daily by trained people are dense; pages seen once by strangers are airy.
-- **Register.** `showcase` (Creative Product Hybrid — default for total redesigns, creative refreshes, interactive/motion requests, executive dashboards, and brand/hero surfaces: sculpted shells, bespoke SVG charts/illustrations, airy layered shadows, single-family tonal gradients, and one dramatic dark/saturated contrast anchor under `references/creative-dashboard-archetypes.md` and `references/showcase-registers.md`; scan with `--register showcase`) or `utility` (austere, flat, dense data-entry tools only when the user asks for minimal spreadsheet restraint).
+- **Register.** `showcase` (Creative Product Hybrid — default for total redesigns, creative refreshes, interactive/motion requests, executive dashboards, landing pages, websites, and brand/hero surfaces: sculpted shells, bespoke SVG charts/illustrations, **autonomous batch visual asset generation** via `references/creative-website-craft.md` + `scripts/generate_assets.py` or parallel host `image-generator` calls, airy layered shadows, single-family tonal gradients, and dramatic contrast anchors under `references/creative-dashboard-archetypes.md` and `references/showcase-registers.md`; scan with `--register showcase`) or `utility` (austere, flat, dense data-entry tools only when the user asks for minimal spreadsheet restraint).
 - **Direction.** Name the visual direction in one line and where it comes from: a `scripts/direction.py` candidate (id), `references/design-archetypes.md`, `references/hallmark-themes.md`, `references/hero-section-archetypes.md`, `references/domain-recipe-matrix.md`, `references/domain-briefs/`, or the analyses in `references/design-md/` are candidates, not presets. Take what fits the Origin, and say what you rejected and why. A direction copied whole (its font pair, theme, and recipes unchanged) fails the Swap test by construction. Unchosen generic slate or cream-and-green palettes are still banned.
 - **Visual device.** The one memorable structural idea the screen is built around (id from `references/visual-devices.md`: ledger rules, rubber-stamp, giant numerals, contour lines, ticket stub, and others) and how real imagery enters: a named photo slot, an SVG illustration per `references/feature-illustration.md`, or honest typography-only. A screen with neither device nor imagery plan is the tidy-but-anonymous failure.
 - **Spotlight.** The single element that receives the emphasis budget: one number, one chart, one action, one image. Naming it means everything else agrees to be quiet.

@@ -159,14 +159,18 @@ class MaxilunRouter:
             if any(k in p for k in ["utm", "launch", "funnel", "pricing"]):
                 companions.append("maxilun-growth")
 
-        elif any(k in p for k in ["landing page", "desain ui", "redesign", "redesain", "rombak", "revamp", "overhaul", "ganti ui", "komponen ui", "sistem desain", "ui/ux", "tampilan", "dashboard", "halaman web", "website", "logo svg", "brand identity", "ganti tema", "ubah tema", "tema baru"]):
+        elif any(k in p for k in ["landing page", "desain ui", "redesign", "redesain", "rombak", "revamp", "overhaul", "ganti ui", "komponen ui", "sistem desain", "ui/ux", "tampilan", "dashboard", "halaman web", "website", "company profile", "portofolio", "portfolio", "hero section", "logo svg", "brand identity", "ganti tema", "ubah tema", "tema baru"]):
             owner = "maxilun-craft"
             rationale = "Domain-authentic visual design, OKLCH tokens, 6 UI states, or brand assets."
             pre_flight = "Select Archetype from references/design-archetypes.md, select matching design systems from references/design-md/, and verify tokens."
-            is_ui_intent = any(k in p for k in [
+            is_website_intent = any(k in p for k in [
+                "landing page", "website", "halaman web", "company profile",
+                "portofolio", "portfolio", "hero section", "hero "
+            ])
+            is_ui_intent = is_website_intent or any(k in p for k in [
                 "redesign", "redesain", "rombak", "revamp", "overhaul",
                 "ganti ui", "tampilan baru", "ganti tema", "ubah tema",
-                "tema baru", "desain ulang", "landing page", "buat ui", "bikin ui",
+                "tema baru", "desain ulang", "buat ui", "bikin ui",
                 "buat halaman", "bikin halaman", "dashboard baru"
             ])
             wants_motion = any(k in p for k in [
@@ -180,7 +184,10 @@ class MaxilunRouter:
                 companions.append("maxilun-frontend")
             if wants_motion:
                 companions.append("maxilun-motion")
-            if is_ui_intent:
+            if is_website_intent:
+                companions.append("maxilun-verify")
+                pre_flight += " Open references/creative-website-craft.md and references/hero-section-archetypes.md; generate a cohesive visual asset batch (parallel host image-generator calls or scripts/generate_assets.py) instead of bare placeholders, and enforce Redesign != Reskin (SYS-004)."
+            elif is_ui_intent:
                 companions.append("maxilun-verify")
                 pre_flight += " Enforce Redesign != Reskin (SYS-004): open references/creative-dashboard-archetypes.md, pick a sculpted archetype with >=2 distinct SVG visualizations and >=1 contrast anchor, and change >=2 structural layout primitives per page (report BEFORE -> AFTER topology)."
             if wants_motion:
