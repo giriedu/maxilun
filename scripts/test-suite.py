@@ -855,6 +855,37 @@ def test_harness_functional():
             print(f"  ❌ MaxilunRouter failed on Android mobile routing: got {route_mob.primary_owner}")
             return False
 
+        route_mascot_direction = router.route(
+            "Define character direction and page-role matrix for an Android app."
+        )
+        if route_mascot_direction.primary_owner != "maxilun-mascot-ui":
+            print(f"  ❌ Android mascot direction routing failed: got {route_mascot_direction.primary_owner}")
+            return False
+
+        route_android_mascot = router.route(
+            "Implement a Kotlin Jetpack Compose Android app with a mascot on every page."
+        )
+        if route_android_mascot.primary_owner != "maxilun-mobile" or "maxilun-mascot-ui" not in route_android_mascot.companions:
+            print(f"  ❌ Android mascot implementation routing failed: {route_android_mascot.primary_owner} / {route_android_mascot.companions}")
+            return False
+
+        route_android_mascot_redesign = router.route(
+            "Redesign UI aplikasi Android dengan maskot di setiap halaman."
+        )
+        if route_android_mascot_redesign.primary_owner != "maxilun-craft" or "maxilun-mascot-ui" not in route_android_mascot_redesign.companions or "maxilun-mobile" not in route_android_mascot_redesign.companions:
+            print(f"  ❌ Android mascot redesign routing failed: {route_android_mascot_redesign.primary_owner} / {route_android_mascot_redesign.companions}")
+            return False
+
+        route_web_mascot = router.route("Redesign landing page website dengan mascot")
+        if route_web_mascot.primary_owner != "maxilun-craft" or "maxilun-mascot-ui" in route_web_mascot.companions:
+            print(f"  ❌ Web mascot request entered Android mascot skill: {route_web_mascot.primary_owner} / {route_web_mascot.companions}")
+            return False
+
+        route_android_without_mascot = router.route("Buat Android app tanpa mascot")
+        if route_android_without_mascot.primary_owner != "maxilun-mobile" or "maxilun-mascot-ui" in route_android_without_mascot.companions:
+            print(f"  ❌ Negated mascot request triggered mascot skill: {route_android_without_mascot.primary_owner} / {route_android_without_mascot.companions}")
+            return False
+
         route_iot = router.route("Setup firmware ESP32 sensor suhu MQTT")
         if route_iot.primary_owner != "maxilun-iot":
             print(f"  ❌ MaxilunRouter failed on ESP32 IoT routing: got {route_iot.primary_owner}")

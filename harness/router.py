@@ -82,6 +82,28 @@ class MaxilunRouter:
                     return True
             return False
 
+        android_request = any(k in p for k in ["android", "jetpack compose", "kotlin android", "apk"])
+        mascot_mentioned = any(k in p for k in ["maskot", "mascot", "karakter", "character"])
+        mascot_negated = bool(re.search(
+            r"\b(?:tanpa|jangan(?:\s+(?:pakai|gunakan))?|tidak(?:\s+(?:perlu|pakai|gunakan))?|gak(?:\s+(?:perlu|usah|pakai))?|nggak(?:\s+(?:perlu|usah|pakai))?|no|without)\s+(?:a\s+)?(?:maskots?|mascots?|karakter|characters?)\b",
+            p,
+        ))
+        mascot_requested = mascot_mentioned and not mascot_negated
+        mascot_skill_named = "maxilun-mascot-ui" in p
+        mascot_direction_only = (
+            android_request
+            and mascot_requested
+            and any(k in p for k in [
+                "character direction", "page-role matrix", "character system",
+                "mascot system", "mascot ui", "desain maskot", "sistem karakter",
+                "sistem mascot", "sistem maskot", "pose maskot",
+            ])
+            and not any(k in p for k in [
+                "redesign", "redesain", "rombak", "revamp", "buat aplikasi",
+                "bikin aplikasi", "build app", "implement app", "buat ui", "bikin ui",
+            ])
+        )
+
         if match_tokens(["hunt", "bug bounty", "pentest", "uji penetrasi", "idor", "attack surface", "poc exploit", "dast", "audit kerentanan", "bounty", "vulnerability hunting", "security gate", "release gate", "gerbang keamanan"]):
             owner = "maxilun-hunt"
             rationale = "Adversarial vulnerability hunting, attack surface verification, and 7-Question Gate proof triage."
@@ -159,7 +181,7 @@ class MaxilunRouter:
             if any(k in p for k in ["landing", "pricing page", "onboarding"]):
                 companions.append("maxilun-craft")
 
-        elif match_tokens(["mascot ui", "android mascot", "mascot-led", "desain maskot", "maskot aplikasi", "character direction", "page-role matrix"]) or ("mascot" in p and any(k in p for k in ["android", "compose", "mobile", "screen", "page", "app"])):
+        elif mascot_skill_named or mascot_direction_only:
             owner = "maxilun-mascot-ui"
             rationale = "Original mascot character direction and per-page/state character role matrix for mascot-led Android apps."
             companions.extend(["maxilun-craft", "maxilun-mobile"])
@@ -197,6 +219,10 @@ class MaxilunRouter:
             wants_scroll = any(k in p for k in ["scroll", "animasi scroll", "scrolltrigger", "scroll reveal"])
             if is_ui_intent or any(k in p for k in ["next.js", "nextjs", "react", "app router", "rsc", "server action", "html", "css", "web"]):
                 companions.append("maxilun-frontend")
+            if android_request:
+                companions.append("maxilun-mobile")
+                if mascot_requested:
+                    companions.append("maxilun-mascot-ui")
             if wants_motion:
                 companions.append("maxilun-motion")
             if is_website_intent:
@@ -250,7 +276,7 @@ class MaxilunRouter:
             owner = "maxilun-mobile"
             rationale = "Native Android/iOS or cross-platform mobile application development."
             pre_flight = "Check thread isolation (MainActor / Dispatchers.IO) and verify touch ergonomics & lifecycle memory bounds."
-            if any(k in p for k in ["maskot", "mascot", "karakter", "character"]):
+            if android_request and mascot_requested:
                 companions.append("maxilun-mascot-ui")
                 pre_flight += " Load maxilun-mascot-ui for original character direction and the per-page role matrix; maxilun-craft owns the visual system and maxilun-mobile owns implementation."
 

@@ -93,6 +93,7 @@ Splitting one page or one feature across four or five specialists dilutes contex
    - *Automation, n8n, webhook workflow* → load `../maxilun-n8n/SKILL.md`. Validate workflows with `n8n_validate.py`.
    - *Animation, spring physics, Three.js, WebGL* → load `../maxilun-motion/SKILL.md`. Animate composite properties only and respect `prefers-reduced-motion`.
    - *Mobile (Android, iOS, RN, Flutter)* → load `../maxilun-mobile/SKILL.md`. Keep touch targets at 44pt/48dp and respect safe-area insets.
+   - *Android app with a requested mascot* → load `../maxilun-mascot-ui/SKILL.md` for the character and route matrix; keep `maxilun-craft` as visual owner and `maxilun-mobile` as native implementation owner. Load the mascot skill only for positive mascot requests, not web pages or requests that exclude a mascot.
    - *RAG, vector search, prompt evals, LLM judge* → load `../maxilun-ai/SKILL.md`. Choose retrieval from the eval: hybrid dense+BM25 when exact terms matter, and measure before adding a reranker.
    - *Refactor, module boundaries, system architecture* → load `../maxilun-architect/SKILL.md`. Write an OpenAPI contract when a public API changes and an ADR when a decision is expensive to reverse; an internal refactor needs neither.
 3. **Target Deliverable Matrix & Anti-Evasion Invariant**:

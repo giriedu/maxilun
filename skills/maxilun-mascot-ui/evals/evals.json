@@ -4,10 +4,10 @@
     {
       "id": 1,
       "prompt": "Define an original mascot character system and page-role matrix for our Android habit-tracking app across Onboarding, Home, Add Habit, Streak Detail, and Settings, taking inspiration from Headspace warmth and Tailscale clarity.",
-      "expected_output": "Produces an original character sheet (silhouette, face language, palette relationship, pose set, safe areas) and a per-page/state matrix covering all 5 pages with loading/populated/empty/pending/error/recovery states, explicitly listing adapted vs rejected reference qualities without copying either brand.",
+      "expected_output": "Produces an original character sheet (silhouette, face language, pose set, safe areas) and a mascot-role matrix for all 5 product routes, listing only applicable states for each route and explicitly separating adapted from rejected reference qualities without copying either brand.",
       "assertions": [
         "defines one original character silhouette, palette relationship, and reusable pose set",
-        "maps all 5 pages with explicit mascot role, placement, and state variations",
+        "maps every product route with a role and placement; includes only applicable state variations",
         "separates adapted reference qualities from rejected ones without imitating reference brands",
         "hands off visual tokens and Android Compose implementation to maxilun-craft and maxilun-mobile"
       ]
