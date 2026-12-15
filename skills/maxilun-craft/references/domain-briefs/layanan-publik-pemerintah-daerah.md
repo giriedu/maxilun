@@ -19,12 +19,12 @@
 Hierarchy: task search, popular services, requirement checklist, form, tracking. Office hours and address always reachable.
 
 ## Objects and Origin material
-- Loket service counters with queue number tickets, papan alur layanan (flow signs on walls), map of the kecamatan, folder odner with colour tabs, surat with kop, nomor surat, tembusan, stempel basah and tanda tangan block; ruled form paper with box fields.
-- Signage: green or blue wayfinding boards with white arrows, pictograms for toilet/ramp/queue.
-- Draw: queue ticket, wayfinding sign blocks, form boxes, stamp-and-signature stack. Avoid garuda/regional emblems unless supplied by the client; no sacred or ceremonial motifs.
+- Loket service counters, queue tickets, wayfinding flow signs, service tracking slips, and clear stage checklists supply terminology and task structure.
+- Signage: crisp institutional green or deep blue wayfinding anchors with clear vector pictograms and high-contrast typography.
+- Draw modern service-app craft (soft elevated service cards with vector icons, clean tracking timeline, contrast hero action card) rather than skeuomorphic warm-cream paper or double-line `kop surat` wireframes. Avoid garuda/regional emblems unless supplied by the client; no sacred or ceremonial motifs.
 
 ## Layout topologies that fit
-- **Task index** (searchable list of services grouped by life event) with a plain list, not tiles of icons.
+- **Icon-backed service cards & searchable task index** grouped by life event (never stark `01 / 02 / 03` numbered text-only archive lists).
 - **Stepper + requirement checklist** for each application.
 - **Map/directory split** for office locations by kecamatan with hours.
 

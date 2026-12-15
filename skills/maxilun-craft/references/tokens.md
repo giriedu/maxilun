@@ -85,7 +85,7 @@ Choosing a family: start from the Voice, and write the reason next to it.
 | Crafted, regional, heritage | Fraunces only with a stated reason; Young Serif, Rozha One, Alegreya, Bitter | Carries a hand or print origin |
 | Accessibility first | Atkinson Hyperlegible, Lexend (with reason) | Letterforms designed to be told apart |
 
-The table is a starting shelf, not an answer. The saturated defaults listed in `../SKILL.md` §4.3 (Inter, Space Grotesk, Geist, Plus Jakarta Sans, Poppins, DM Sans, JetBrains Mono and the rest) are left out on purpose; use one only with a reason only this product can claim.
+The table is a starting shelf, not an answer. Bare unstyled saturated defaults listed in `references/craft-layers.md` §4.3 (`Inter`, `Roboto`, `Open Sans`, `Poppins`, `Montserrat`, `Lato`, `Nunito`, `Space Grotesk`, `Urbanist`, `JetBrains Mono`) are left out on purpose; deliberate modern UI grotesques (`Plus Jakarta Sans`, `DM Sans`, `Figtree`, `IBM Plex Sans`, `Public Sans`, `Instrument Sans`, `Hanken Grotesk`, `Manrope`) are permitted whenever paired with deliberate scale, spacing, and tabular figures.
 
 Rules: one UI family, optionally one partner (mono for figures or a display
 face for headings). Load only the weights used. Never leave typography to naked `font-sans`
@@ -117,8 +117,8 @@ is pure grey and is the "nobody decided" answer.
 | `--text` | 0.200 | 0.940 |
 
 ```css
---bg: oklch(0.985 0.006 85);   /* example: paper-tinted */
---text: oklch(0.20 0.010 85);
+--bg: oklch(0.975 0.006 250);  /* example: crisp slate-tinted software canvas */
+--text: oklch(0.20 0.015 250);
 ```
 
 Provide hex fallbacks if old browsers matter (`python scripts/color.py oklch2hex`). The lightness values above are starting points: WCAG AA wins. Body text needs 4.5:1 and large text or control boundaries 3:1 against the surface they sit on; measure with `python scripts/color.py contrast <fg> <bg>` and move the lightness until it passes, even when that leaves the range in the table. Body text uses `--text` or

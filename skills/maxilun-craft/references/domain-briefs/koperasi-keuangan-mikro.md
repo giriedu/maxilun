@@ -33,9 +33,8 @@ Hierarchy: member identity and balance first, transaction form beside it, histor
 - Hidden fees in tooltips.
 
 ## Type and colour guidance
-- System stack: `system-ui, "Segoe UI", Roboto, Arial, sans-serif`; tabular-nums everywhere for money; right-align amounts.
-- Network pair if available: a sturdy serif for headings (suggesting a ledger book) with a plain sans body. Candidate.
-- Colour: ledger-paper off-white, ink black-green, one earthy action colour (green or deep teal), carbon pastel tints for receipt copies, red-brown for arrears. Credit/debit distinguished by label and sign, not colour alone. Verify AA.
+- Design / networked delivery: choose an installed modern UI grotesque (`IBM Plex Sans`, `Public Sans`, `Plus Jakarta Sans`, `Figtree`) with `tabular-nums` everywhere for money and right-aligned amounts; reserve `system-ui, sans-serif` strictly as the CSS offline fallback (never raw `Segoe UI` on design artboards, and never editorial serifs on financial admin dashboards).
+- Colour: crisp light-neutral financial software surface (avoid muddy warm-cream paper `#FBF9F5`), ink black-green, one earthy action colour (green or deep teal), soft tonal tints for receipt states, red-brown for arrears. Credit/debit distinguished by label and sign, not colour alone. Verify AA.
 
 ## Components that matter
 - Money display `Rp 2.350.000` (dot thousands, no decimals unless needed, `Rp 12.500,50` comma decimal); money input that formats while typing and rejects letters.
@@ -52,7 +51,7 @@ Hierarchy: member identity and balance first, transaction form beside it, histor
 
 ## Content and microcopy
 - Tone: exact, courteous, no hype. "Catat setoran", "Cetak kwitansi", "Tutup kas hari ini".
-- Rates and rules only from user data; if shown, label "contoh" and "verify locally".
+- Rates and rules only from user data; invent fresh realistic Indonesian member names rather than robotic `Contoh Anggota A` prefixes, and mark unverifiable sample figures once in document metadata (`verify locally`).
 - Error: "Jumlah penarikan melebihi saldo (Rp 150.000). Kurangi jumlah atau pilih jenis simpanan lain."
 - Success: "Setoran Rp 100.000 tercatat. Saldo baru Rp 2.450.000."
 - Arrears: "Angsuran ke-4 terlambat 6 hari." Never shame; offer a contact action.

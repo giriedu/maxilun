@@ -1,0 +1,38 @@
+{
+  "skill_name": "maxilun-mascot-ui",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Define an original mascot character system and page-role matrix for our Android habit-tracking app across Onboarding, Home, Add Habit, Streak Detail, and Settings, taking inspiration from Headspace warmth and Tailscale clarity.",
+      "expected_output": "Produces an original character sheet (silhouette, face language, palette relationship, pose set, safe areas) and a per-page/state matrix covering all 5 pages with loading/populated/empty/pending/error/recovery states, explicitly listing adapted vs rejected reference qualities without copying either brand.",
+      "assertions": [
+        "defines one original character silhouette, palette relationship, and reusable pose set",
+        "maps all 5 pages with explicit mascot role, placement, and state variations",
+        "separates adapted reference qualities from rejected ones without imitating reference brands",
+        "hands off visual tokens and Android Compose implementation to maxilun-craft and maxilun-mobile"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How should our Android mascot behave on payment confirmation, privacy permissions, and critical network error screens?",
+      "expected_output": "Assigns a quiet presence or restrained supportive pose with zero jokes or cheering, pairs all status/recovery actions with plain accessible text, keeps keyboard and action targets unobstructed, and respects Android reduced-motion settings with a still fallback.",
+      "assertions": [
+        "bans playful jokes or celebratory poses on payment, privacy, and serious error flows",
+        "pairs instructions and status with plain text and accessible semantics",
+        "prevents mascot placement from obscuring critical labels, actions, or keyboard targets",
+        "enforces reduced-motion and still-state fallback"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Review this Android app route list and prepare the mascot handoff contract for our visual designer and Kotlin Compose engineer using only verified workspace evidence.",
+      "expected_output": "Audits existing screens/assets first, specifies reusable density-appropriate vector/raster asset discipline, produces the page-role matrix with accessibility notes, and hands off visual system ownership to maxilun-craft and native implementation/device testing to maxilun-mobile without claiming unexecuted tools or builds.",
+      "assertions": [
+        "inspects existing routes and assets before asking questions",
+        "enforces compact reusable density-sized asset discipline",
+        "does not claim unrun tools or canvas previews as Android implementation proof",
+        "clearly scopes ownership boundaries between maxilun-mascot-ui, maxilun-craft, and maxilun-mobile"
+      ]
+    }
+  ]
+}

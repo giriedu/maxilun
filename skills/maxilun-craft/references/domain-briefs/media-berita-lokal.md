@@ -56,7 +56,7 @@ Hierarchy: headline, dateline (`Kab. Sukamaju, 28 November 2026`), byline, lede,
 - Buttons: "Baca selengkapnya", "Bagikan ke WhatsApp", "Laporkan kesalahan".
 - Empty: "Belum ada berita di rubrik ini."
 - Error: "Halaman tidak ditemukan. Coba cari atau kembali ke berita terbaru."
-- No invented articles, quotes, names or statistics; demo content labelled "contoh". Legal terms on press law or defamation: verify locally.
+- No invented articles, quotes, names or statistics; use realistic editorial demo copy (never robotic `Contoh Berita A`) and note demo status once in document metadata. Legal terms on press law or defamation: verify locally.
 
 ## Failure modes
 - Layout shift from ads and late images.

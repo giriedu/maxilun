@@ -53,7 +53,7 @@ Hierarchy: route and date, then departure list sorted by time, then price; at th
 - Tone: precise. "Cari tiket", "Pilih kursi", "Tunjukkan QR di gerbang".
 - Delay: "Keberangkatan mundur 25 menit. Perkiraan baru 14.55 WIB."
 - Error: "Kursi 12A baru saja dipesan orang lain. Pilih kursi lain; sisa 5."
-- Do not invent fares, routes or operators; labelled sample "contoh".
+- Do not invent fares, routes or operators; use realistic corridor examples (never robotic `Contoh Rute A`) and note sample status once in document metadata.
 
 ## Failure modes
 - Ticket that needs network to open.

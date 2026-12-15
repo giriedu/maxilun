@@ -95,16 +95,18 @@ LINE_RULES = [
                 r"|tracking-(?:wide|wider|widest)[^\"'`\n]*uppercase", re.I),
      "all-caps label with wide tracking", "sentence case in the secondary text role"),
     ("greeting", W,
-     re.compile(r"welcome back|selamat datang kembali|good (?:morning|afternoon|evening),", re.I),
-     "greeting headline", "name the page or the period instead"),
+     re.compile(r"welcome back|selamat datang kembali|selamat\s+(?:pagi|siang|sore|malam)\b|good (?:morning|afternoon|evening),", re.I),
+     "greeting headline", "name the page, workspace, or period instead"),
     ("hype", W,
      re.compile(r"\b(?:supercharge|seamless(?:ly)?|unlock (?:the|your)|effortless(?:ly)?|"
                 r"revolutioni[sz]e|game[- ]chang|next[- ]gen|cutting[- ]edge|ai[- ]powered|"
                 r"solusi terbaik|tingkatkan produktivitas|revolusioner|tanpa batas)\b", re.I),
      "hype vocabulary", "say what it does, for whom, in the users' words"),
     ("placeholder-data", W,
-     re.compile(r"lorem ipsum|john doe|jane doe|example@(?:email|example)\.com|\b123[,.]456\b", re.I),
-     "placeholder data left in", "plausible data for the domain and locale"),
+     re.compile(r"lorem ipsum|john doe|jane doe|example@(?:email|example)\.com|\b123[,.]456\b|"
+                r"\bcontoh\s+(?:siswa|alumni|wali|pengguna|user|guru|sekolah|warga|pasien|pelanggan)\s+[a-z0-9]\b|"
+                r"\(placeholder\)|\b08\d{2}-x{3,}-x{3,}\b", re.I),
+     "robotic placeholder data left in", "use realistic locale-authentic names (e.g. Raka Pratama, Nadia Kusuma) and a real geometric mark; place sample disclaimer in doc metadata if needed"),
     ("generic-button", I,
      re.compile(r">\s*(?:Submit|Click here|OK)\s*</(?:button|a)>", re.I),
      "generic button label", "verb + object, e.g. 'Simpan data siswa'"),
@@ -519,12 +521,12 @@ def scan_file(path, register="utility", require_motion=False, require_scroll=Fal
                 "use tonal surface elevation, typography weight, or spacing hierarchy instead of colored card stripes",
                 m_stripe.group(0).splitlines()[0][:80])
 
-        # Editorial serif on operational / government / admin dashboards
+        # Editorial serif on operational / government / school / admin dashboards
         is_dashboard_view = bool(re.search(
-            r"\b(?:dasbor|dashboard|sidebar|anggaran|verifikasi|rekap|ekspor|kpi|admin)\b", text, re.I
+            r"\b(?:dasbor|dashboard|sidebar|anggaran|verifikasi|rekap|ekspor|kpi|admin|agenda|operator|layanan|siswa)\b", text, re.I
         ))
         m_serif_dash = re.search(
-            r"(?:font-family\s*:\s*[^;\n}]*(?:Georgia|Times New Roman|Newsreader|Source Serif|Literata|Bitter)|"
+            r"(?:(?:font-family|fontFamily)\s*:\s*[^;\n}]*(?:Georgia|Times New Roman|Merriweather|Newsreader|Source Serif|Literata|Bitter|Lora|PT Serif|Playfair|Libre Baskerville|EB Garamond|Crimson)|"
             r"\bfont-serif\b)",
             text, re.I,
         )

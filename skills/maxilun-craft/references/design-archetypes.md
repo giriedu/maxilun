@@ -60,7 +60,7 @@ Every UI build or redesign task MUST explicitly declare ONE archetype before wri
 ---
 
 ### Archetype 2: Warm Editorial / Heritage Craft
-*Best for*: Long-form reading, documentation portals, publishing, university/school portals, essays.
+*Best for*: Long-form reading, literary magazines, publishing, essays, and cultural journals (**never** for operational school/government/admin dashboards or ticketing apps).
 *Anti-Average*: Warm fibrous paper surface, serif display typography, asymmetrical editorial balance, zero SaaS cards.
 
 ```html

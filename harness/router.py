@@ -2,7 +2,7 @@
 
 Simulates the Master Orchestrator decision logic:
 - Type 1 (Irreversible / High-Cost) vs Type 2 (Reversible / Low-Cost) classification
-- Single-owner routing across the 30 specialists (31 skills total)
+- Single-owner routing across the 31 specialists (32 skills total)
 - Conditional companion attachment at hard capability boundaries
 - Pre-flight Knowledge Graph inspection recommendation
 """
@@ -123,10 +123,19 @@ class MaxilunRouter:
 
         elif match_tokens(["figcraft", "live canvas", "desain kanvas desktop", "kanvas live", "figcraft mcp", "figcraft swarm"]):
             owner = "maxilun-figcraft"
-            rationale = "Live desktop vector canvas engineering and multi-agent UI orchestration via FigCraft MCP."
-            pre_flight = "Verify FigCraft desktop instance is listening on 127.0.0.1:7979 (--control 7979) and inspect document structure."
-            if any(k in p for k in ["token", "warna", "oklch", "style"]):
-                companions.append("maxilun-craft")
+            rationale = "Live desktop vector canvas engineering and Creative Product Hybrid UI design via FigCraft MCP."
+            companions.append("maxilun-craft")
+            pre_flight = (
+                "Verify FigCraft desktop instance is listening on 127.0.0.1:7979 (--control 7979), "
+                "probe installed non-default grotesque font via create_node warnings (ban Segoe UI/Arial/Consolas "
+                "and editorial serifs on app UI), and design task-first crisp product UI (Master-Detail Workbench for "
+                "operational apps, calm flow for mobile) with Origin-derived palette, 1px hairlines + whisper-light "
+                "neutral shadows (alpha <= 0.08, zero colored glows), crisp 10-14px operational radii, bare VECTOR "
+                "icons (ban CMP-021 pastel icon squares), zero greeting headlines, zero clipped text/rows, and fresh "
+                "locale-authentic names (ban #FBF9F5 paper-archive wireframes, default navy+blue Dribbble bubble "
+                "clones, robotic 'Contoh Siswa A', and cloned skill-doc examples). Gate finished canvas with "
+                "skills/maxilun-figcraft/scripts/canvas_gate.py --strict and 1:1 zoomed screenshots before sign-off."
+            )
             if any(k in p for k in ["copy", "teks", "tulisan"]):
                 companions.append("maxilun-content")
             if any(k in p for k in ["audit", "qa", "verifikasi"]):
@@ -149,6 +158,12 @@ class MaxilunRouter:
                 companions.append("maxilun-content")
             if any(k in p for k in ["landing", "pricing page", "onboarding"]):
                 companions.append("maxilun-craft")
+
+        elif match_tokens(["mascot ui", "android mascot", "mascot-led", "desain maskot", "maskot aplikasi", "character direction", "page-role matrix"]) or ("mascot" in p and any(k in p for k in ["android", "compose", "mobile", "screen", "page", "app"])):
+            owner = "maxilun-mascot-ui"
+            rationale = "Original mascot character direction and per-page/state character role matrix for mascot-led Android apps."
+            companions.extend(["maxilun-craft", "maxilun-mobile"])
+            pre_flight = "Inspect existing app screens/assets first; define one original character sheet and page-role matrix with state variations and accessibility semantics, then hand off visual system to maxilun-craft and Android engineering to maxilun-mobile."
 
         elif match_tokens(["campaign graphics", "social carousel", "poster layout", "desain poster", "konten sosmed", "multi-platform export", "client proposal", "buat proposal", "proposal proyek", "freelance proposal", "webinar", "buat webinar", "digital product plan", "product discovery"]):
             owner = "maxilun-studio"
@@ -189,7 +204,15 @@ class MaxilunRouter:
                 pre_flight += " Open references/creative-website-craft.md and references/hero-section-archetypes.md; generate a cohesive visual asset batch (parallel host image-generator calls or scripts/generate_assets.py) instead of bare placeholders, and enforce Redesign != Reskin (SYS-004)."
             elif is_ui_intent:
                 companions.append("maxilun-verify")
-                pre_flight += " Enforce Redesign != Reskin (SYS-004): open references/creative-dashboard-archetypes.md, pick a sculpted archetype with >=2 distinct SVG visualizations and >=1 contrast anchor, and change >=2 structural layout primitives per page (report BEFORE -> AFTER topology)."
+                pre_flight += (
+                    " Enforce Redesign != Reskin (SYS-004): open references/creative-dashboard-archetypes.md, "
+                    "match shell to the real job (Master-Detail Split Workbench with crisp 10-16px radii, 1px hairlines, "
+                    "whisper-light neutral shadows alpha<=0.08, and 0-1 purposeful chart for operational apps; >=2 distinct "
+                    "SVG visualizations only on analytics/executive hubs), ban paper-archive wireframes, puffy Dribbble "
+                    "bubble clones, pastel icon boxes (CMP-021), colored glow shadows, greeting headlines, editorial serifs "
+                    "on admin UI, and robotic 'Contoh Siswa A' placeholders, and change >=2 structural layout primitives "
+                    "per page (report BEFORE -> AFTER topology)."
+                )
             if wants_motion:
                 gate_flags = "--register showcase --require-motion --require-scroll" if wants_scroll else "--register showcase --require-motion"
                 pre_flight += f" Gate with slopscan.py {gate_flags}"
@@ -227,6 +250,9 @@ class MaxilunRouter:
             owner = "maxilun-mobile"
             rationale = "Native Android/iOS or cross-platform mobile application development."
             pre_flight = "Check thread isolation (MainActor / Dispatchers.IO) and verify touch ergonomics & lifecycle memory bounds."
+            if any(k in p for k in ["maskot", "mascot", "karakter", "character"]):
+                companions.append("maxilun-mascot-ui")
+                pre_flight += " Load maxilun-mascot-ui for original character direction and the per-page role matrix; maxilun-craft owns the visual system and maxilun-mobile owns implementation."
 
         elif match_tokens(["iot", "embedded", "esp32", "esp8266", "arduino", "stm32", "raspberry pi", "pico", "micropython", "firmware", "freertos", "modbus", "ble", "sensor", "gpio", "i2c", "spi", "uart"]):
             owner = "maxilun-iot"

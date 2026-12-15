@@ -18,20 +18,19 @@ Plain monochrome white-box templates (`#F6F7F9` canvas + uniform `rounded-xl bor
 
 ---
 
-## 2. Mandatory Creative Craft Floor (Non-Negotiable on Redesigns)
+## 2. Product Craft Floor (Anti-Boilerplate & Anti-Dribbble-Clone)
 
-When redesigning an app in `register: showcase` (Creative Product Hybrid), ship all four pillars:
+Avoid BOTH extremes: austere flat white-box wireframes (`LAY-014`) AND puffy AI-Dribbble bubble templates (default dark-navy + royal-blue + 3 equal chart cards + rainbow pastel icon squares `CMP-021` + heavy glowing shadows + greeting headlines). Calibrate these four pillars to the real user workflow:
 
-1. **One Sculpted Shell Signature**: choose ONE structural shell gesture — a concave curved-notch sidebar active cutout, a dark upper stage interlocking into a `rounded-t-[28px]` light lower sheet, a floating pill-island navigation bar, or a 3-zone layout with a dedicated tinted right inspector column. Never default to a flat rectangle sidebar + flat grid of bordered white boxes.
-2. **At Least Two Distinct Custom SVG Data Visualizations**: replace plain HTML tables and single thin progress bars with bespoke, accessible SVG visuals built from the real dataset:
-   - **Semi-circle radial target arc** (`stroke-dasharray` / `stroke-dashoffset` animated on mount or `whileInView`, big `tabular-nums` center readout).
-   - **Multi-segment donut ring** with rounded stroke caps (`stroke-linecap="round"`), center total readout, and interactive hover highlight syncing with the legend.
-   - **Rounded vertical capsule bar chart** (`rx="999"`) with soft background tracks, active column highlight, and hover tooltip.
-   - **Smooth area sparkline / spline** with single-hue vertical linear gradient fill (`opacity: 0.24 -> 0`) and an interactive floating value callout pill.
-   - **Visual chevron pipeline / segmented horizontal timeline** or **interactive schematic district map** when the domain tracks stages or geographic regions.
-3. **One Dramatic Contrast Anchor**: anchor light workspaces with at least one high-contrast dark (`#111524` / `#0F1F1C`) or deep-brand panel (for example, a dark summary donut/finance card, a dark upper KPI stage, or a vibrant tonal hero banner with bespoke SVG spot art). Never let an empty KPI value (`Rp 0`) float alone inside a massive bare white rectangle — pair financial totals with contextual breakdown bars, verification progress, or actionable next steps.
-4. **Airy Optical Depth & Styled Controls**:
-   - Use generous, intentional radii (`20px–28px` on outer bento cards, `14px–16px` on inner tiles, `999px` on tactile filter pills) paired with soft ground-tinted shadows (`0 10px 30px -12px rgb(15 23 42 / 0.08), 0 2px 6px -2px rgb(15 23 42 / 0.04)`) rather than harsh `1px solid #e5e7eb` wireframes.
+1. **One Deliberate Shell Architecture**: choose ONE structural shell gesture suited to the job — for daily operational back-offices (approvals, ticketing, operator queues), prefer **Archetype C (Master-Detail Split Workbench)** where real records and actions sit above the fold; for executive/analytics portals or consumer apps, use Archetype A (Dark-Top / Curved-Light-Sheet), B (Sculpted Rail), or D (Multi-Viz Hub). Never default to a flat rectangle sidebar + 3 equal-height summary cards (`LAY-008`) stacked over an avatar list.
+2. **Purposeful Data Visualizations (Earned, Never Quota-Padded)**:
+   - On analytics/executive hubs (`Archetype D`), ship `>= 2` distinct bespoke SVG visualizations built from the real dataset (radial target arc, multi-segment donut ring, capsule vertical bar chart, smooth area sparkline, chevron pipeline, or schematic district map) where **no two neighboring panels share the same chart type**.
+   - On operational back-office workbenches (`Archetype C`), add `0–1` compact, decision-relevant visual (e.g. a slim backlog bar or sparkline) and devote the primary canvas to scannable queue rows + live detail inspector — never cram 3 decorative charts above the table just to fill space, and verify every counter across widgets adds up identically.
+3. **Disciplined Contrast & Restraint**:
+   - Anchor light workspaces with a deliberate tonal anchor (a dark rail, a compact high-contrast priority panel, or a staged hero surface) while enforcing the **One-Solid-Accent Budget** (at most ONE solid filled primary CTA per viewport; active nav/stages use quiet tonal tint, never 3 competing solid blue blocks).
+   - Ban decorative concentric corner rings, floating checkmark stickers over text, greeting headlines (`Selamat siang, ...`, `Welcome back`), and rainbow pastel rounded-square icon boxes (`CMP-021` — place crisp vector icons directly on the surface or inside quiet uniform neutral containers).
+4. **Calibrated Optical Depth & Styled Controls**:
+   - Match corner radii and elevation to the surface: crisp **`10–16px` cards** (`8–10px` controls) with subtle `1px` Origin-tinted hairlines and **whisper-light neutral shadows** (`alpha <= 0.08`, `0 4px 14px rgb(15 23 42 / 0.06)`) on operational workbenches; reserve larger `20–24px` radii for at most one outer mobile sheet or consumer hero stage. **Strictly ban colored glowing button shadows and muddy heavy dark shadows (`alpha >= 0.22`).**
    - Always style browser autofill so login inputs never flash raw Chrome blue:
      ```css
      input:-webkit-autofill,
@@ -42,7 +41,7 @@ When redesigning an app in `register: showcase` (Creative Product Hybrid), ship 
        transition: background-color 9999s ease-in-out 0s;
      }
      ```
-   - Keep zero fake copy: never place `"Go Premium"` upsells, `"Lorem ipsum"`, or stock consumer widgets inside government, school, or enterprise internal tools.
+   - Keep zero fake copy and zero robotic/cloned placeholders: never place `"Go Premium"` upsells, `"Lorem ipsum"`, `"Contoh Siswa A"`, or recycled names from skill docs inside real client screens.
 
 ---
 

@@ -3,7 +3,7 @@
 Maxilun Skill Ecosystem Test Suite
 
 Structural and functional validation:
-- 31 skills exist with valid frontmatter and one shared version
+- 32 skills exist with valid frontmatter and one shared version
 - Every skill embeds the identical CORE-RULES block (drift detection)
 - Every referenced file inside a skill resolves from that skill's folder
 - No references to external skills or to the removed root rules/ layout
@@ -64,6 +64,7 @@ EXPECTED_SKILLS = [
     "maxilun-blender",
     "maxilun-growth",
     "maxilun-studio",
+    "maxilun-mascot-ui",
 ]
 EXPECTED_AGENTS = [
     "maxilun-orchestrator",
@@ -550,6 +551,7 @@ def test_referenced_paths():
         REPO_ROOT / "harness" / "tools" / "kg_tool.py",
         SKILLS_DIR / "maxilun-figcraft" / "references" / "canvas-rules.md",
         SKILLS_DIR / "maxilun-figcraft" / "references" / "batch-patterns.md",
+        SKILLS_DIR / "maxilun-figcraft" / "scripts" / "canvas_gate.py",
         SKILLS_DIR / "maxilun-engineer" / "references" / "rust-porting-and-batching.md",
         SKILLS_DIR / "maxilun-engineer" / "references" / "rust-whole-app-and-spec-cli.md",
         SKILLS_DIR / "maxilun-engineer" / "references" / "rust-polyglot-traps.md",
@@ -794,6 +796,7 @@ def test_cross_references():
         ("maxilun-blender", ["maxilun-motion", "maxilun-craft", "maxilun-verify"]),
         ("maxilun-growth", ["maxilun-content", "maxilun-craft", "maxilun-studio"]),
         ("maxilun-studio", ["maxilun-craft", "maxilun-growth", "maxilun-verify"]),
+        ("maxilun-mascot-ui", ["maxilun-craft", "maxilun-mobile", "maxilun-verify"]),
     ]
     passed = True
     for skill, targets in checks:
@@ -2588,6 +2591,55 @@ def test_new_domain_auditors():
     return passed
 
 
+def test_figcraft_canvas_gate_and_craft_fixes():
+    print("\n🧪 Validating FigCraft canvas_gate.py, batch-patterns parity, and Merriweather/placeholder slopscan...")
+    passed = True
+    gate_script = SKILLS_DIR / "maxilun-figcraft" / "scripts" / "canvas_gate.py"
+    r_gate = run_py(gate_script, ["--selftest"])
+    if r_gate.returncode != 0:
+        print(f"  ❌ canvas_gate.py --selftest failed (rc={r_gate.returncode}): {r_gate.stderr.strip()}")
+        passed = False
+
+    bp_text = (SKILLS_DIR / "maxilun-figcraft" / "references" / "batch-patterns.md").read_text(encoding="utf-8")
+    if '| `--bg` | `#111318` | `#FBF9F5`' in bp_text:
+        print("  ❌ batch-patterns.md still hardcodes warm-cream #FBF9F5 as canonical light canvas token")
+        passed = False
+    if '"action": "node.create"' in bp_text:
+        print("  ❌ batch-patterns.md still uses obsolete 'action' key instead of FigCraft MCP 'command'")
+        passed = False
+    if "Volume layanan 7 hari" in bp_text or "Raka Pratama" in bp_text:
+        print("  ❌ batch-patterns.md still contains literal cloned example widget/name strings")
+        passed = False
+
+    import json
+    with tempfile.TemporaryDirectory() as tmp:
+        bad_ui = Path(tmp) / "agenda.tsx"
+        bad_ui.write_text(
+            "<main style={{ fontFamily: 'Merriweather, serif' }}>\n"
+            "  <h1>Selamat siang, Nadia</h1>\n"
+            "  <h2>Buku Agenda Surat</h2>\n"
+            "  <p>Contoh Siswa A — 0812-xxxx-xxxx</p>\n"
+            "</main>\n",
+            encoding="utf-8",
+        )
+        r_slop = run_py(SKILLS_DIR / "maxilun-craft" / "scripts" / "slopscan.py", [str(bad_ui), "--json"])
+        rules = {f["rule"] for f in json.loads(r_slop.stdout)["findings"]}
+        for req in ("serif-dashboard-cliche", "placeholder-data", "greeting"):
+            if req not in rules:
+                print(f"  ❌ slopscan.py missed {req} on Merriweather + greeting + Contoh Siswa A sample (got {sorted(rules)})")
+                passed = False
+
+    from harness.router import MaxilunRouter
+    r_fc = MaxilunRouter().route("Desain ulang UI dashboard sekolah di FigCraft live canvas")
+    if r_fc.primary_owner != "maxilun-figcraft" or "maxilun-craft" not in r_fc.companions or "canvas_gate.py" not in r_fc.pre_flight:
+        print(f"  ❌ MaxilunRouter misrouted FigCraft UI prompt: owner={r_fc.primary_owner}, companions={r_fc.companions}")
+        passed = False
+
+    if passed:
+        print("  ✅ canvas_gate.py, batch-patterns.md, Merriweather/placeholder slopscan, and FigCraft router verified")
+    return passed
+
+
 def test_install_drift():
     """Warn (never fail) when installed copies across user hosts differ from this checkout."""
     print("\n🧪 Checking installed copies across hosts against this checkout...")
@@ -2669,6 +2721,7 @@ def main():
         test_bash_tool_restricted(),
         test_direction_selftest(),
         test_new_domain_auditors(),
+        test_figcraft_canvas_gate_and_craft_fixes(),
         test_install_drift(),
     ]
 

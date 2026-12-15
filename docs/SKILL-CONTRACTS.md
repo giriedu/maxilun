@@ -31,6 +31,7 @@ The primary skill owns the deliverable. Companion skills advise or validate; the
 | `maxilun-deploy` | CI/CD, containers, runtime operations and recovery | application security decisions |
 | `maxilun-docsmith` | feature PRDs/RFCs, API contracts (OpenAPI/AsyncAPI), READMEs, ADRs, runbooks, `llms.txt` | user-facing marketing copy or initial 10-file folder bootstrap |
 | `maxilun-craft` | everything rendered: Brief, tokens, layout, typography, states, interface words, reference analysis, bounded visual variants, scenario-aware review, accessibility, and `slopscan.py` | framework architecture, business logic, runtime state wiring, measured performance proof |
+| `maxilun-mascot-ui` | original mascot character direction and per-page/state role matrix for mascot-led Android apps | overall visual system, rendered UI review, Android code, device behavior, and platform testing; hand off to `maxilun-craft` and `maxilun-mobile` |
 | `maxilun-motion` | browser/UI motion and complete interactive 3D scenes, including transition selection, motion review/refinement, camera choreography, and renderer fallback | static visual direction, framework lifecycle wiring, final video rendering, executable performance/regression proof |
 | `maxilun-cinecode` | rendered video artifacts and video pipelines | browser UI animation |
 | `maxilun-diagrams` | diagrams derived from known decisions | architecture decisions |

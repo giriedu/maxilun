@@ -54,7 +54,7 @@ Hierarchy (buyer): photo, name, price in rupiah, variant, order button; shipping
 - Order message: "Halo, saya mau pesan: 2x Kue Lapis (Rp 70.000). Atas nama Sari, kirim ke Kec. Sukamaju."
 - Error: "Stok tinggal 2. Kurangi jumlah atau hubungi penjual."
 - Empty: "Belum ada produk. Tambahkan produk pertama dari foto."
-- Never invent reviews, "terjual 1rb+" counts, or discounts; sample items labelled "contoh".
+- Never invent reviews, "terjual 1rb+" counts, or discounts; use realistic product names (never robotic `Contoh Produk A`) and note sample status once in document metadata.
 
 ## Failure modes
 - Photos 4 MB each, killing load time.

@@ -53,7 +53,7 @@ Hierarchy (diner): dish name, photo (optional), price, add; then notes. Hierarch
 - Tone: warm, a little playful, never childish. "Pesan", "Tambah catatan", "Pesanan Anda sedang dimasak".
 - Out of stock: "Maaf, Soto Ayam habis hari ini. Coba Soto Betawi?"
 - Error: "Pesanan belum terkirim. Periksa koneksi; pesanan Anda masih di keranjang."
-- Do not invent halal certification, awards, or review counts. Sample dishes labelled "contoh".
+- Do not invent halal certification, awards, or review counts. Use realistic menu dish names (never robotic `Contoh Menu A`) and note sample status once in document metadata.
 
 ## Failure modes
 - Photos too heavy; menu loading slowly while customers wait.

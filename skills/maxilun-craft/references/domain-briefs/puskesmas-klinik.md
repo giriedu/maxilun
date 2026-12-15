@@ -20,7 +20,7 @@ Hierarchy: current queue number and position first; patient identity verificatio
 ## Objects and Origin material
 - Nomor antrean tickets from a dispenser, kartu berobat/kartu pasien with No. RM, buku register, resep (prescription) slips, plastic medicine bags with handwritten dosage ("3x1 sesudah makan"), papan nama poli signs, KIA book (maternal-child) with growth charts, timbangan and tensimeter readings.
 - Colours: clinical white and mint, signage green, a cross sign in red or green (verify locally on use of health symbols), kraft paper bags.
-- Draw: ticket stubs, dosage-label stickers, growth-chart grid paper, floor wayfinding bands.
+- Draw: clean ticket stubs, dosage-label tags, calm clinical floor wayfinding bands, and crisp high-contrast queue lanes (avoid decorative graph-paper grid lines behind clinical UI).
 
 ## Layout topologies that fit
 - **Queue board**: giant current number with per-poli lanes; used at a waiting-room screen and on patient phones.
@@ -33,8 +33,7 @@ Hierarchy: current queue number and position first; patient identity verificatio
 - Neon health-tech gradients.
 
 ## Type and colour guidance
-- System stack: `system-ui, "Segoe UI", Roboto, Arial, sans-serif`; large numerals for queue numbers (the display exception token fits here).
-- Network pair if available: a rounded humanist sans for patient screens; system for staff. Candidate.
+- Design / networked delivery: choose a crisp installed humanist/grotesque sans (`Plus Jakarta Sans`, `Figtree`, `IBM Plex Sans`, `Public Sans`) with large tabular numerals for queue numbers; reserve `system-ui, sans-serif` strictly as the CSS offline fallback (never raw `Segoe UI` on design artboards).
 - Colour: pale mint or cool white surface, deep teal as action, amber for waiting, red only for urgent/allergy. Status words always with colour. Waiting-room screens need 7:1+ from 5 metres; verify by measurement.
 
 ## Components that matter
@@ -61,7 +60,7 @@ Hierarchy: current queue number and position first; patient identity verificatio
 - Wait estimates presented as promises.
 - Required fields that block emergency registration.
 - Mixing decimal separators in vitals; unit ambiguity.
-- Invented clinic hours, services, doctor names or stock; label sample "contoh".
+- Invented clinic hours, services, doctor names or stock; use realistic locale-authentic placeholder names (never robotic `Contoh Pasien A`) and note sample status once in document metadata.
 
 ## Accessibility and low-end constraints
 - Patients may be ill, elderly or have poor vision: 18px base for patient views, 48px targets.

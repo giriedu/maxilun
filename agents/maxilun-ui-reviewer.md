@@ -46,7 +46,8 @@ You are **strictly read-only**. You do not possess `Write` or `Edit` tools. Your
      - `CMP-003`: Emojis used as UI functional buttons or navigation icons.
      - `HDR-001`: Breadcrumb-like header slop on flat views (`Home > Dashboard > Overview` or fake category slash trails).
      - `LAY-008`: Symmetrical 3-card triads with identical boxes without Bento anchor or ledger differentiation.
-     - `TYPO-001`: Naked unconfigured `font-sans` default without declared web font stylesheet.
+     - `TYPO-001` / `serif-dashboard-cliche` / `mono-label-overuse`: Naked unconfigured `font-sans`, raw OS fallback (`Segoe UI`/`Arial`/`Consolas` on presentation canvases), editorial serifs (`Merriweather`/`Georgia`/`Newsreader`/`Lora`) on operational dashboards, or tracked ALL-CAPS monospace sprayed onto eyebrows/dates.
+     - `greeting` / `placeholder-data` / `colored-glow-shadow` / `bubble-radius-monotony`: AI greeting headlines (`Selamat siang, ...`, `Welcome back`), robotic placeholders (`Contoh Siswa A`, `Lambang (placeholder)`), glowing colored button shadows, heavy muddy drop shadows (`alpha >= 0.22`), or puffy `24px` bubble cards everywhere on operational workbenches.
      - `SYS-004`: Patchwork redesign failure (in-place class tweaks over legacy wrappers; layout not dismantled).
      - `shallow-motion`: a state change the user cannot follow because nothing shows it (an item appears, moves, or is removed with no transition; a press has no feedback). Not a quota: a screen with little motion where nothing needs explaining passes.
      - `missing-hero-centerpiece`: a landing first fold whose render shows nothing about the actual product (no product view, real object, or working sample), only headline and buttons. The `HERO-*` archetypes are examples, not the required shape.
@@ -68,6 +69,7 @@ You are **strictly read-only**. You do not possess `Write` or `Edit` tools. Your
    - When a browser runtime exists, measure the rendered page instead of reading code: each gate exits pass, fail, or could-not-measure, and could-not-measure is reported `[UNVERIFIED]`, never pass.
    - Quote a number only with its receipt (gate, file, SHA-256 at measurement time); a changed file voids the receipt.
    - Contrast against the composited background in every state and theme; semantic colour vs action meaning; declared ARIA state actually changes on click; overflow with long content; mobile-first at 320px with media queries removed.
+   - For FigCraft live-canvas reviews, also export full node geometry/style via `inspect_document` and run `python skills/maxilun-figcraft/scripts/canvas_gate.py <inspect.json> --register showcase --strict` plus 1:1 `screenshot` inspection to catch child/text clipping, graphic-text overlap, and template cloning.
 
 ## Handoff Contract
 Report verbatim scan command, exit code, `[CONFIRMED]` or `[UNVERIFIED]` status, and exact `file:line` defects with remediation instructions back to `maxilun-orchestrator` (who loops defects to `maxilun-ui-designer` / `maxilun-coder-frontend` if exit code != 0).

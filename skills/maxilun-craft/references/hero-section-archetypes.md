@@ -43,9 +43,9 @@ The patterns below are examples to adapt, not canonical IDs to declare or mandat
 
 The domain compositions below are examples only. Select, adapt, or reject them from the Brief; no archetype, centerpiece, slide, or motion pattern is mandatory.
 
-### `HERO-EDTECH-01`: Asymmetric Split-Screen Live Academic Ledger
+### `HERO-EDTECH-01`: Asymmetric Split-Screen Live Academic Workbench
 - **Target Domain**: EdTech, School Portals, CBT Exam Systems, Academic LMS, University Administration.
-- **Visual Motif**: Warm Academic Editorial (`oklch(0.97 0.01 75)` warm paper or deep stone-900 workbench), unbordered institutional eyebrow (`NPSN / Node ID`), serif/display headline paired with monospace `tabular-nums`.
+- **Visual Motif**: Crisp institutional neutral canvas tinted to the school's brand hue (never muddy warm-cream paper or editorial serif headings on operational portals), unbordered non-redundant context eyebrow, modern UI grotesque headline (`Plus Jakarta Sans`, `Public Sans`, `IBM Plex Sans`) paired with `tabular-nums` figures.
 - **Interactive Centerpiece**: Live Academic & CBT Session Workbench right in the first fold—featuring a **Sliding Pill Session Switcher** (`Sesi Aktif`, `Cek NISN`, `Rekap KKTP`), interactive student/exam filtering, and expandable row details.
 
 ### `HERO-SAAS-02`: Asymmetric Command Workbench

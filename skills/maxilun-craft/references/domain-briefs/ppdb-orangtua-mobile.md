@@ -35,7 +35,7 @@ Hierarchy: current step and deadline, one primary action, document checklist, th
 ## Type and colour guidance
 - System stack: `system-ui, Roboto, "Noto Sans", Arial, sans-serif`. Body 16px min, line height 1.5, form labels 14-16px above fields.
 - Network pair (only if woff2 is self-hosted/available): a friendly geometric sans for headings + the system body. Candidate.
-- Colour: warm paper background, one deep school-blue or green as action, yellow-marker accent for deadlines, red only for rejected/expired. Status always paired with words. Verify AA, and in direct sunlight prefer darker text on light fields.
+- Colour: crisp light-tinted software neutral canvas (e.g. cool mist `#F4F6FA` or soft slate, never muddy warm-cream paper `#FBF9F5`) with elevated white cards, one deep school-blue or green as primary action, amber highlight for deadlines, red only for rejected/expired. Status always paired with words and clear vector icons. Verify AA, and in direct sunlight prefer high-contrast ink on light surfaces.
 
 ## Components that matter
 - Nomor pendaftaran chip with copy button: `PPDB-2026-004217`.
@@ -54,7 +54,7 @@ Hierarchy: current step and deadline, one primary action, document checklist, th
 - Buttons: "Lanjut", "Simpan dan keluar", "Unggah ulang".
 - Errors: "Foto terlalu besar (7,2 MB). Kami kecilkan otomatis; jika gagal, ambil foto ulang dengan cahaya cukup."
 - "Koneksi terputus. Isian Anda sudah tersimpan; lanjutkan kapan saja."
-- Never promise acceptance. Sample schools and names labelled "contoh".
+- Never promise acceptance. Invent fresh, plausible Indonesian full names and school names per project rather than robotic `Contoh Siswa A` labels or recycled names from skill docs; place any sample disclaimer once in document metadata.
 
 ## Failure modes
 - Form resets on network loss; upload that discards progress.

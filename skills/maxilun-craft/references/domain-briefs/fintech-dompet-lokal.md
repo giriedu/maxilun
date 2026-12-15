@@ -54,7 +54,7 @@ Hierarchy: balance and primary pay action, then recent activity, then offers. On
 - Pending: "Pembayaran sedang diproses. Jangan bayar ulang; saldo Anda akan diperbarui. Cek status di Riwayat."
 - Failure: "Pembayaran gagal. Saldo Anda tidak berkurang. Coba lagi atau gunakan metode lain."
 - Never promise cashback or interest not supplied; no fake rates; regulatory/limit claims "verify locally".
-- Sample accounts and names labelled "contoh".
+- Invent fresh realistic Indonesian account names rather than robotic `Contoh Akun A` prefixes; note sample status once in document metadata.
 
 ## Failure modes
 - Ambiguous pending state that invites double payment.

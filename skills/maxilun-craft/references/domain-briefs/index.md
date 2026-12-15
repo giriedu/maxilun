@@ -24,4 +24,4 @@ Each brief follows one schema: users and moments, jobs, objects and origin mater
 2. The Brief's Delivery line decides fonts: no network means the system stack; a brief's network pair is used only when self-hosted woff2 or network is confirmed.
 3. Topology is chosen from the "fit" list per surface; do not default to bento.
 4. Devices come from the "Visual devices that fit" section; use at most two per screen and keep them out of data regions.
-5. All sample data is labelled "contoh"; do not invent policies, prices, legal facts, testimonials or metrics presented as real.
+5. Invent fresh, plausible locale-authentic sample names and values per project — never prefix rows with robotic labels like `Contoh Siswa A` or `User 1`, and never recycle names from skill docs; place any sample disclaimer once in document metadata or a subtle footer note, and do not invent policies, prices, legal facts, testimonials or metrics presented as real.

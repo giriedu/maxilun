@@ -18,9 +18,8 @@
 Hierarchy: deadline and "belum lengkap" count at top, then queue of rows needing fixes, then full table, then reports. Completeness percentage is secondary to the list of what to fix.
 
 ## Objects and Origin material
-- Buku induk (ledger-bound register), daftar hadir, kartu pelajar, rapor cover with the school's stamp and signature block, kartu keluarga with its rigid boxed fields.
-- Cap sekolah (round stamp in blue/violet ink), kertas folio with ruled lines, map folders in muted green or red, nameplate on classroom doors.
-- Draw: ruled ledger lines, boxed per-character cells for NISN/NIK, stamp-ink blue, folder-tab edges. Avoid flag imagery and official emblems; they imply authority you do not have.
+- Domain workflows and terms (buku induk, daftar hadir, kartu pelajar, rombel, NISN/NIK, sinkronisasi Dapodik) supply terminology, data columns, and authentic institutional accent colour (school navy/emerald/cobalt).
+- Draw visual structure and optical craft from modern precision software workspaces (`references/creative-dashboard-archetypes.md`, `linear.app`, `dub`, `stripe`), keeping scannable status indicators, clean vector icons, and compact visual completion summaries — **never** turn the UI into skeuomorphic warm-cream paper (`#FBF9F5`), ruled folio paper, or double-line `kop surat` wireframes. Avoid flag imagery and unauthorized official emblems.
 
 ## Layout topologies that fit
 - **Ledger / dense table with sticky header**: the data is the job; row height 36-40px with zebra off and rule lines on.
@@ -28,13 +27,12 @@ Hierarchy: deadline and "belum lengkap" count at top, then queue of rows needing
 - **Checklist queue**: "perlu diperbaiki" grouped by cause (NIK tidak valid, tanggal lahir kosong) with bulk fix.
 
 ## Topologies to avoid
-- Bento dashboards with decorative KPI tiles: hide the queue and look like a marketing page.
+- Symmetrical 4-column vanity KPI strips with zero charts or action priority that bury the fix queue.
 - Wizard-only flows for editing a record: operators need random access to fields.
-- Full-bleed hero, card carousels, infinite scroll (tables need pagination and stable row counts).
+- Full-bleed marketing hero, card carousels, infinite scroll (tables need pagination and stable row counts).
 
 ## Type and colour guidance
-- System stack first: `system-ui, "Segoe UI", Roboto, Arial, sans-serif`; the target PC has Segoe UI. Tabular numerals for IDs and counts.
-- One network pair if allowed: a humanist sans (e.g. Source Sans 3) for UI plus a mono for IDs. Candidate, not mandate.
+- Design / networked delivery: choose an installed modern UI grotesque (`Plus Jakarta Sans`, `IBM Plex Sans`, `Public Sans`, `Figtree`, `Instrument Sans`, `Hanken Grotesk`) plus tabular numerals (`IBM Plex Mono` / `tabular-nums`) for IDs and counts. Never ship raw `Segoe UI` or `Consolas` on FigCraft/design presentation artboards; keep `system-ui, sans-serif` strictly as the CSS offline fallback when no bundled/self-hosted font can load.
 - Colour: calm institutional blue-green neutral surface, one ink-blue action colour, amber for "belum lengkap", red only for blocking errors. Status must also carry text and icon. Stamp-ink accent used once per screen at most. Verify AA with a measurement; sunlit classrooms need 7:1 on body text.
 
 ## Components that matter
@@ -54,7 +52,7 @@ Hierarchy: deadline and "belum lengkap" count at top, then queue of rows needing
 - Empty: "Belum ada siswa di rombel ini. Tambahkan dari daftar siswa tanpa kelas."
 - Error: "Data belum bisa disinkronkan. Sambungan terputus. Perubahan Anda tersimpan di perangkat ini; coba lagi nanti."
 - Never blame the user; name the field and the fix. Dates as `28 November 2026`; money `Rp 1.250.000`.
-- Sample names labelled "contoh"; never real-looking NIK.
+- Fresh, plausible Indonesian full names invented per project — never robotic `Contoh Siswa A` rows, never recycled names from skill docs, and never real-looking NIK. Place any sample disclaimer once in document metadata.
 
 ## Failure modes
 - Renaming official columns into friendly labels, breaking phone-support scripts.
@@ -65,7 +63,7 @@ Hierarchy: deadline and "belum lengkap" count at top, then queue of rows needing
 
 ## Accessibility and low-end constraints
 - Works at 1366x768 and 360px; table scrolls horizontally with sticky name column, not hidden columns.
-- 4 GB RAM, slow CPU: no heavy blur/shadows, no animated charts, under 150 KB JS, paginate at 25-50 rows.
+- 4 GB RAM, mid/low-end office PCs: keep JS lean and paginate at 25-50 rows; use lightweight CSS/SVG optical elevation (subtle ground-tinted shadows) and crisp static/SVG summary charts rather than heavy WebGL or unthrottled blur animations.
 - Keyboard complete: Tab, Enter to commit, Esc to cancel; visible 2px focus ring.
 - Sunlight and old LCDs: text contrast 7:1 where possible, never grey-on-grey under 4.5:1.
 - Large-hit rows (44px) on phone; avoid hover-only actions.

@@ -95,6 +95,26 @@ Map clusters onto the token names craft already uses. Evidence goes in, a role c
 
 Do not infer components, layout grids, or motion from a static sampling pass. If motion matters, record it as a separate observation.
 
+### Step 6: Capture structure and interaction evidence separately
+
+When the task needs more than starter tokens, make a second, bounded pass over rendered pages. Keep these observations separate from the token clusters so page structure or a sampled state cannot silently become a design rule.
+
+1. Record the page type, landmark and heading hierarchy, primary task, repeated component roles, and the visible relationships between regions. Use semantic DOM and accessible names where available; describe structure in a neutral outline rather than copying page text.
+2. Sample a small representative set of buttons, links, fields, navigation items, and status elements in resting, hover, keyboard-focus, pressed/selected, disabled, and error states when those states exist. Trigger states through normal page interaction. Mark unobserved states as gaps; do not infer them from a color or class name.
+3. For responsive coverage, capture the same task at desktop and mobile widths, and compare the actual changes in hierarchy, navigation, density, and controls. A mobile-only run is not a substitute for a desktop sample.
+4. For dark themes, activate the site's actual theme control or documented theme setting and repeat the sample. Do not synthesize a dark palette from the light page and call it observed.
+5. Record transitions only when observed: triggering action, before/after state, duration or easing if measurable, and whether the transition affects layout. A static page pass cannot establish motion behavior.
+
+Use structure and interaction evidence to understand the precedent's choices, then design for the user's Brief. Do not transfer its component inventory or page outline wholesale.
+
+### Step 7: Check accessibility and consistency
+
+- Evaluate foreground/background contrast on rendered text and controls, including actual text size and state. Report the element pair, measured ratio, applicable threshold, and theme/viewport. A palette-level contrast check is useful for triage but does not replace checks on real DOM pairs.
+- Include focus visibility, control labels, target size, and keyboard reachability in the sampled findings when the task calls for an accessibility review. Separate measured failures from items that could not be tested.
+- Compare repeated semantic roles across sampled pages. Flag inconsistent values as observations with examples; do not average away a deliberate contextual variant.
+- If there is a previous approved snapshot, compare normalized tokens by semantic role and report additions, removals, and changed values with their evidence. Treat drift as a review signal: it is not automatically a defect, and it does not authorize updating the baseline.
+- Save or update a baseline only after the user approves the reviewed design change. Keep the prior snapshot intact so the change remains auditable.
+
 ---
 
 ## 3. Output Formats
@@ -159,3 +179,5 @@ State the coverage honestly: dynamic content that did not render, a cookie wall 
 - `design-system/extracted/tokens.json` and `tokens.css` (or the Tailwind file) with confidence labels
 - A short note: source URL, coverage, gaps, licences, and the list of departures chosen
 - A decision record when the extracted set changes the product's direction
+
+For a broader reference study, add a concise `structure.md` with page types, component roles, responsive differences, observed interaction states, accessibility findings, and uncovered areas. Keep it free of copied page copy and third-party assets. If drift was checked, include the baseline identity, changed semantic roles, and the review decision; do not silently replace the baseline.
