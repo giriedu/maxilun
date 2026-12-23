@@ -5,7 +5,7 @@ Usage:
   slopscan.py <file-or-dir> [more paths]   scan UI source files
   slopscan.py <path> --json                machine-readable output
   slopscan.py <path> --strict              warnings also fail (exit 1)
-  slopscan.py <path> --require-motion      user asked for motion/micro-interactions: requires
+  slopscan.py <path> --require-motion      screen motion requested: requires
                                            >=2 motion layers (entrance/stateful + tactile) (exit 1)
   slopscan.py <path> --require-scroll      user asked for scroll animations: missing scroll-driven
                                            or viewport-reveal motion becomes an error (exit 1)
@@ -577,6 +577,16 @@ def scan_file(path, register="utility", require_motion=False, require_scroll=Fal
 
         # Grid-paper background & brutalist wireframe cliché on operational/public apps
         is_login_view = bool(re.search(r"\b(?:masuk|login|sign\s*in|kata\s*sandi|password|portal\s*masuk)\b", text, re.I))
+        # Flag competing reading tasks for visual review. Required notices may be justified.
+        if re.search(r"<form\b", text, re.I) and re.search(r"""<input\b[^>]*\btype\s*=\s*['"]password['"]""", text, re.I):
+            for aside in re.finditer(r"<aside\b[^>]*>(.*?)</aside>", text, re.I | re.S):
+                visible = re.sub(r"<details\b.*?</details>", "", aside[1], flags=re.I | re.S)
+                blocks = len(re.findall(r"<(?:p|li|h[2-6])\b", visible, re.I))
+                if blocks >= 6 and len(re.sub(r"<[^>]+>|\s+", "", visible)) >= 160:
+                    add("auth-copy-wall", W, text.count("\n", 0, aside.start()) + 1,
+                        f"{blocks} text blocks alongside a password form may compete with sign-in",
+                        "inspect the first viewport, keep required notices visible and move unrelated help to its audience")
+                    break
         has_grid_paper = bool(re.search(
             r"linear-gradient\([^)]*1px,\s*transparent\s+1px\)|background-size\s*:\s*(?:16|20|24|28|32|40)px\s+(?:16|20|24|28|32|40)px",
             text, re.I,
@@ -718,13 +728,14 @@ def scan_file(path, register="utility", require_motion=False, require_scroll=Fal
         r"@keyframes\s+\w+|staggerChildren|beforeChildren|\bAnimatePresence\b|\binitial\s*=\s*(?:\{\{|[\"'])|\bvariants\s*=\s*\{|\bwhileInView\s*=|\banimate-\[|gsap\.(?:from|fromTo|to|timeline)\s*\(",
         re.I,
     )
+    # A static layout, easing token or GPU hint cannot establish a state change.
     stateful_rx = re.compile(
-        r"\blayoutId\b|\buseSpring\b|\buseMotionValue\b|\buseAnimationControls\b|\bViewTransition\b|\bstartViewTransition\b|"
-        r"gridTemplateRows|grid-template-rows|linear\(\s*0\s*,|cubic-bezier\(0\.16,\s*1,\s*0\.3,\s*1\)|data-\[state=open\]|requestAnimationFrame",
+        r"\blayoutId\s*=|\b(?:useSpring|useMotionValue|useAnimationControls|startViewTransition)\s*\(|<ViewTransition\b|"
+        r"data-\[state=open\]:animate-|transition\s*:\s*grid-template-rows\b",
         re.I,
     )
     tactile_ctrl_rx = re.compile(
-        r"active:scale-|\bwhileTap\b|\bwhileHover\b|hover:-translate-y-|hover:translate-y-|translate3d\(|rotateX\(|radial-gradient\([^)]*circle at|dragConstraints",
+        r"active:scale-|\bwhileTap\s*=|\bwhileHover\s*=|hover:-translate-y-|hover:translate-y-|dragConstraints",
         re.I,
     )
     scroll_rx = re.compile(
@@ -735,10 +746,28 @@ def scan_file(path, register="utility", require_motion=False, require_scroll=Fal
     has_choreo = bool(choreo_rx.search(text))
     has_stateful = bool(stateful_rx.search(text))
     has_tactile_ctrl = bool(tactile_ctrl_rx.search(text))
+    # CSS commonly puts the transition on the base rule so release also animates.
+    if "transition" in text or "animation" in text:
+        animated = set()
+        state_rx = re.compile(r"\[(?:aria-(?:busy|expanded|pressed|selected|invalid|checked)|data-state)\b[^\]]*\]|:checked\b")
+        press_rx = re.compile(r":(?:active|focus-visible|focus-within)\b")
+        controls = []
+        for rule in re.finditer(r"(?:^|(?<=[{}>]))([^{}<>]*)\{([^{}]*)\}", text):
+            header, body = rule.groups()
+            transition = re.search(r"\b(?:transition|animation)(?:-duration)?\s*:\s*(?!none\b|0m?s\b)\S", body)
+            for selector in map(str.strip, header.split(",")):
+                if transition:
+                    animated.add(selector)
+                if state_rx.search(selector) or press_rx.search(selector):
+                    controls.append(selector)
+        for selector in controls:
+            base = press_rx.sub("", state_rx.sub("", selector)).strip()
+            if selector in animated or (base and base in animated):
+                has_stateful |= bool(state_rx.search(selector))
+                has_tactile_ctrl |= bool(press_rx.search(selector))
     has_scroll = bool(scroll_rx.search(text))
-    motion_cats = int(has_choreo) + int(has_stateful) + int(has_tactile_ctrl)
     has_tactile = has_choreo or has_stateful or has_tactile_ctrl or has_scroll
-    has_deep_motion = motion_cats >= 2 and (has_choreo or has_stateful)
+    has_deep_motion = has_tactile_ctrl and (has_choreo or has_stateful)
 
     is_interactive_view = bool(re.search(r"<button|<a\s|<input|onClick", text)) and len(lines) >= (12 if require_motion else 45)
     if is_interactive_view and path.lower().endswith((".tsx", ".jsx", ".vue", ".svelte", ".html")):
@@ -749,14 +778,12 @@ def scan_file(path, register="utility", require_motion=False, require_scroll=Fal
                 "load ../maxilun-motion/references/ui-motion-recipes.md and composable-motion-primitives.md to add compositor-only motion with prefers-reduced-motion")
         elif require_motion and not has_deep_motion:
             missing = []
-            if not has_choreo:
-                missing.append("entrance/data reveal choreography (@keyframes, AnimatePresence, initial->animate stagger)")
-            if not has_stateful:
-                missing.append("stateful transition (layoutId, useSpring, grid-template-rows, spring cubic-bezier/linear)")
+            if not (has_choreo or has_stateful):
+                missing.append("state transition or purposeful entrance")
             if not has_tactile_ctrl:
                 missing.append("tactile pointer feedback (active:scale-, whileTap/whileHover, hover:-translate-y)")
             add("insufficient-motion-depth", E, 1,
-                "only 1 superficial motion signal found under --require-motion (e.g. lone active:scale- without real choreography/transitions)",
+                "requested motion lacks a control response or a distinct state/entrance transition",
                 "add at least 2 motion layers including entrance/stateful transitions: " + "; ".join(missing))
 
     has_heavy_motion = bool(re.search(r"@keyframes\b|\bmotion\.|\bm\.[a-z]+\b|\bgsap\.|\bScrollTrigger\b|\banimate-(?:pulse|bounce|spin|ping)", text))
@@ -918,13 +945,12 @@ def main(argv):
                          "message": msg, "fix": fix, "sample": ""})
     all_svg = all(f.lower().endswith(".svg") for f in files)
     has_per_file_rm_warn = any(f["rule"] == "no-reduced-motion" for f in findings)
-    agg_motion_cats = int(agg["motion_choreo"]) + int(agg["motion_stateful"]) + int(agg["motion_tactile_ctrl"])
-    has_project_deep_motion = agg_motion_cats >= 2 and (agg["motion_choreo"] or agg["motion_stateful"])
+    has_project_deep_motion = agg["motion_tactile_ctrl"] and (agg["motion_choreo"] or agg["motion_stateful"])
     if not all_svg and require_motion and agg["interactive"] and not has_project_deep_motion:
         if not any(f["rule"] in ("shallow-motion", "insufficient-motion-depth") for f in findings):
             project("missing-requested-motion", E,
-                    "user requested motion/micro-interactions (--require-motion) but project lacks >=2 motion layers (entrance/stateful + tactile)",
-                    "implement entrance/data reveal + stateful transitions (layoutId/useSpring/keyframes) + tactile feedback with prefers-reduced-motion")
+                    "screen motion requested but missing tactile feedback or state/entrance motion",
+                    "pair control feedback with a meaningful transition, then replay both with reduced motion")
     if not all_svg and require_scroll and not agg["motion_scroll"]:
         project("missing-scroll-motion", E,
                 "user requested scroll animations (--require-scroll) but no scroll-driven or viewport-reveal primitives were found",

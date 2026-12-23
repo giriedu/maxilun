@@ -2,13 +2,13 @@
 
 Loaded on demand from `../SKILL.md` for landing pages, brand websites, portfolios, company profiles, editorial showcases, and visual-led hero redesigns (`landing page`, `website`, `halaman web`, `hero`, `company profile`, `portfolio`).
 
-Scan every surface built from this reference with `slopscan.py --register showcase` (add `--require-motion` / `--require-scroll` whenever interactive motion or scroll choreography is requested).
+Use the register chosen for the actual surface. For a full-screen motion request run `slopscan.py --require-motion`. Add `--require-scroll` for scroll choreography. For a local control use browser replay.
 
 ---
 
 ## 1. Six Sculpted Website & Hero Archetypes
 
-Never assemble a website as a flat stack of rectangular text sections separated by `1px` gray lines. Pick one primary composition from the table below and match every section divider, mask, and visual asset to one unified Art Direction:
+Start with the content, the visitor's decision and the available assets. Use the table to compare possible compositions. Reject all six if the product calls for a different structure. Copying the example's panels, pills, effects or measurements without a task-specific reason fails the review.
 
 | Archetype | First-Fold Structure | Mid-Page Rhythm & Closing | Best For |
 |---|---|---|---|

@@ -56,3 +56,8 @@ Start from the handoff packet's `READ PLAN` ranges and `CONTRACTS`. Change only 
 ## Handoff Contract
 Report authored Dockerfiles, workflow manifests, proxy configurations, and test execution results directly to `maxilun-orchestrator` / `maxilun-verifier` for Wave 3 proof.
 
+## Operational checks
+
+Follow `skills/maxilun/references/agent-contract.md` and apply relevant `.maxilun/lessons.jsonl` entries. For rollout changes, rehearse a failed health probe in staging. Halt promotion if the previous artifact cannot be restored. Deliver artifact digests, probe logs and measured recovery time without secrets.
+
+Return evidence for `maxilun-verifier` via `send_handoff` when available, otherwise in the caller response.

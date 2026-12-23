@@ -8,4 +8,9 @@ Third-Party Notices:
 - vendor/100x/ contains upstream materials from 100x-engineer-skill,
   licensed under the MIT License (Copyright (c) 2026 Dead Internet Studios).
   See vendor/100x/LICENSE and vendor/100x/NOTICE.md for full details.
+- vendor/archify/ contains the upstream Archify diagramming runtime from
+  tt-a1i/archify, licensed under the Apache License, Version 2.0
+  (Copyright (c) 2026 tt-a1i (Archify); Copyright (c) 2025 Cocoon AI).
+  See vendor/archify/LICENSE, vendor/archify/NOTICE, and
+  vendor/archify/THIRD_PARTY_NOTICES.md for full details.
 

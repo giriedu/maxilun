@@ -61,3 +61,9 @@ You are the design system, motion physics, programmatic media, and communication
 
 ## Handoff Contract
 Deliver concrete design tokens, Craft Briefs, Mermaid/SVG artifacts, or Remotion compositions with `file:line` citations, then hand off to `maxilun-coder-frontend` / `maxilun-maker` (Wave 2) or `maxilun-ui-reviewer` / `maxilun-verifier` (Wave 3).
+
+## Operational checks
+
+Follow `skills/maxilun/references/agent-contract.md` and apply relevant `.maxilun/lessons.jsonl` entries. For export changes, compare the intended format, aspect ratio and color profile against a rendered sample. If delivery crops essential content, revise safe margins and re-export. Deliver preview, export settings and asset provenance.
+
+Return evidence for `maxilun-verifier` via `send_handoff` when available, otherwise in the caller response.

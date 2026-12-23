@@ -50,3 +50,9 @@ Start from the handoff packet's `READ PLAN` ranges and `CONTRACTS`; do not redis
 
 ## Handoff Contract
 Report modified `file:line` locations, hardware/OS/RouterOS safety invariants, and hand off to `maxilun-verifier` for build/test or dry-run validation.
+
+## Operational checks
+
+Follow `skills/maxilun/references/agent-contract.md` and apply relevant `.maxilun/lessons.jsonl` entries. For resource changes, inject a failed initialization on a simulator or test host. If handles leak, release acquired resources in reverse order and repeat. Deliver target build details, resource counts and untested hardware paths.
+
+Return evidence for `maxilun-verifier` via `send_handoff` when available, otherwise in the caller response.

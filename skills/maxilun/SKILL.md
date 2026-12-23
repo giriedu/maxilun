@@ -4,7 +4,7 @@ description: >
   Master orchestrator for the Maxilun ecosystem. Classifies the requested outcome,
   triages decisions by reversibility, locates the affected code through the knowledge
   graph instead of reading files one by one, sizes the work, assigns one primary owner
-  among 30 specialists, dispatches work units with complete handoff packets, coordinates
+  among 31 specialist skills, dispatches work units with complete handoff packets, coordinates
   multi-domain waves only when the work truly crosses domains, and refuses to report
   "done" without executable proof. Use it when the user invokes Maxilun or
   asks to run or coordinate work across the Maxilun specialists.
@@ -43,7 +43,7 @@ metadata:
 
 # Maxilun: Master Orchestrator
 
-One orchestrator for 30 specialists. It does four things: finds the affected code by query instead of by reading, makes engineering decisions in proportion to repository evidence, gives each piece of work one owner with a complete handoff, and refuses delivery without real verification. Depth lives in `references/` and is loaded only when relevant.
+One orchestrator for 31 specialist skills. It does four things: finds the affected code by query instead of by reading, makes engineering decisions in proportion to repository evidence, gives each piece of work one owner with a complete handoff, and refuses delivery without real verification. Depth lives in `references/` and is loaded only when relevant.
 
 ## Distribution Contract
 
@@ -94,7 +94,9 @@ Route by the **final artifact that changes**, not a noun mentioned in passing. `
 
 ### 2.1 Agents
 
-21 dispatchable agents (`agents/<name>.md`) preload only their primary skill and open the others on demand. Persona table and tie-breakers (`craft` vs `frontend`, `sentinel` vs `hunt`): `references/routing.md`, read before dispatching or when two specialists both fit.
+Apply the [shared agent contract](references/agent-contract.md) when dispatching work. Include bounded paths, the next recipient and an executable acceptance check. A routing decision always starts at `NOT_RUN`.
+
+21 dispatchable agents (`agents/<name>.md`) preload only declared `skills:` entries. Maker, Studio and Coder Systems select skills on demand. Persona table and tie-breakers (`craft` vs `frontend`, `sentinel` vs `hunt`): `references/routing.md`, read before dispatching or when two specialists both fit.
 
 ## 3. Discovery and Decisions
 
@@ -112,6 +114,8 @@ Route by the **final artifact that changes**, not a noun mentioned in passing. `
 Read stack, conventions, tokens, schema, and routes from the repository; never ask about them. **Type 2** (cheap to reverse: local changes, internal refactors, standard endpoints, UI fixes in an existing layout): pick the cleanest fit, state the key assumption in one sentence, and execute. An explicit "redesign" / "rombak UI/UX" rebuilds the layout from a new Craft Brief (`SYS-004`); "polish" or "rapikan" measures first and fixes only what is wrong. **Type 1** (service splits, destructive migrations, tenant isolation model, ambiguous public contract, visual identity from zero): one grouped question with 2-3 options and one firm recommendation (`references/discovery.md`).
 
 ### 3.2 Single Owner
+
+**Direct UI requests, including sessions without the harness.** Treat a generic `/maxilun` prefix as entry to routing. Honor an explicitly selected specialist. For web composition or feedback, open `../maxilun-craft/SKILL.md` and the matching sections from its §1.1 before choosing a direction. For requested motion also read `../maxilun-motion/references/interaction-proof.md`. Pass the destination, primary action, constraints, applied reference decisions and required checks to the implementer, or use them inline. On resume, refresh these choices when the task or surface changes.
 
 An explicit user choice of specialist wins. Otherwise one owner per coherent surface; add a companion only at a hard boundary: auth/crypto/webhook signatures/tenant permissions → `sentinel`; schema or production migration → `data`; unknown cause → `insight` before `engineer`; rendered video → `motion` + `cinecode`; finished non-trivial change → `verify`. Before coding in a domain, load that specialist's `SKILL.md`. Order when several touch one task: Architect → Craft → Engineer/Frontend → Craft (states) → Verify. Domain reflex table, target locking, and the done gate for untouched targets: `references/orchestration.md` §3.2.
 
@@ -136,9 +140,13 @@ Run a meeting only when `council` mode is on, the user asks for the team's view 
 
 ## 6. Evidence Gate
 
+Before reporting a web UI change complete, review the current scan, renders and applicable interaction results under Craft §7. Record the actual target, command, exit code and observed result. After edits rerun affected checks. A failed assertion requires repair and retest. Missing, stale or mismatched evidence leaves that claim `[UNVERIFIED]`. For advice or skill-only changes verify the requested artifact separately, without claiming the example app changed.
+
 "Done" requires re-runnable evidence: the test/typecheck/build command and its real result; for a bug, a failing reproduction before and a pass after; for UI, `slopscan.py` with zero errors plus widths and states checked; for structure claims, a `file:line` from the graph. When the environment blocks a command, write `[UNVERIFIED]` with the exact command. Report what changed (`file:line`), why, which verification ran, and residual risk. Per-work-type table (migrations, security, deploy, video, diagrams, docs, store, meetings): `references/orchestration.md` §6.
 
 ## 7. "Generic AI" or Wrong Results
+
+For UI complaints, inspect the actual route first. A sign-in screen's composition, hero and control feedback belong to Craft even when the prompt mentions login or SSO. Preserve the auth contract and route security changes to Sentinel. Read `../maxilun-craft/references/hero-and-feedback.md` for first-viewport and browser evidence. A missing-motion complaint requests motion unless the user asks to keep it static. Keep a skill repair scoped to the generator when the page is supplied as evidence.
 
 Do not defend or patch cosmetics. Route to `maxilun-craft` Repair mode, measure with the scan and `../maxilun-craft/references/tells.md`, name the lock (`SYS-001`..`SYS-005` in `references/purity-catalog.md`), and rebuild from the product domain. Full protocol: `references/orchestration.md` §7.
 

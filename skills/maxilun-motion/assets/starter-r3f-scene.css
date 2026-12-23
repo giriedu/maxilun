@@ -1,0 +1,28 @@
+.model-viewer {
+  --stage: #171717;
+  --control: #f8fafc;
+  --ink: #172033;
+  --focus: #1461bd;
+  --stroke: #64748b;
+}
+.model-viewer__stage { height: min(60vh, 500px); background: var(--stage); }
+.model-viewer [role="group"] { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; }
+.model-viewer button {
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--control);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.model-viewer button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.model-viewer button:active { background: var(--ink); color: var(--control); }
+@media (hover: hover) {
+  .model-viewer button:hover { border-color: var(--focus); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .model-viewer button { transition: transform 120ms ease-out; }
+  .model-viewer button:active { transform: translateY(1px); }
+}

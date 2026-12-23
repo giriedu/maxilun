@@ -69,3 +69,9 @@ Start from the handoff packet's `READ PLAN` ranges and `CONTRACTS`; do not redis
 
 ## Handoff Contract
 Consume upstream Craft Brief/tokens from `maxilun-ui-designer` or contracts from `maxilun-architect`; report modified `file:line` paths and hand off to `maxilun-verifier` + `maxilun-ui-reviewer` for Wave 3 proof.
+
+## Operational checks
+
+Follow `skills/maxilun/references/agent-contract.md` and apply relevant `.maxilun/lessons.jsonl` entries. For server-rendered routes, compare cold navigation and hydrated interaction. On mismatch, isolate nondeterministic inputs and rerun the affected route. Deliver viewport captures, console results, FCP and CLS with measurement conditions.
+
+Return evidence for `maxilun-ui-reviewer` via `send_handoff` when available, otherwise in the caller response.

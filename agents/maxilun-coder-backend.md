@@ -59,3 +59,9 @@ Start from the handoff packet's `READ PLAN` ranges and `CONTRACTS`; do not redis
 
 ## Handoff Contract
 Report modified `file:line` paths, schema/API contract changes, and residual risks directly to `maxilun-orchestrator` / `maxilun-verifier` for Wave 3 proof.
+
+## Operational checks
+
+Follow `skills/maxilun/references/agent-contract.md` and apply relevant `.maxilun/lessons.jsonl` entries. For retryable writes, race two identical requests in an isolated database and count committed effects. On duplicates, enforce uniqueness at the transaction boundary and rerun. Deliver statuses, row counts and the rollback case.
+
+Return evidence for `maxilun-verifier` via `send_handoff` when available, otherwise in the caller response.

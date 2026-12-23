@@ -55,3 +55,9 @@ Start from the handoff packet's `READ PLAN` ranges and `CONTRACTS`; do not redis
 
 ## Handoff Contract
 Report modified `file:line` locations, platform target constraints, and hand off directly to `maxilun-verifier` for build and test proof.
+
+## Operational checks
+
+Follow `skills/maxilun/references/agent-contract.md` and apply relevant `.maxilun/lessons.jsonl` entries. For offline writes, reconnect after process death with a queued edit. On conflict preserve the draft and exercise conflict resolution before retrying. Deliver platform version, queue transitions and final record count.
+
+Return evidence for `maxilun-verifier` via `send_handoff` when available, otherwise in the caller response.

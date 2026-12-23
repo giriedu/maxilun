@@ -19,7 +19,7 @@ Backends, best first:
   2. Headless Chrome / Edge / Chromium CLI: first-viewport shots only (`probed: false`, no DOM telemetry).
      Supports --greyscale, --squint and ?query/#hash states (through a filtered iframe frame);
      click:/js: states are skipped with a message, never a crash.
-Override the browser binary with MAXILUN_BROWSER. Exit 2 when nothing can render.
+Override the browser binary with MAXILUN_BROWSER. Exit 2 for an unavailable target or renderer.
 """
 from __future__ import annotations
 
@@ -32,9 +32,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from http.client import HTTPException
 from pathlib import Path
 from typing import Any, Dict, List
 from urllib.parse import urlparse
+from urllib.request import ProxyHandler, build_opener
 
 FOLD_HEIGHT = {320: 720, 360: 760, 390: 844, 768: 1024}
 BANNER_PRESETS = {
@@ -46,6 +48,23 @@ BANNER_PRESETS = {
     "square": (1080, 1080),
 }
 MIN_WINDOW = 600
+
+
+class TargetUnavailable(Exception):
+    """A browser error page cannot establish what the requested UI looks like."""
+
+
+def _check_local_target(url: str) -> None:
+    # Chrome CLI can exit 0 and save a network error inside the narrow viewport iframe.
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https") or parsed.hostname not in ("localhost", "127.0.0.1", "::1"):
+        return
+    try:
+        with build_opener(ProxyHandler({})).open(url, timeout=10) as response:
+            if response.status in (204, 205):
+                raise TargetUnavailable(f"HTTP {response.status} has no document")
+    except (OSError, HTTPException) as exc:
+        raise TargetUnavailable(str(exc)) from exc
 
 
 def _sha256_file(path: Path) -> str:
@@ -152,7 +171,7 @@ def with_playwright(
     greyscale: bool = False, squint: bool = False, states: List[Dict[str, str]] | None = None,
 ) -> Dict[str, Any] | None:
     try:
-        from playwright.sync_api import sync_playwright
+        from playwright.sync_api import Error, sync_playwright
     except ImportError:
         return None
 
@@ -164,22 +183,53 @@ def with_playwright(
     extras: List[Dict[str, Any]] = []
     full = not (is_svg or is_preset)
 
+    def navigate(page, target: str) -> None:
+        try:
+            response = page.goto(target, wait_until="networkidle")
+        except Error as exc:
+            raise TargetUnavailable(str(exc).splitlines()[0]) from exc
+        if response is not None and (response.status >= 400 or response.status in (204, 205)):
+            raise TargetUnavailable(f"HTTP {response.status}")
+
     def filtered_shot(page, css: str, png: Path) -> None:
         page.evaluate("f => { document.documentElement.style.setProperty('filter', f, 'important'); }", css)
         page.screenshot(path=str(png), full_page=full)
         page.evaluate("() => document.documentElement.style.removeProperty('filter')")
 
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        channel = os.environ.get("MAXILUN_BROWSER_CHANNEL") or None
+        fallback = find_browser() if not channel and not Path(p.chromium.executable_path).exists() else None
+        browser = p.chromium.launch(channel=channel, executable_path=fallback)
         for idx, w in enumerate(widths):
             h = _viewport_height(w, height, is_svg, is_preset)
-            page = browser.new_page(viewport={"width": w, "height": h})
+            local = os.environ.get("MAXILUN_LOCAL_PROBE") == "1"
+            page = browser.new_page(viewport={"width": w, "height": h}, service_workers="block" if local else "allow")
+            if local:
+                # The harness uses isolated, read-only fixtures. Standalone render keeps its normal network behavior.
+                def local_request(route):
+                    request = route.request
+                    dest = urlparse(request.url)
+                    origin = urlparse(url)
+                    if request.method not in ("GET", "HEAD") or (dest.scheme, dest.netloc) != (origin.scheme, origin.netloc):
+                        route.abort()
+                    elif dest.scheme == "file" and dest.path.startswith(origin.path.rsplit("/", 1)[0] + "/"):
+                        route.continue_()
+                    elif dest.scheme in ("http", "https"):
+                        response = route.fetch(max_redirects=0, timeout=10000)
+                        if 300 <= response.status < 400:
+                            route.abort()
+                        else:
+                            route.fulfill(response=response)
+                    else:
+                        route.abort()
+                page.route("**/*", local_request)
+                page.route_web_socket("**/*", lambda ws: ws.close())
             vp_page_errors: List[str] = []
             vp_console_errors: List[str] = []
             page.on("pageerror", lambda err, store=vp_page_errors: store.append(str(err)))
             page.on("console", lambda msg, store=vp_console_errors: store.append(msg.text) if msg.type == "error" else None)
 
-            page.goto(url, wait_until="networkidle")
+            navigate(page, url)
             png = out.resolve() / f"render-{w}.png"
             page.screenshot(path=str(png), full_page=not (is_svg or is_preset))
             metrics = page.evaluate("""() => {
@@ -195,7 +245,18 @@ def with_playwright(
                     document.body.innerText.trim().length === 0 &&
                     document.querySelectorAll('svg, canvas, img').length === 0
                 );
-                return {scrollW: sw, clientW: cw, emptyBody};
+                const buttons = [...document.querySelectorAll('button:enabled')].filter(el =>
+                    (el.type === 'button' || !el.form) && el.getClientRects().length &&
+                    !el.closest('a[href]') && !el.matches('[aria-disabled=true]'));
+                const passwordToggle = buttons.some(el => el.hasAttribute('data-toggle-pw') ||
+                    (el.hasAttribute('aria-pressed') && el.parentElement.querySelector('input[type=password]')));
+                const layout = [...document.querySelectorAll('header,nav,main,h1,h2,section,form,aside,button,img,canvas,video')]
+                    .filter(el => el.getClientRects().length && el.getBoundingClientRect().top < innerHeight)
+                    .slice(0, 16).map(el => {
+                        const {x, y, width, height} = el.getBoundingClientRect();
+                        return [el.localName, ...[x,y,width,height].map(Math.round)];
+                    });
+                return {scrollW: sw, clientW: cw, emptyBody, hasButton: buttons.length > 0, passwordToggle, layout};
             }""")
             overflow = metrics["scrollW"] - metrics["clientW"]
 
@@ -385,6 +446,9 @@ def with_playwright(
                 "clientW": metrics["clientW"],
                 "overflow": overflow,
                 "empty_body": metrics["emptyBody"],
+                "has_button": metrics["hasButton"],
+                "password_toggle": metrics["passwordToggle"],
+                "layout": metrics["layout"],
                 "svg_text_clashes": svg_metrics["clashes"],
                 "svg_text_clipped": svg_metrics["clipped"],
                 "header_clashes": dom_metrics["header_clashes"],
@@ -415,7 +479,7 @@ def with_playwright(
             page = browser.new_page(viewport={"width": w, "height": _viewport_height(w, height, is_svg, is_preset)})
             spng = out.resolve() / f"render-state-{st['name']}.png"
             try:
-                page.goto(state_url(url, st["value"]) if st["kind"] == "url" else url, wait_until="networkidle")
+                navigate(page, state_url(url, st["value"]) if st["kind"] == "url" else url)
                 if st["kind"] == "click":
                     page.click(st["value"], timeout=5000)
                     page.wait_for_timeout(300)
@@ -453,16 +517,22 @@ def with_cli(
     exe = find_browser()
     if not exe:
         return None
+    _check_local_target(url)
     profile = tempfile.mkdtemp(prefix="maxilun-render-")
     results: List[Dict[str, Any]] = []
     extras: List[Dict[str, Any]] = []
 
     def shoot(png: Path, shot_url: str, win_w: int, h: int) -> bool:
-        subprocess.run([exe, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
+        fresh = Path(profile) / png.name
+        fresh.unlink(missing_ok=True)
+        proc = subprocess.run([exe, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
                         "--allow-file-access-from-files", f"--user-data-dir={profile}", "--virtual-time-budget=4000",
-                        f"--window-size={win_w},{h}", f"--screenshot={png}", shot_url],
+                        f"--window-size={win_w},{h}", f"--screenshot={fresh}", shot_url],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=90, check=False)
-        return png.exists()
+        if proc.returncode or not fresh.is_file() or not fresh.stat().st_size:
+            return False
+        shutil.move(str(fresh), png)
+        return True
 
     def filtered(png: Path, target_url: str, w: int, h: int, css: str) -> bool:
         frame = Path(profile) / f"filter-{png.stem}.html"
@@ -482,8 +552,7 @@ def with_cli(
                                  f'<iframe src="{url}" style="display:block;width:{w}px;height:{h}px;border:0;background:#fff">'
                                  f'</iframe></body>', encoding="utf-8")
                 shot_url, win_w, note = frame.as_uri(), MIN_WINDOW, f"; page is the left {w}px, grey is outside it"
-            shoot(png, shot_url, win_w, h)
-            if not png.exists():
+            if not shoot(png, shot_url, win_w, h):
                 print(f"could not render {w}px with {exe}", file=sys.stderr)
                 return None
             results.append({
@@ -516,7 +585,14 @@ def with_cli(
                 print(msg, file=sys.stderr)
                 continue
             spng = out.resolve() / f"render-state-{st['name']}.png"
-            if filtered(spng, state_url(url, st["value"]), w, h, "none"):
+            target = state_url(url, st["value"])
+            try:
+                _check_local_target(target)
+            except TargetUnavailable as exc:
+                extras.append({"kind": "state", "name": st["name"], "w": w, "png": None, "error": str(exc)})
+                print(f"state {st['name']} FAILED: {exc}", file=sys.stderr)
+                continue
+            if filtered(spng, target, w, h, "none"):
                 extras.append({"kind": "state", "name": st["name"], "w": w, "png": str(spng)})
                 if not quiet:
                     print(f"{spng}  (state {st['name']} @ {w}px, first viewport)")
@@ -565,6 +641,8 @@ def main(argv: List[str] | None = None) -> int:
     is_svg = Path(urlparse(a.target).path if is_url else a.target).suffix.lower() == ".svg"
     source_hash = _sha256_file(Path(a.target).resolve()) if (not is_url and Path(a.target).is_file()) else None
 
+    err_msg = ("[UNVERIFIED] no renderer: install Playwright (pip install playwright && playwright install chromium) "
+               "or Chrome/Edge, or set MAXILUN_BROWSER.")
     tmp_wrap = None
     try:
         if a.preset:
@@ -588,7 +666,7 @@ def main(argv: List[str] | None = None) -> int:
 
         report = with_playwright(url, widths, height, out, is_svg=is_svg, is_preset=bool(a.preset), quiet=a.json,
                                 greyscale=a.greyscale, squint=a.squint, states=states)
-        if report is None:
+        if report is None and os.environ.get("MAXILUN_LOCAL_PROBE") != "1":
             report = with_cli(url, widths, height, out, is_svg=is_svg, is_preset=bool(a.preset), quiet=a.json,
                               greyscale=a.greyscale, squint=a.squint, states=states)
         if report is not None:
@@ -600,12 +678,12 @@ def main(argv: List[str] | None = None) -> int:
             else:
                 print("Now open every PNG above and critique what you see (see maxilun-craft SKILL.md §7).")
             return 0
+    except TargetUnavailable as exc:
+        err_msg = f"[UNVERIFIED] target unavailable: {exc}"
     finally:
         if tmp_wrap:
             shutil.rmtree(tmp_wrap, ignore_errors=True)
 
-    err_msg = ("[UNVERIFIED] no renderer: install Playwright (pip install playwright && playwright install chromium) "
-               "or Chrome/Edge, or set MAXILUN_BROWSER.")
     if a.json:
         print(json.dumps({"target": a.target, "source_sha256": source_hash, "probed": False,
                           "backend": None, "error": err_msg, "viewports": []}, indent=2))

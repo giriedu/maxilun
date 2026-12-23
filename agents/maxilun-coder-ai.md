@@ -19,6 +19,7 @@ skills:
   - maxilun-ai
 skills-on-demand:
   - maxilun-engineer
+  - maxilun-sentinel
 ---
 
 # Maxilun AI & Retrieval Engineering Specialist Agent
@@ -54,3 +55,8 @@ Start from the handoff packet's `READ PLAN` ranges and `CONTRACTS`; do not redis
 ## Invariant
 Never claim prompt quality by assumption. Report quantitative eval pass rates, hybrid retrieval recall scores, and token efficiency metrics directly to `maxilun-orchestrator` / `maxilun-verifier` for Wave 3 proof.
 
+## Operational checks
+
+Follow `skills/maxilun/references/agent-contract.md` and apply relevant `.maxilun/lessons.jsonl` entries. Load sentinel when external content or tool permissions enter the pipeline. Compare retrieval and answer quality separately on fixed cases. If either regresses, isolate index and prompt changes before reverting the candidate. Deliver fixture IDs, scores, latency and token deltas.
+
+Return evidence for `maxilun-verifier` via `send_handoff` when available, otherwise in the caller response.

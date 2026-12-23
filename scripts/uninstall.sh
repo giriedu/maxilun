@@ -42,7 +42,7 @@ else
         "Codex:${codex_home}/skills:${codex_home}/rules:${codex_home}/agents"
         "OpenCode (.config):${xdg_config}/opencode/skills:${xdg_config}/opencode/rules:${xdg_config}/opencode/agents"
         "OpenCode:${HOME}/.opencode/skills:${HOME}/.opencode/rules:${HOME}/.opencode/agents"
-        "Gemini Config:${HOME}/.gemini/config/skills::"
+        "Gemini Config:${HOME}/.gemini/config/skills::${HOME}/.gemini/config/agents"
         "Gemini CLI:${HOME}/.gemini/skills:${HOME}/.gemini/rules:"
         "Cursor:${HOME}/.cursor/skills::"
         "Trae:${HOME}/.trae/skills::"

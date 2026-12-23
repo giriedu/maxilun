@@ -2,7 +2,7 @@
 
 Loaded on demand from `../SKILL.md` for total redesigns, interactive dashboards, executive portals, and product-grade web apps when the user asks for a lively, expressive, or non-generic UI (`redesign`, `rombak`, `lebih hidup`, `creative`, `motion interactive`, `animasi scroll`).
 
-Plain monochrome white-box templates (`#F6F7F9` canvas + uniform `rounded-xl border-gray-200` cards + plain HTML tables) read as machine-generated boilerplate even when every lint check passes. Build from one of the five sculpted product architectures below, adapted strictly to the real domain data and institutional colour identity.
+Begin with a real decision, the data needed to make it and the next action. The five examples illustrate different priorities. Use a table, queue or workbench when it serves the workflow better. Keep charts, accent panels and shell geometry only when they improve the hierarchy. Derive actual tokens from the product.
 
 ---
 

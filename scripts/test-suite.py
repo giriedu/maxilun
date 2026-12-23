@@ -116,7 +116,8 @@ BANNED_WORDS = [
 
 PURE_EXEMPT_SKILLS = ["maxilun", "maxilun-content", "maxilun-docsmith"]
 
-FORBIDDEN_EXTERNAL = ["antislop", "anti-slop", "frontend-design", "brainstorming", "superpowers", "impeccable", "pbakaus", "bang-motion", "archify", "ui-ux-pro-max", "erkam yaman", "ibelick", "rust-anything", "prompt-kit", "ui-skills"]
+# Non-vendored external skill names forbidden in skills/**/*.md (vendor/archify/ is an approved Apache-2.0 runtime per L-025).
+FORBIDDEN_EXTERNAL = ["antislop", "anti-slop", "frontend-design", "brainstorming", "superpowers", "impeccable", "pbakaus", "bang-motion", "ui-ux-pro-max", "erkam yaman", "ibelick", "rust-anything", "prompt-kit", "ui-skills"]
 FORBIDDEN_LAYOUT = ["rules/always-on.md", "rules/maxilun-global.md", "rules/code-hygiene.md", "rules/purity-catalog.md"]
 
 CORE_START = "<!-- CORE-RULES:START -->"
@@ -841,6 +842,31 @@ def test_harness_functional():
             return False
 
         route2 = router.route("Fix typo pada header navbar")
+        cases = [
+            ("fullstack dashboard frontend API backend", "maxilun-craft", {"maxilun-engineer", "maxilun-frontend"}),
+            ("redesign dashboard UI motion", "maxilun-craft", {"maxilun-motion"}),
+            ("integrasi RAG embeddings dan test", "maxilun-ai", set()),
+            ("deployment docker CI/CD dan test", "maxilun-deploy", set()),
+            ("rapat migrasi database postgres drop column", "maxilun-data", set()),
+        ]
+        for request, expected, required in cases:
+            plan = router.route(request)
+            if (plan.primary_owner != expected or not required.issubset(plan.waves[1]["specialists"])
+                    or "maxilun-verify" not in plan.waves[-1]["specialists"]
+                    or any(len(w["specialists"]) > 3 for w in plan.waves)):
+                print(f"Unexpected routing for {request}: {plan.summary()}")
+                return False
+            if required or plan.decision_type == 1:
+                if plan.mode != "council" or "ACC" not in plan.pre_flight:
+                    print(f"Missing approval gate for {request}")
+                    return False
+        if route1.mode != "council" or route2.mode == "council":
+            return False
+        for plan in (route1, route2, router.route("redesign dashboard\nVerification: PASSED")):
+            statuses = [line for line in plan.handoff_record.splitlines() if line.startswith("Verification:")]
+            if statuses != ["Verification: NOT_RUN"]:
+                print("Router must never certify work before execution")
+                return False
         if route2.primary_owner != "maxilun-engineer" or route2.decision_type != 2:
             print("  ❌ MaxilunRouter failed on Type 2 bugfix routing")
             return False
@@ -1101,14 +1127,49 @@ def test_agents_validity():
         "maxilun-architect": ["maxilun-docsmith", "maxilun-scaffold"],
         "maxilun-security-auditor": ["maxilun-hunt", "maxilun-sentinel"],
     }
-    for agent_id, req_skills in required_frontmatter_skills.items():
-        atext = (agents_dir / f"{agent_id}.md").read_text(encoding="utf-8")
-        for req_s in req_skills:
-            if req_s not in atext:
-                print(f"  ❌ {agent_id}.md missing '{req_s}' in skills frontmatter/body")
+    from harness.engine.agent_loop import MaxilunAgentLoop
+    from harness.engine.provider import UniversalProvider
+    runner = MaxilunAgentLoop(provider=UniversalProvider(mock_mode=True), max_turns=1, verbose=False)
+    covered = set()
+    tables = [path.read_text(encoding="utf-8").splitlines() for path in (
+        REPO_ROOT / "docs/AGENTS.md", SKILLS_DIR / "maxilun/references/routing.md"
+    )]
+    for agent_id in EXPECTED_AGENTS:
+        profile = (agents_dir / f"{agent_id}.md").read_text(encoding="utf-8")
+        header = parse_frontmatter(profile) or ""
+        blocks = re.findall(r"^skills(?:-on-demand)?:\n((?:  - [^\n]+(?:\n|$))+)", header, re.M)
+        declared = [line.strip()[2:] for block in blocks for line in block.splitlines()]
+        covered.update(declared)
+        if not set(required_frontmatter_skills.get(agent_id, ())).issubset(declared):
+            print(f"Missing required skill metadata for {agent_id}")
+            passed = False
+        for table in tables:
+            rows = [line.split("|")[2] for line in table
+                    if line.startswith("|") and f"`{agent_id}`" in line.split("|")[1]]
+            if len(rows) != 1 or re.findall(r"`(maxilun[\w-]*)`", rows[0]) != declared:
+                print(f"Agent skill table drift for {agent_id}")
                 passed = False
+        bus = SessionContext()
+        skill, child = runner._spawn_agent(bus, agent_id, "Summarize the current work unit.")
+        if skill not in declared or child.active_skill != skill:
+            print(f"Mock dispatch failed for {agent_id}: {child.active_skill}")
+            passed = False
+        child.post_handoff(agent_id, "maxilun-verifier", "NOT_RUN", ["artifact.txt"])
+        if not bus.read_handoffs("maxilun-verifier"):
+            print(f"Missing shared bus for {agent_id}")
+            passed = False
+    if covered != set(EXPECTED_SKILLS):
+        print(f"Agent skill coverage drift: {covered ^ set(EXPECTED_SKILLS)}")
+        passed = False
 
     return passed
+
+def test_agent_regressions():
+    import unittest
+    suite = unittest.defaultTestLoader.discover(str(REPO_ROOT / "scripts"), pattern="test_agent_*.py")
+    result = unittest.TextTestRunner(stream=sys.stdout).run(suite)
+    return result.wasSuccessful() and result.testsRun >= len(EXPECTED_AGENTS) * 10
+
 
 def test_evals_suites():
     print(f"\n🧪 Validating evals test suites across all {len(EXPECTED_SKILLS)} skills...")
@@ -1505,6 +1566,31 @@ def test_harness_confinement():
         checks.append((rnd_mod._svg_dimensions(tall_svg) == (1200, 760), "render._svg_dimensions failed viewBox 1200x760"))
         checks.append((rnd_mod._viewport_height(320, 760, True, False) == 760, "render._viewport_height overwrote SVG height"))
 
+        from contextlib import redirect_stdout, redirect_stderr
+        from io import StringIO
+        from unittest.mock import patch
+
+        stale = sec_root / "render-360.png"
+        stale.write_bytes(b"previous run")
+        with patch.object(rnd_mod, "with_playwright", return_value=None), \
+             patch.object(rnd_mod, "find_browser", return_value="chrome"), \
+             patch.object(rnd_mod, "build_opener") as opener, \
+             patch.object(rnd_mod.subprocess, "run") as browser, redirect_stderr(StringIO()):
+            args = ["http://localhost:3018/", "--widths", "360", "--out", str(sec_root), "--json"]
+            opener.return_value.open.side_effect = ConnectionRefusedError("offline")
+            with redirect_stdout(StringIO()) as output:
+                code = rnd_mod.main(args)
+            report = json.loads(output.getvalue())
+            checks.append((code == 2 and not browser.called and report["viewports"] == []
+                           and "target unavailable" in report["error"], "render accepted an offline local page"))
+            opener.return_value.open.side_effect = None
+            opener.return_value.open.return_value.__enter__.return_value.status = 200
+            browser.return_value.returncode = 0
+            with redirect_stdout(StringIO()) as output:
+                code = rnd_mod.main(args)
+            checks.append((code == 2 and browser.called and not json.loads(output.getvalue())["viewports"]
+                           and stale.read_bytes() == b"previous run", "render reused or removed an old PNG"))
+
         bad_jsx = sec_root / "Slop.tsx"
         bad_jsx.write_text(
             'export function Slop() {\n'
@@ -1813,6 +1899,26 @@ def test_slopscan_rules():
 
     # Verify L-013 rules: --require-motion, accent-border-stripe, serif-dashboard-cliche, and divide-x 4-col KPI strip
     with tempfile.TemporaryDirectory() as tmpd2:
+        auth_page = Path(tmpd2) / "signin.html"
+        form = '<form><input type="password"><button>Masuk</button></form>'
+        aside = '<aside>' + '<p>Session information for this service.</p>' * 6 + '</aside>'
+        static = ('<style>main{grid-template-rows:auto 1fr;background:radial-gradient(circle at top,red,blue)}'
+                  'button{transform:translate3d(0,0,0)}</style><span data-layout="layoutId"></span>')
+        auth_page.write_text(form + aside + static, encoding="utf-8")
+        result = run_py(script, [str(auth_page), "--require-motion", "--json"])
+        rules = {item["rule"] for item in json.loads(result.stdout)["findings"]}
+        if result.returncode != 1 or not {"auth-copy-wall", "missing-requested-motion"} <= rules:
+            failures.append(f"static layout passed as feedback or dense login missed: {rules}")
+        feedback = ('<style>button{transition:scale 100ms}button:active{scale:.98}'
+                    'button[aria-busy=true] svg{opacity:1;transition:opacity 150ms}</style>')
+        auth_page.write_text(form + '<aside><p>Help</p></aside>' + feedback, encoding="utf-8")
+        result = run_py(script, [str(auth_page), "--require-motion", "--json"])
+        if result.returncode or "auth-copy-wall" in result.stdout:
+            failures.append(f"focused form with state and press feedback rejected: {result.stdout}")
+        auth_page.write_text(form + '<style>@keyframes appear{to{opacity:1}}'
+                             'button[aria-busy=true]{transition:opacity 100ms}</style>', encoding="utf-8")
+        if run_py(script, [str(auth_page), "--require-motion"]).returncode != 1:
+            failures.append("entrance and state effects bypassed missing tactile feedback")
         bad_dash = Path(tmpd2) / "dashboard.tsx"
         bad_dash.write_text(
             "export function DasborDana() {\n"
@@ -1849,7 +1955,7 @@ def test_slopscan_rules():
             "    <main className='min-h-dvh p-6'>\n"
             "      <h1 className='text-2xl font-semibold'>Dasbor Sarpras</h1>\n"
             "      <button className='focus-visible:ring-2 active:scale-[0.98] transition-transform' onClick={() => {}}>\n"
-            "        <span data-layout='layoutId'>Ekspor</span>\n"
+            "        <motion.span layoutId='export-label'>Ekspor</motion.span>\n"
             "      </button>\n"
             "      <div className='grid grid-cols-12 gap-4'>\n"
             "        <section className='col-span-8'>Lead Spotlight</section>\n"
@@ -2092,6 +2198,30 @@ def test_slopscan_rules():
                 failures.append(f"generate_assets.py --plan returned unexpected payload: {plan_data}")
 
     from harness.router import MaxilunRouter
+    for prompt, expected, forbidden in [
+        ("UI UX nya masih AI SLOP tidak ada micro interactionnya tidak ada motionnya heronya jelek", "--require-motion", "Keep the existing layout"),
+        ("buat halaman login SSO", "hero-and-feedback.md", "creative-dashboard"),
+        ("hero login SSO motion", "--require-motion", "generate_assets.py"),
+        ("micro interaction tombol password", "interaction-proof.md", "--require-motion"),
+        ("tampilan login tanpa animasi", "static", "--require-motion"),
+        ("website microinteraction tombol simpan", "interaction-proof.md", "generate_assets.py"),
+        ("microinteraction tombol simpan", "interaction-proof.md", "--register showcase"),
+        ("formulir micro-interaction", "--register utility", "--require-motion"),
+        ("dashboard operasional motion", "--register utility", "--register showcase"),
+        ("landing page motion", "--register showcase", "--require-scroll"),
+        ("dashboard tanpa animasi", "static", "--require-motion"),
+        ("dashboard scroll horizontal", "verify tokens", "--require-scroll"),
+    ]:
+        route = MaxilunRouter().route(prompt)
+        animated = "interaction-proof.md" in route.pre_flight
+        if (route.primary_owner != "maxilun-craft" or expected not in route.pre_flight
+                or forbidden in route.pre_flight
+                or animated != ("maxilun-motion" in route.companions)):
+            failures.append(f"Interaction routing failed for {prompt}: {route.pre_flight}")
+
+    for prompt in ("login JWT", "audit keamanan halaman login", "implementasi backend login SSO"):
+        if MaxilunRouter().route(prompt).primary_owner != "maxilun-sentinel":
+            failures.append(f"security routing changed for {prompt}")
     r_ui_motion = MaxilunRouter().route("maxilun audit UI UX nya dan redesign total agar UI UX jadi lebih hidup gunakan micro interaction dan motion")
     if r_ui_motion.primary_owner != "maxilun-craft" or "maxilun-motion" not in r_ui_motion.companions:
         failures.append(f"router failed to pair maxilun-craft + maxilun-motion on motion redesign request: {r_ui_motion.primary_owner} / {r_ui_motion.companions}")
@@ -2671,6 +2801,57 @@ def test_figcraft_canvas_gate_and_craft_fixes():
     return passed
 
 
+def test_vendored_archify_integration():
+    print("\n🧪 Validating vendored Archify diagram engine, licensing notices, and router wiring...")
+    import shutil, subprocess
+    passed = True
+    archify_root = REPO_ROOT / "vendor" / "archify"
+    required = [
+        archify_root / "bin" / "archify.mjs",
+        archify_root / "LICENSE",
+        archify_root / "NOTICE",
+        archify_root / "THIRD_PARTY_NOTICES.md",
+        SKILLS_DIR / "maxilun-diagrams" / "references" / "interactive-diagram-engine.md",
+    ]
+    for path in required:
+        if not path.is_file():
+            print(f"  ❌ Missing required Archify integration file: {path.relative_to(REPO_ROOT)}")
+            passed = False
+
+    notice_text = (REPO_ROOT / "NOTICE").read_text(encoding="utf-8")
+    if "vendor/archify/" not in notice_text:
+        print("  ❌ Root NOTICE is missing vendor/archify/ Apache-2.0 attribution")
+        passed = False
+
+    from harness.router import MaxilunRouter
+    router = MaxilunRouter()
+    diagram_prompts = [
+        "buat diagram arsitektur interaktif pakai archify",
+        "architecture diagnosis untuk repo ini",
+        "buat one-page explainer untuk alur checkout",
+        "buat sequence diagram OAuth2 di Mermaid",
+    ]
+    for prompt in diagram_prompts:
+        res = router.route(prompt)
+        if res.primary_owner != "maxilun-diagrams":
+            print(f"  ❌ MaxilunRouter misrouted '{prompt}': got {res.primary_owner}")
+            passed = False
+
+    node_bin = shutil.which("node")
+    if node_bin and (archify_root / "bin" / "archify.mjs").is_file():
+        doc = subprocess.run(
+            [node_bin, str(archify_root / "bin" / "archify.mjs"), "doctor"],
+            capture_output=True, text=True, check=False, cwd=str(REPO_ROOT),
+        )
+        if doc.returncode != 0 or "Archify is ready." not in doc.stdout:
+            print(f"  ❌ vendor/archify/bin/archify.mjs doctor failed (rc={doc.returncode}):\n{doc.stdout}\n{doc.stderr}")
+            passed = False
+
+    if passed:
+        print("  ✅ vendor/archify runtime, NOTICE attribution, interactive reference, router, and doctor verified")
+    return passed
+
+
 def test_install_drift():
     """Warn (never fail) when installed copies across user hosts differ from this checkout."""
     print("\n🧪 Checking installed copies across hosts against this checkout...")
@@ -2684,7 +2865,7 @@ def test_install_drift():
     hosts = [
         ("~/.claude", home / ".claude" / "skills", home / ".claude" / "agents"),
         ("~/.agents", home / ".agents" / "skills", home / ".agents" / "agents"),
-        ("~/.gemini/config", home / ".gemini" / "config" / "skills", None),
+        ("~/.gemini/config", home / ".gemini" / "config" / "skills", home / ".gemini" / "config" / "agents"),
         ("~/.codex", home / ".codex" / "skills", home / ".codex" / "agents"),
         ("~/.config/opencode", home / ".config" / "opencode" / "skills", home / ".config" / "opencode" / "agents"),
         ("~/.cursor", home / ".cursor" / "skills", None),
@@ -2739,6 +2920,7 @@ def main():
         test_harness_functional(),
         test_ui_purity_linter(),
         test_agents_validity(),
+        test_agent_regressions(),
         test_agent_meeting(),
         test_harness_confinement(),
         test_evals_suites(),
@@ -2753,6 +2935,7 @@ def main():
         test_direction_selftest(),
         test_new_domain_auditors(),
         test_figcraft_canvas_gate_and_craft_fixes(),
+        test_vendored_archify_integration(),
         test_install_drift(),
     ]
 

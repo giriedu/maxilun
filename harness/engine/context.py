@@ -45,6 +45,9 @@ class SessionContext:
     tokens_out: int = 0
     swarm_events: List[Dict[str, Any]] = field(default_factory=list)
     agent_bus: List[Dict[str, Any]] = field(default_factory=list)
+    task_prompt: str = ""
+    runtime_prompt: Optional[Message] = field(default=None, repr=False)
+    ui_verification: str = "NOT_RUN"
 
     def add_system_message(self, content: str):
         self.messages.append(Message(role="system", content=content))
@@ -121,6 +124,7 @@ class SessionContext:
         return {
             "session_id": self.session_id,
             "active_skill": self.active_skill,
+            "ui_verification": self.ui_verification,
             "decision_type": f"Type {self.decision_type}",
             "messages_count": len(self.messages),
             "touched_files": sorted(list(self.touched_files)),

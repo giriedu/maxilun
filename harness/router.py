@@ -82,6 +82,22 @@ class MaxilunRouter:
                     return True
             return False
 
+        micro = bool(re.search(r"\b(?:micro[ -]?interactions?|mikro[ -]?interaksi|interaksi mikro)(?:nya)?\b", p))
+        hero = bool(re.search(r"\bhero(?:nya)?\b", p))
+        ui_review = bool(re.search(r"\b(?:ui[ /]+ux|ai slop|deslop)\b", p))
+        auth_surface = bool(re.search(r"\b(?:log[ -]?in|sign[ -]?in|sso|password|kata sandi|halaman masuk|form masuk)\b", p))
+        auth_ui = auth_surface and (hero or micro or ui_review or match_tokens([
+            "ui", "ux", "halaman", "form", "page", "screen", "tampilan", "desain", "design", "motion", "animasi"
+        ]))
+        security_work = any(k in p for k in [
+            "secure by design", "secure-by-design", "oauth", "jwt", "csrf", "xss", "keamanan", "enkripsi",
+            "secret", "totp"
+        ]) or bool(re.search(r"\btokens?\b", p))
+        if auth_surface:
+            security_work |= match_tokens([
+                "security", "hardening", "hash", "session", "sesi", "cookie", "backend", "endpoint",
+                "otorisasi", "authorization", "autentikasi", "authentication", "api", "rate limit"
+            ])
         android_request = any(k in p for k in ["android", "jetpack compose", "kotlin android", "apk"])
         mascot_mentioned = any(k in p for k in ["maskot", "mascot", "karakter", "character"])
         mascot_negated = bool(re.search(
@@ -113,10 +129,15 @@ class MaxilunRouter:
             elif any(k in p for k in ["defensif", "crypto", "hardening", "dpop"]):
                 companions.append("maxilun-sentinel")
 
-        elif any(k in p for k in ["login", "auth", "password", "oauth", "jwt", "csrf", "xss", "keamanan", "enkripsi", "secret", "totp"]) or bool(re.search(r"\btokens?\b", p)):
+        elif (
+            security_work or (not auth_ui and (auth_surface or "auth" in p))
+        ) and not match_tokens(["archify", "diagram", "mermaid", "one-page explainer", "explainer page", "story diagram", "pr walkthrough"]):
             owner = "maxilun-sentinel"
             rationale = "Authentication, authorization, or trust-boundary hardening."
             pre_flight = "Review trust boundaries, secrets storage, and session lifecycles."
+            if auth_ui:
+                companions.append("maxilun-craft")
+                pre_flight += " Review the sign-in surface with maxilun-craft/references/hero-and-feedback.md."
             if any(k in p for k in ["tabel", "skema", "db", "user table"]):
                 companions.append("maxilun-data")
 
@@ -142,6 +163,15 @@ class MaxilunRouter:
             rationale = "Vendored 100x workflow: brief to verified, reviewed prototype."
             pre_flight = "Read vendor/100x/skills/<mode>/SKILL.md and check Node >= 22 with the 100x CLI."
             companions.append("maxilun-verify")
+
+        elif match_tokens(["archify", "interactive diagram", "diagram interaktif", "one-page explainer", "explainer page", "story diagram", "pr walkthrough", "architecture diagnosis"]):
+            owner = "maxilun-diagrams"
+            rationale = "Interactive HTML diagramming, repository code analysis, one-page explainers, story walkthroughs, or PR architecture diffs via vendored Archify engine."
+            pre_flight = "Open references/interactive-diagram-engine.md, verify Node >= 18 with node vendor/archify/bin/archify.mjs doctor, and run draft/finalize or code-analysis."
+            if any(k in p for k in ["diagnosis", "code analysis", "coupling", "cycle", "drift"]):
+                companions.append("maxilun-architect")
+            if any(k in p for k in ["fix", "refactor", "perbaiki"]):
+                companions.append("maxilun-verify")
 
         elif match_tokens(["figcraft", "live canvas", "desain kanvas desktop", "kanvas live", "figcraft mcp", "figcraft swarm"]):
             owner = "maxilun-figcraft"
@@ -196,58 +226,73 @@ class MaxilunRouter:
             if any(k in p for k in ["utm", "launch", "funnel", "pricing"]):
                 companions.append("maxilun-growth")
 
-        elif any(k in p for k in ["landing page", "desain ui", "redesign", "redesain", "rombak", "revamp", "overhaul", "ganti ui", "komponen ui", "sistem desain", "ui/ux", "tampilan", "dashboard", "halaman web", "website", "company profile", "portofolio", "portfolio", "hero section", "logo svg", "brand identity", "ganti tema", "ubah tema", "tema baru"]):
+        elif auth_ui or hero or ui_review or micro or any(k in p for k in ["landing page", "desain ui", "redesign", "redesain", "rombak", "revamp", "overhaul", "ganti ui", "komponen ui", "sistem desain", "tampilan", "dashboard", "halaman web", "website", "company profile", "portofolio", "portfolio", "logo svg", "brand identity", "ganti tema", "ubah tema", "tema baru"]):
             owner = "maxilun-craft"
             rationale = "Domain-authentic visual design, OKLCH tokens, 6 UI states, or brand assets."
             pre_flight = "Select Archetype from references/design-archetypes.md, select matching design systems from references/design-md/, and verify tokens."
-            is_website_intent = any(k in p for k in [
-                "landing page", "website", "halaman web", "company profile",
-                "portofolio", "portfolio", "hero section", "hero "
-            ])
-            is_ui_intent = is_website_intent or any(k in p for k in [
+            redesign = match_tokens(["redesign", "redesain", "rombak", "revamp", "overhaul", "desain ulang"])
+            local_feedback = micro and not (redesign or hero or ui_review)
+            operational = auth_ui or match_tokens(["operasional", "operational", "back office", "back-office",
+                                        "data entry", "formulir", "admin", "antrean", "utility"])
+            is_website_intent = not auth_ui and (match_tokens(["landing page", "company profile",
+                "portofolio", "portfolio"]) or (not operational and match_tokens(["website", "halaman web"])))
+            is_ui_intent = auth_ui or hero or ui_review or is_website_intent or any(k in p for k in [
                 "redesign", "redesain", "rombak", "revamp", "overhaul",
                 "ganti ui", "tampilan baru", "ganti tema", "ubah tema",
                 "tema baru", "desain ulang", "buat ui", "bikin ui",
                 "buat halaman", "bikin halaman", "dashboard baru"
             ])
-            wants_motion = any(k in p for k in [
-                "3d", "three.js", "r3f", "webgl", "motion", "animasi",
-                "scrolltrigger", "gsap", "framer motion", "micro interaction",
-                "micro-interaction", "mikro interaksi", "lebih hidup",
-                "scroll", "interactive", "interaktif"
-            ])
-            wants_scroll = any(k in p for k in ["scroll", "animasi scroll", "scrolltrigger", "scroll reveal"])
-            if is_ui_intent or any(k in p for k in ["next.js", "nextjs", "react", "app router", "rsc", "server action", "html", "css", "web"]):
+            no_motion = re.search(
+                r"\b(?:tanpa|tidak perlu|jangan(?: pakai| gunakan)?|no|without|disable) "
+                r"(?:animasi|animations?|motion|micro[ -]?interactions?)(?:nya)?\b", p)
+            wants_scroll = bool(re.search(
+                r"scrolltrigger|(?:animasi|motion|animated|parallax) scroll|scroll[ -](?:reveal|animat|motion|parallax|driven)", p))
+            wants_motion = not no_motion and (micro or wants_scroll or match_tokens([
+                "3d", "three.js", "r3f", "webgl", "motion", "animasi", "animation",
+                "gsap", "lebih hidup", "interactive", "interaktif"
+            ]))
+            if "showcase" in p:
+                register = "showcase"
+            elif operational:
+                register = "utility"
+            elif is_website_intent or redesign or (is_ui_intent and not (local_feedback or ui_review)):
+                register = "showcase"
+            else:
+                register = None
+            if is_ui_intent or wants_motion or match_tokens(["next.js", "nextjs", "react", "app router", "rsc", "server action", "html", "css", "web"]):
                 companions.append("maxilun-frontend")
             if android_request:
                 companions.append("maxilun-mobile")
                 if mascot_requested:
                     companions.append("maxilun-mascot-ui")
+            if local_feedback:
+                pre_flight = "Keep the existing layout, tokens and register."
             if wants_motion:
                 companions.append("maxilun-motion")
-            if is_website_intent:
+                pre_flight += " Test interruption, keyboard, touch and reduced motion with maxilun-motion/references/interaction-proof.md."
+            if is_ui_intent or wants_motion:
                 companions.append("maxilun-verify")
-                pre_flight += " Open references/creative-website-craft.md and references/hero-section-archetypes.md; generate a cohesive visual asset batch (parallel host image-generator calls or scripts/generate_assets.py) instead of bare placeholders, and enforce Redesign != Reskin (SYS-004)."
-            elif is_ui_intent:
-                companions.append("maxilun-verify")
-                pre_flight += (
-                    " Enforce Redesign != Reskin (SYS-004): open references/creative-dashboard-archetypes.md, "
-                    "match shell to the real job (Master-Detail Split Workbench with crisp 10-16px radii, 1px hairlines, "
-                    "whisper-light neutral shadows alpha<=0.08, and 0-1 purposeful chart for operational apps; >=2 distinct "
-                    "SVG visualizations only on analytics/executive hubs), ban paper-archive wireframes, puffy Dribbble "
-                    "bubble clones, pastel icon boxes (CMP-021), colored glow shadows, greeting headlines, editorial serifs "
-                    "on admin UI, and robotic 'Contoh Siswa A' placeholders, and change >=2 structural layout primitives "
-                    "per page (report BEFORE -> AFTER topology)."
-                )
-            if wants_motion:
-                gate_flags = "--register showcase --require-motion --require-scroll" if wants_scroll else "--register showcase --require-motion"
-                pre_flight += f" Gate with slopscan.py {gate_flags}"
-                if wants_scroll:
-                    pre_flight += " and load maxilun-motion/references/scroll-spines-and-transitions.md."
-                else:
-                    pre_flight += "."
-            elif is_ui_intent:
-                pre_flight += " Gate with slopscan.py --register showcase."
+            if auth_ui:
+                companions.append("maxilun-sentinel")
+                pre_flight += " Preserve the authentication contract and verify visible control states."
+            if hero or auth_ui or ui_review or is_website_intent:
+                pre_flight += " Inspect the actual first viewport and replay interactions per maxilun-craft/references/hero-and-feedback.md."
+            if is_website_intent and not local_feedback:
+                pre_flight += " Open references/creative-website-craft.md and references/hero-section-archetypes.md. For missing original art, use a consistent asset brief with scripts/generate_assets.py."
+            elif is_ui_intent and not (local_feedback or auth_ui or hero) and (redesign or not ui_review):
+                pre_flight += " Compare workflow layouts in references/creative-dashboard-archetypes.md against real content and recovery paths."
+            if redesign:
+                pre_flight += " Enforce Redesign != Reskin (SYS-004). Compare BEFORE -> AFTER topology and change >=2 structural layout primitives per redesigned page."
+            if no_motion:
+                pre_flight += " Keep feedback static and immediately visible."
+            if is_ui_intent or wants_motion:
+                flags = f" --register {register}" if register else ""
+                if wants_motion and (not local_feedback or wants_scroll):
+                    flags += " --require-motion"
+                if wants_motion and wants_scroll:
+                    pre_flight += " Load maxilun-motion/references/scroll-spines-and-transitions.md."
+                    flags += " --require-scroll"
+                pre_flight += f" Gate with slopscan.py{flags}."
 
         elif any(k in p for k in ["app router", "rsc", "server component", "server action", "next.js", "nextjs", "hydration", "flight"]):
             if any(k in p for k in ["halaman", "landing", "tampilan", "ui", "dashboard", "web", "desain"]):
@@ -310,6 +355,13 @@ class MaxilunRouter:
             rationale = "Physical schema modeling, expand-contract migrations, indexing, or RLS isolation."
             pre_flight = "Check existing ORM models, migration lockfiles, and EXPLAIN query plan."
 
+        elif any(k in p for k in ["diagram", "sequence diagram", "er diagram", "erd diagram", "class diagram", "timeline diagram", "waterfall diagram", "dataflow diagram", "data flow diagram", "mermaid"]):
+            owner = "maxilun-diagrams"
+            rationale = "Structural architecture, workflow, sequence, ERD, lifecycle, or interactive HTML diagram authoring."
+            pre_flight = "Extract confirmed entities and relationships from codebase or schema; use Mermaid for Markdown docs or vendor/archify/bin/archify.mjs (references/interactive-diagram-engine.md) for interactive HTML."
+            if any(k in p for k in ["oauth", "auth", "jwt", "csrf", "keamanan", "security"]):
+                companions.append("maxilun-sentinel")
+
         elif any(k in p for k in ["root cause", "kenapa lambat", "memory leak", "audit kode", "diagnosis", "profiling"]):
             owner = "maxilun-insight"
             rationale = "Diagnostic symptom tracing and blast-radius investigation before writing fixes."
@@ -319,11 +371,6 @@ class MaxilunRouter:
             owner = "maxilun-architect"
             rationale = "Module boundary definition, cross-service contracts, or architecture decision records."
             pre_flight = "Evaluate bounded contexts, deep module seams, and failure mode invariants."
-
-        elif any(k in p for k in ["diagram", "sequence diagram", "er diagram", "mermaid"]):
-            owner = "maxilun-diagrams"
-            rationale = "Structural architecture, sequence, or entity-relationship diagram authoring."
-            pre_flight = "Extract confirmed entities and relationships from codebase or schema."
 
         elif any(k in p for k in ["video", "remotion", "mp4", "webm", "render video"]):
             owner = "maxilun-cinecode"
@@ -349,7 +396,7 @@ class MaxilunRouter:
             rationale = "Technical SEO crawlability, canonical link hygiene, or JSON-LD structured data."
             pre_flight = "Inspect robot.txt, sitemap indices, and head metadata serialization."
 
-        elif any(k in p for k in ["init docs", "scaffold docs", "buat prd awal", "bootstrap context"]):
+        elif any(k in p for k in ["init docs", "scaffold project", "scaffold docs", "buat prd awal", "bootstrap context"]):
             owner = "maxilun-scaffold"
             rationale = "Bootstrapping initial project context documents in docs/ from codebase evidence."
             pre_flight = "Inspect package.json, schema files, and existing folder structure."
@@ -359,7 +406,7 @@ class MaxilunRouter:
             rationale = "In-depth engineering RFC, OpenAPI 3.1 contract, production runbook, or llms.txt."
             pre_flight = "Read OpenAPI templates and align API payload schemas with data models."
 
-        elif any(k in p for k in ["jalankan tes", "typecheck", "cek build", "uji regresi", "lint kode"]):
+        elif any(k in p for k in ["audit ui accessibility", "accessibility audit", "audit aksesibilitas", "jalankan tes", "typecheck", "cek build", "uji regresi", "lint kode"]):
             owner = "maxilun-verify"
             rationale = "Quality assurance, typechecking, build gates, and factual verification reporting."
             pre_flight = "Check package.json scripts / Makefile to find repository native test runner."
@@ -375,16 +422,24 @@ class MaxilunRouter:
             pre_flight = "Query maxilun-out/graph.json cache or run python cli.py scan."
 
         # Council Mode Detection
-        is_council = any(k in p for k in ["council", "roundtable", "diskusi", "rembug", "openbot", "ngobrol", "musyawarah", "dewan agent"])
+        fullstack = bool(re.search(r"\bfull[ -]?stack\b", p)) or ("frontend" in p and "backend" in p)
+        if fullstack:
+            for skill in ("maxilun-frontend", "maxilun-engineer"):
+                if skill != owner and skill not in companions:
+                    companions.append(skill)
+        explicit = bool(re.search(r"\brapat\b", p)) or match_tokens(["council", "roundtable", "diskusi", "rembug", "openbot", "ngobrol", "musyawarah", "dewan agent"])
+        redesign = match_tokens(["redesign", "redesain", "desain ulang", "rombak tampilan"])
+        is_council = explicit or is_type_1 or fullstack or redesign
         mode = "council" if is_council else "full"
         if is_council:
-            if owner == "maxilun-engineer" or any(k in p for k in ["ui", "aplikasi", "rombak", "desain", "tampilan", "efek", "gelap", "dark", "3d", "motion", "party", "layout"]):
-                owner = "maxilun-craft"
+            if not is_type_1:
+                reversibility = "Type 2 (Reversible / Low-Cost — await ACC before edits)"
+            if explicit and owner == "maxilun-craft":
                 for c in ["maxilun-frontend", "maxilun-motion", "maxilun-architect", "maxilun-verify"]:
                     if c not in companions:
                         companions.append(c)
                 rationale = "Multi-agent council deliberation for collaborative UI/UX, 3D motion, and architectural synthesis."
-                pre_flight = "Initiate multi-agent roundtable discussion with domain specialists and halt for user ACC before modifying code."
+            pre_flight = "Convene relevant specialists and await user ACC before edits. " + pre_flight
 
         # 3. Wave Coordination Decomposition (Maxilun Section 4)
         is_ui_intent = any(k in p for k in [
@@ -405,7 +460,7 @@ class MaxilunRouter:
                 w1_specs = [owner]
 
             w2_candidates = ("maxilun-engineer", "maxilun-frontend", "maxilun-craft", "maxilun-figcraft", "maxilun-n8n", "maxilun-motion", "maxilun-cinecode", "maxilun-content", "maxilun-desktop", "maxilun-mobile", "maxilun-iot", "maxilun-ai", "maxilun-game", "maxilun-data", "maxilun-sentinel", "maxilun-diagrams", "maxilun-network", "maxilun-deploy")
-            w2_specs = []
+            w2_specs = ["maxilun-frontend", "maxilun-engineer"] if fullstack else []
             for s in [owner] + companions:
                 if s in w2_candidates and s not in w2_specs:
                     w2_specs.append(s)
@@ -418,10 +473,12 @@ class MaxilunRouter:
             if "maxilun-hunt" in [owner] + companions:
                 w3_specs.append("maxilun-hunt")
 
+            if is_council:
+                w1_specs = list(dict.fromkeys([owner, "maxilun-architect", *w1_specs, *companions]))
             w1_name = "Wave 1: Multi-Agent Council & Consensus Blueprint" if is_council else "Wave 1: Contracts & Design"
             w1_goal = "Deliberate in character, debate tradeoffs, formulate blueprint & await user ACC before coding" if is_council else "Define schemas, API boundaries, or visual tokens"
             waves = [
-                {"wave": 1, "name": w1_name, "specialists": w1_specs[:4] if is_council else w1_specs[:3], "goal": w1_goal},
+                {"wave": 1, "name": w1_name, "specialists": w1_specs[:3], "goal": w1_goal},
                 {"wave": 2, "name": "Wave 2: Implementation", "specialists": w2_specs[:3], "goal": "Consume contracts to write convergent production code"},
                 {"wave": 3, "name": "Wave 3: Verification & Proof", "specialists": w3_specs[:3], "goal": "Execute test suite, typecheck, slopscan, and runtime proof"}
             ]
@@ -433,8 +490,8 @@ class MaxilunRouter:
 
         # 4. Standard Handoff Record (Maxilun Section 5)
         handoff_record = f"""Owner: {owner}
-Artifacts: {owner} contract deliverables for "{prompt[:40]}"
-Verification: Invariant verification [CONFIRMED]
+Planned artifacts: {owner} contract deliverables
+Verification: NOT_RUN
 Next: {', '.join(companions) if companions else 'maxilun-verify'}
 Residual risks: Disclose operational or runtime boundary limits explicitly"""
 

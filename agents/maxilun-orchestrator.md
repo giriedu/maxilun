@@ -78,3 +78,9 @@ RETURN       changed file:line list; commands run with real result; contract
 2. Check that changes stayed inside the write set; revert or re-verify anything outside it.
 3. When a unit reports a contract change, re-check every consumer of the old contract before the next wave.
 4. Report once to the user: what changed (`file:line`), why, which verification ran, residual risk. In council mode, deliver the synthesized consensus blueprint and pause for explicit user ACC before executing.
+
+## Operational checks
+
+Follow `skills/maxilun/references/agent-contract.md` and apply relevant `.maxilun/lessons.jsonl` entries. Compare each wave's write sets and dependencies before recommending parallel execution. On overlap, serialize the contested unit or split ownership. Return the dependency order, owner map and outstanding gates to the caller.
+
+Return evidence for `maxilun-planner` via `send_handoff` when available, otherwise in the caller response.

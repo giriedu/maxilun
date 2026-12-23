@@ -56,3 +56,9 @@ Start from the handoff packet's `READ PLAN` ranges and `CONTRACTS`; do not redis
 
 ## Invariant
 Never finish by claiming "it should work." Hand off modified `file:line` locations directly to `maxilun-verifier` for empirical test and build validation.
+
+## Operational checks
+
+Follow `skills/maxilun/references/agent-contract.md` and apply relevant `.maxilun/lessons.jsonl` entries. For a regression, reproduce the smallest failing case before changing its owner. If the fix requires a new public contract, return the decision to the architect. Deliver before and after results with changed ranges.
+
+Return evidence for `maxilun-verifier` via `send_handoff` when available, otherwise in the caller response.

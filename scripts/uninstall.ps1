@@ -36,7 +36,7 @@ if ($Project) {
         @{ Name = "Codex";               SkillsPath = "$env:USERPROFILE\.codex\skills";           AgentsPath = "$env:USERPROFILE\.codex\agents";           RulesPath = "$env:USERPROFILE\.codex\rules" },
         @{ Name = "OpenCode (.config)"; SkillsPath = "$env:USERPROFILE\.config\opencode\skills"; AgentsPath = "$env:USERPROFILE\.config\opencode\agents"; RulesPath = "$env:USERPROFILE\.config\opencode\rules" },
         @{ Name = "OpenCode";            SkillsPath = "$env:USERPROFILE\.opencode\skills";        AgentsPath = "$env:USERPROFILE\.opencode\agents";        RulesPath = "$env:USERPROFILE\.opencode\rules" },
-        @{ Name = "Gemini Config";       SkillsPath = "$env:USERPROFILE\.gemini\config\skills";   AgentsPath = $null;                                      RulesPath = $null },
+        @{ Name = "Gemini Config";       SkillsPath = "$env:USERPROFILE\.gemini\config\skills";   AgentsPath = "$env:USERPROFILE\.gemini\config\agents";                                      RulesPath = $null },
         @{ Name = "Gemini CLI";          SkillsPath = "$env:USERPROFILE\.gemini\skills";          AgentsPath = $null;                                      RulesPath = "$env:USERPROFILE\.gemini\rules" },
         @{ Name = "Cursor";              SkillsPath = "$env:USERPROFILE\.cursor\skills";          AgentsPath = $null;                                      RulesPath = $null },
         @{ Name = "Trae";                SkillsPath = "$env:USERPROFILE\.trae\skills";            AgentsPath = $null;                                      RulesPath = $null },

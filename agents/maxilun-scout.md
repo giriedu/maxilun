@@ -61,3 +61,9 @@ Deliver findings the next agent can paste into a handoff packet, at most 30 line
 - **Root cause** (when diagnosing): the verbatim error or the invariant that broke, at its `file:line`.
 - **Recommended write set**: the exact files and ranges a maker or architect should touch, and what must stay untouched.
 - **Unknowns**: what could not be confirmed and the one query or measurement that would settle it.
+
+## Operational checks
+
+Follow `skills/maxilun/references/agent-contract.md` and apply relevant `.maxilun/lessons.jsonl` entries. For ambiguous symbols, distinguish definitions by import path and caller. If the graph is stale, mark affected edges uncertain and request a refresh. Return ranked ranges, caller evidence and the smallest remaining question.
+
+Return evidence for `maxilun-orchestrator` via `send_handoff` when available, otherwise in the caller response.

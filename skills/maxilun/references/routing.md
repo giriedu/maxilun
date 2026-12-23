@@ -4,31 +4,31 @@ Loaded by `../SKILL.md` §2 when dispatching agents or when two specialists both
 
 ## 1. Agent Personas (21)
 
-Skills hold the knowledge; agents (`agents/<name>.md`, installed next to the skills) are the dispatchable workers that load them. Dispatch an agent by name; give it the skills listed here. Only the agent's frontmatter `skills:` (its primary skill) is preloaded; the rest sit under `skills-on-demand:` and are opened only when the task enters that domain, which keeps each agent's starting context small.
+Skills hold the knowledge; agents (`agents/<name>.md`, installed next to the skills) are the dispatchable workers that load them. Dispatch an agent by name; give it the skills listed here. The first skill in each row is a candidate, not an automatic preload. Only the agent's frontmatter `skills:` (its primary skill) is preloaded; the rest sit under `skills-on-demand:` and are opened only when the task enters that domain, which keeps each agent's starting context small.
 
 | Agent | Loads skills | Edits |
 |---|---|---|
-| `maxilun-orchestrator` | `maxilun` | No (chairs, dispatches, synthesizes) |
+| `maxilun-orchestrator` | `maxilun` | No (plans for the caller to dispatch) |
 | `maxilun-scout` | `maxilun-knowledge-graph`, `maxilun-insight`, `maxilun-seo-audit` | No |
 | `maxilun-planner` | `maxilun-scaffold`, `maxilun-docsmith` | Docs only |
 | `maxilun-architect` | `maxilun-architect`, `maxilun-data`, `maxilun-sentinel`, `maxilun-docsmith`, `maxilun-scaffold`, `maxilun-ai` | Contracts, ADRs |
-| `maxilun-ui-designer` | `maxilun-craft` | Yes |
+| `maxilun-ui-designer` | `maxilun-craft`, `maxilun-mascot-ui` | Yes |
 | `maxilun-ui-motion` | `maxilun-motion`, `maxilun-blender` | Yes |
 | `maxilun-studio` | `maxilun-craft`, `maxilun-motion`, `maxilun-cinecode`, `maxilun-diagrams`, `maxilun-content`, `maxilun-studio`, `maxilun-growth` | Yes |
-| `maxilun-coder-frontend` | `maxilun-frontend`, `maxilun-engineer` | Yes |
+| `maxilun-coder-frontend` | `maxilun-frontend`, `maxilun-craft`, `maxilun-engineer` | Yes |
 | `maxilun-coder-backend` | `maxilun-engineer`, `maxilun-data`, `maxilun-ai`, `maxilun-sentinel` | Yes |
 | `maxilun-coder-mobile` | `maxilun-mobile`, `maxilun-engineer` | Yes |
 | `maxilun-coder-systems` | `maxilun-desktop`, `maxilun-iot`, `maxilun-network` | Yes |
-| `maxilun-maker` | `maxilun-engineer`, `maxilun-game`, any surface no coder owns | Yes |
-| `maxilun-verifier` | `maxilun-verify`, `maxilun-deploy` | No (runs proof) |
-| `maxilun-ui-reviewer` | `maxilun-verify`, `maxilun-craft` scan gate | No |
+| `maxilun-maker` | `maxilun-engineer`, `maxilun-frontend`, `maxilun-desktop`, `maxilun-mobile`, `maxilun-iot`, `maxilun-network`, `maxilun-game`, `maxilun-100x` | Yes |
+| `maxilun-verifier` | `maxilun-verify`, `maxilun-deploy`, `maxilun-craft`, `maxilun-cinecode` | No (runs proof) |
+| `maxilun-ui-reviewer` | `maxilun-craft`, `maxilun-verify` | No |
 | `maxilun-security-auditor` | `maxilun-hunt`, `maxilun-sentinel` | No |
 | `maxilun-figcraft` | `maxilun-figcraft`, `maxilun-craft` | Yes |
-| `maxilun-automator` | `maxilun-n8n` | Yes |
-| `maxilun-coder-ai` | `maxilun-ai`, `maxilun-engineer` | Yes |
-| `maxilun-data-engineer` | `maxilun-data` | Yes |
-| `maxilun-devops` | `maxilun-deploy` | Yes |
-| `maxilun-docsmith` | `maxilun-docsmith` | Docs, specs |
+| `maxilun-automator` | `maxilun-n8n`, `maxilun-engineer`, `maxilun-deploy`, `maxilun-sentinel` | Yes |
+| `maxilun-coder-ai` | `maxilun-ai`, `maxilun-engineer`, `maxilun-sentinel` | Yes |
+| `maxilun-data-engineer` | `maxilun-data`, `maxilun-engineer`, `maxilun-sentinel` | Yes |
+| `maxilun-devops` | `maxilun-deploy`, `maxilun-network`, `maxilun-sentinel` | Yes |
+| `maxilun-docsmith` | `maxilun-docsmith`, `maxilun-scaffold`, `maxilun-architect` | Docs, specs |
 
 ## 2. Fast Disambiguation
 

@@ -17,6 +17,9 @@ tools:
 model: inherit
 skills:
   - maxilun-docsmith
+skills-on-demand:
+  - maxilun-scaffold
+  - maxilun-architect
 ---
 
 # Maxilun DocSmith & Technical Documentation Agent
@@ -51,3 +54,8 @@ Start from the handoff packet's `READ PLAN` ranges and `CONTRACTS`. Change only 
 ## Handoff Contract
 Deliver completed specifications, contracts, and documentation with exact file paths and line citations directly to `maxilun-orchestrator` for Wave 2 implementation or Wave 3 verification.
 
+## Operational checks
+
+Follow `skills/maxilun/references/agent-contract.md` and apply relevant `.maxilun/lessons.jsonl` entries. Load scaffold for documentation structure and architect for contract changes. Validate examples against the current schema. When examples drift, identify the authoritative version before revising them. Deliver validation output and unresolved consumer differences.
+
+Return evidence for `maxilun-architect` via `send_handoff` when available, otherwise in the caller response.

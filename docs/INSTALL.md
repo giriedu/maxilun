@@ -95,7 +95,7 @@ Mode global (default). Target bertanda "selalu" dipasang; lainnya hanya jika dir
 | **OMP** | `~/.omp` ada | — (dibaca dari `~/.agents/skills/`) | `~/.omp/agent/agents/` (format OMP) |
 | **Codex** | `$CODEX_HOME` atau `~/.codex` ada | `~/.codex/skills/` | `~/.codex/agents/` |
 | **OpenCode** | `$XDG_CONFIG_HOME/opencode` atau `~/.opencode` ada | `~/.config/opencode/skills/` atau `~/.opencode/skills/` | `agents/` pada direktori yang sama |
-| **Gemini Config** | `~/.gemini/config/skills` ada | `~/.gemini/config/skills/` | — |
+| **Gemini Config** | `~/.gemini/config/skills` ada | `~/.gemini/config/skills/` | `~/.gemini/config/agents/` (Antigravity) |
 | **Gemini CLI** | `~/.gemini` ada | `~/.gemini/skills/` | — |
 | **Cursor** | `~/.cursor` ada | `~/.cursor/skills/` | — |
 | **Trae** | `~/.trae` ada | `~/.trae/skills/` | — |

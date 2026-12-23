@@ -129,7 +129,7 @@ if ($Project) {
         $Targets += @{ Name = "OpenCode"; Path = "$U\.opencode\skills"; AgentsPath = "$U\.opencode\agents"; LegacyRules = "$U\.opencode\rules" }
     }
     if (Test-Path "$U\.gemini\config\skills") {
-        $Targets += @{ Name = "Gemini CLI / Antigravity Config"; Path = "$U\.gemini\config\skills"; AgentsPath = $null; LegacyRules = $null }
+        $Targets += @{ Name = "Gemini CLI / Antigravity Config"; Path = "$U\.gemini\config\skills"; AgentsPath = "$U\.gemini\config\agents"; LegacyRules = $null }
     }
     if (Test-Path "$U\.gemini")    { $Targets += @{ Name = "Gemini CLI"; Path = "$U\.gemini\skills";    AgentsPath = $null; LegacyRules = "$U\.gemini\rules" } }
     if (Test-Path "$U\.cursor")    { $Targets += @{ Name = "Cursor";     Path = "$U\.cursor\skills";    AgentsPath = $null; LegacyRules = $null } }
@@ -194,6 +194,12 @@ foreach ($target in $Targets) {
     if ($target.AgentsPath) {
         $agentFormat = if ($target.Name.Contains("[CC]")) { "claude" } else { "portable" }
         Install-Agents -Name $target.Name -AgentsPath $target.AgentsPath -Format $agentFormat
+        if ($target.Name -eq "Codex") {
+            if ($PyExe) {
+                & $PyExe "$PSScriptRoot/install_codex_agents.py" $target.AgentsPath
+                if ($LASTEXITCODE -ne 0) { throw "Codex agent conversion failed" }
+            } else { Write-Warning "Native Codex agent installation requires Python 3.8+" }
+        }
     }
     # Remove v1 rule files that lived outside the skill folder (marked Maxilun only)
     if ($target.LegacyRules -and (Test-Path $target.LegacyRules)) {

@@ -63,7 +63,7 @@ def _persona_loop(args, agent_name: str = ORCHESTRATOR, verbose: bool = True) ->
 
 
 def cmd_run(args):
-    _persona_loop(args).run_task(args.task)
+    _persona_loop(args).run_task(args.task, on_chunk=print)
 
 
 def cmd_agent(args):
@@ -75,7 +75,7 @@ def cmd_agent(args):
     print(f"\nLaunching agent: [{agent_name}] (skill: {target})")
     print(f"   Task: {args.task}")
     print("=" * 65)
-    agent_loop.run_task(args.task, forced_skill=target)
+    agent_loop.run_task(args.task, forced_skill=target, on_chunk=print)
 
 
 def cmd_chat(args):
@@ -93,7 +93,7 @@ def cmd_chat(args):
             if prompt.lower() in ("exit", "quit"):
                 print("Session ended.")
                 break
-            agent.run_task(prompt, context=session)
+            agent.run_task(prompt, context=session, on_chunk=print)
         except (KeyboardInterrupt, EOFError):
             print("\nSession interrupted.")
             break

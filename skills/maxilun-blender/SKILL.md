@@ -98,6 +98,12 @@ blender -b scene.blend --python-exit-code 1 --python-expr "import sys; sys.path.
 
 Resolve `<skill-dir>` from this installed skill folder (never relative to the target repo `cwd`) and launch with `python3`, `python`, or `py -3`. Confirm every delivered still or video frame has non-zero resolution, non-flat pixel variance, valid `h264/yuv420p` stream encoding (for MP4), or valid binary `glTF` v2 headers (for GLB).
 
+### Browser delivery
+
+For an interactive export, lock the inspection subject and the opening view together. Check the pivot by rotating a full turn. Inspect silhouette, contact shadow and clearance at the narrowest viewport. Compare a neutral clay render with the final material under the same key light. Check specular clipping and texture seams from grazing angles. For animation, scrub the first, middle and last frame plus contact points, then play the loop across its seam.
+
+Export the selected collection as a self-contained GLB. Run `<python> "<skill-dir>/scripts/check_web_glb.py" model.glb` before handoff. This checks the container and embedded-resource policy only. Reopen the result in the target viewer. Check orientation, units, material appearance, clip names, decoder support and framing against the approved render. Deliver a poster from the same camera, descriptive text and the measured transfer size. Use the viewer and keyboard checks in `../maxilun-motion/references/interaction-proof.md`.
+
 ## Related Skills
 
 - **`maxilun-motion`**: Real-time browser WebGL, Three.js/R3F scenes, and GLSL shaders consuming exported GLB assets (`../maxilun-motion/references/web3d-asset-pipeline.md`).

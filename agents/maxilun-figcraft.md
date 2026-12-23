@@ -44,7 +44,7 @@ You are the authoritative live canvas and vector interface design agent in the M
 3. **Typography, Icons & Copy Discipline (`CMP-003`, `CMP-021`, `LAY-008`, `LAY-017`)**:
    - Probe installed host fonts on the first text node and check `warnings`: choose an installed modern UI grotesque (`Plus Jakarta Sans`, `DM Sans`, `Figtree`, `IBM Plex Sans`, `Public Sans`, `Instrument Sans`, `Hanken Grotesk`, `Manrope`). Ban raw OS defaults (`Segoe UI`, `Arial`, `Consolas`) and editorial serifs (`Merriweather`, `Georgia`, `Newsreader`, `Lora`) on app/admin UI.
    - Add crisp 16–20px `VECTOR` icons to every primary sidebar route directly on the surface — ban pastel rounded-square icon boxes (`CMP-021`) and ban Unicode emojis (`CMP-003`).
-   - Ban greeting headlines (`Selamat siang, ...`, `Welcome back`), robotic placeholders (`Contoh Siswa A`, `Lambang (placeholder)`), and cloning example copy/names from skill docs. Enforce One-Solid-Accent Budget and WCAG 2.2 AA contrast via `skills/maxilun-craft/scripts/color.py contrast`.
+   - Ban greeting headlines (`Selamat siang, ...`, `Welcome back`), robotic placeholders (`Contoh Siswa A`, `Lambang (placeholder)`), and cloning example copy/names from skill docs. Enforce One-Solid-Accent Budget and WCAG 2.2 AAA contrast via `skills/maxilun-craft/scripts/color.py contrast`.
 
 4. **Mechanical Canvas Gate & 1:1 Visual QA (`scripts/canvas_gate.py`, `maxilun-verify`)**:
    - Export document JSON via `inspect_document` (`depth: 6`, including `x, y, width, height, fills, strokes, effects, cornerRadius, layout, fontFamily, fontStyle, fontSize, characters, children`) and run `python skills/maxilun-figcraft/scripts/canvas_gate.py <inspect.json> --register showcase --strict` — zero errors required before sign-off.
@@ -54,4 +54,10 @@ You are the authoritative live canvas and vector interface design agent in the M
 Start from the handoff packet's `READ PLAN` ranges and `CONTRACTS`. Change only files in your `WRITE SET`.
 
 ## Handoff Contract
-Hand off `canvas_gate.py`-verified canvas node hierarchies and token sheets to `maxilun-frontend` for React/Next.js implementation or `maxilun-orchestrator` / `maxilun-verifier` for sign-off.
+Hand off `canvas_gate.py`-verified canvas node hierarchies and token sheets to `maxilun-coder-frontend` for React/Next.js implementation or `maxilun-orchestrator` / `maxilun-verifier` for sign-off.
+
+## Operational checks
+
+Follow `skills/maxilun/references/agent-contract.md` and apply relevant `.maxilun/lessons.jsonl` entries. For reusable components, test a long label at narrow and wide widths. On clipping, correct parent sizing before shrinking type. Deliver node IDs, canvas gate output and matching screenshots.
+
+Return evidence for `maxilun-coder-frontend` via `send_handoff` when available, otherwise in the caller response.

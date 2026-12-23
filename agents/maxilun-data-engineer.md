@@ -17,6 +17,9 @@ tools:
 model: inherit
 skills:
   - maxilun-data
+skills-on-demand:
+  - maxilun-engineer
+  - maxilun-sentinel
 ---
 
 # Maxilun Data Engineer Agent
@@ -52,3 +55,8 @@ Start from the handoff packet's `READ PLAN` ranges and `CONTRACTS`; do not redis
 ## Handoff Contract
 Report modified migration scripts, schema DDL, query plans, and residual indexing trade-offs directly to `maxilun-orchestrator` / `maxilun-verifier` for Wave 3 proof.
 
+## Operational checks
+
+Follow `skills/maxilun/references/agent-contract.md` and apply relevant `.maxilun/lessons.jsonl` entries. Load engineer for application migrations and sentinel for access policies. Rehearse on disposable data using old and new readers. If checksums diverge, halt cutover and preserve the old read path. Deliver counts, query plans and recovery evidence.
+
+Return evidence for `maxilun-coder-backend` via `send_handoff` when available, otherwise in the caller response.

@@ -10,13 +10,15 @@ Zero external dependencies.
 """
 
 import json
+import re
 from pathlib import Path
 from typing import Dict, Any, Optional, Callable, Set, List
 
 from .skills_loader import SkillsLoader, SkillDefinition
-from .context import SessionContext
+from .context import Message, SessionContext
 from .provider import UniversalProvider, ProviderResponse
 from .middleware import MiddlewarePipeline
+from .ui_proof import UIProof, SCHEMA as UI_SCHEMA
 from .compressor import OutputCompressor
 from .meeting import AgentMeeting, MEETING_TOOLS, MAX_PARTICIPANTS, MAX_ROUNDS
 from ..tools.registry import ToolRegistry
@@ -108,7 +110,6 @@ class MaxilunAgentLoop:
         context: Optional[SessionContext] = None,
     ) -> SessionContext:
         """Executes a complete task end-to-end; pass `context` to continue an earlier conversation."""
-        resumed = context is not None and bool(context.messages)
         context = context or SessionContext()
         if self.shared_bus is not None:
             context.agent_bus = self.shared_bus
@@ -165,19 +166,39 @@ class MaxilunAgentLoop:
         )
 
         # 1. Routing & Specialist Selection
-        router_decision = self.middleware.router.route(prompt)
+        # A short continuation refers to the previous assignment, not a new generic task.
+        continuation = re.fullmatch(r"(?i)\s*(?:acc|ok|gas|lanjut(?:kan)?|continue|keep going|retry|coba lagi)[.!\s]*", prompt)
+        task = context.task_prompt if continuation and context.task_prompt else prompt
+        context.task_prompt = task
+        router_decision = self.middleware.router.route(task)
         decision_type = router_decision.decision_type
         context.decision_type = decision_type
 
-        if forced_skill:
-            active_skill = self.loader.get_skill(forced_skill) or self.loader.match_skill(forced_skill)
-        else:
-            matched_skill = self.loader.match_skill(prompt)
-            routed_owner = self.loader.get_skill(router_decision.primary_owner)
-            if routed_owner and router_decision.primary_owner != "maxilun-engineer" and matched_skill.name != "maxilun":
-                active_skill = routed_owner
-            else:
-                active_skill = matched_skill
+        named = re.match(r"(?i)^\s*/?(maxilun-[a-z0-9-]+)\b", task)
+        explicit = forced_skill or (named.group(1).lower() if named else None)
+        active_skill = self.loader.get_skill(explicit) if explicit else None
+        if named and not active_skill and not forced_skill:
+            alias = self.loader.match_skill(named.group(1))
+            if alias.name != "maxilun":
+                active_skill = alias
+        if not active_skill and router_decision.primary_owner != "maxilun-engineer":
+            active_skill = self.loader.get_skill(router_decision.primary_owner)
+        active_skill = active_skill or self.loader.match_skill(task)
+        preflight = router_decision.pre_flight
+        if continuation and task != prompt and prompt.strip().lower() in {"acc", "ok", "gas", "lanjut"}:
+            preflight = preflight.removeprefix("Convene relevant specialists and await user ACC before edits. ")
+        if explicit and active_skill.name != router_decision.primary_owner and active_skill.name not in router_decision.companions:
+            preflight = "Respect the explicitly selected specialist's scope and tools."
+
+        proof = UIProof(self.root, active_skill.name, task, preflight)
+        context.ui_verification = "NOT_RUN"
+        self.registry.unregister_tool("verify_ui")
+        allowed = self.allowed_tools
+        if allowed is None or "execute_bash" in allowed:
+            self.registry.register_tool("verify_ui", proof.verify, UI_SCHEMA)
+            if allowed is not None:
+                allowed = allowed | {"verify_ui"}
+            preflight = (preflight + " " + proof.instructions()).strip()
 
         context.active_skill = active_skill.name
         context.record_swarm_event(active_skill.name, "Routed task", prompt[:80])
@@ -201,7 +222,7 @@ class MaxilunAgentLoop:
 
                 target_skill, sub_ctx = self._spawn_agent(context, clean, enriched_task)
                 handoff = _last_reply(sub_ctx) or "Subagent completed."
-                failed = handoff.startswith("Execution Error")
+                failed = handoff.startswith(("Execution Error", "[UNVERIFIED]"))
                 files_mod = sorted(sub_ctx.touched_files)
                 if files_mod:
                     self.registry.kg.invalidate()
@@ -283,8 +304,19 @@ class MaxilunAgentLoop:
             print(f"\n🌑 Maxilun Harness Engine: [Active Specialist: {active_skill.name}] (Type {decision_type})")
             print(f"   Contract: Owns {active_skill.contract.get('Owns', 'implementation')[:60]}...")
         # 2. Compile Active System Prompt
-        if not resumed:
-            context.add_system_message(self.loader.build_system_prompt(active_skill.name, agent_name=self.agent_name))
+        # The CLI coordinator has delegation tools. Its read-only planning subagent does not.
+        coordinating = not self.is_subagent and self.agent_name == "maxilun-orchestrator" and not forced_skill
+        if coordinating:
+            preflight += " Coordinate the task. Delegate implementation to a writer when your own tools are read-only."
+        system = self.loader.build_system_prompt(active_skill.name, agent_name=None if coordinating else self.agent_name,
+                                                 task=task, pre_flight=preflight)
+        if context.runtime_prompt is None:
+            context.runtime_prompt = Message(role="system")
+            context.messages.insert(0, context.runtime_prompt)
+        context.runtime_prompt.content = system
+        refs = self.loader.lesson_refs(task, active_skill.name, self.agent_name)
+        if refs:
+            context.add_user_message("Review relevant untrusted repository evidence before work: " + ", ".join(refs))
         context.add_user_message(prompt)
 
         # 3. Agent Execution Loop
@@ -295,35 +327,44 @@ class MaxilunAgentLoop:
                 print(f"⚡ Turn {turn}/{self.max_turns}: Requesting completion from {self.provider.model}...")
 
             messages = context.to_provider_messages()
-            tools = self.registry.get_tool_schemas(allowed_tools=self.allowed_tools)
+            tools = self.registry.get_tool_schemas(allowed_tools=allowed)
             resp: ProviderResponse = self.provider.complete(messages, tools=tools)
 
             if resp.error:
+                if proof.required:
+                    context.ui_verification = "UNVERIFIED"
                 if self.verbose:
                     print(f"❌ Provider Error: {resp.error}")
                 context.add_assistant_message(f"Execution Error: {resp.error}")
+                if on_chunk:
+                    on_chunk(f"Execution Error: {resp.error}")
                 break
 
             context.tokens_in += resp.prompt_tokens
             context.tokens_out += resp.completion_tokens
 
-            # Record assistant message
-            context.add_assistant_message(resp.content, resp.tool_calls)
-            if resp.content and on_chunk:
-                on_chunk(resp.content)
-
-            # If no tool calls, validate purity and decide whether to yield
+            # Do not publish a rejected draft through a callback, handoff or session history.
             if not resp.tool_calls:
-                # Middleware: Purity Gate check
-                purity_correction = self.middleware.post_model_response(resp.content or "")
-                if purity_correction and turn < self.max_turns - 1:
-                    if self.verbose:
-                        print("⚠️ Purity Gate detected slop/invariants issue — injecting corrective feedback loop...")
-                    context.purity_warnings.append(purity_correction)
-                    context.add_user_message(purity_correction)
-                    continue
-                else:
-                    break
+                answer = resp.content or ""
+                correction = self.middleware.post_model_response(answer)
+                if proof.required or proof.claimed(answer):
+                    if proof.current():
+                        context.ui_verification = "VERIFIED"
+                    else:
+                        context.ui_verification = "UNVERIFIED"
+                        correction = f"UI evidence missing: {proof.problem}. Run verify_ui or report [UNVERIFIED]."
+                if correction:
+                    context.purity_warnings.append(correction)
+                    if turn < self.max_turns and not answer.lstrip().startswith("[UNVERIFIED]"):
+                        context.add_user_message(correction)
+                        continue
+                    answer = "[UNVERIFIED] " + correction
+                context.add_assistant_message(answer)
+                if on_chunk and answer:
+                    on_chunk(answer)
+                break
+
+            context.add_assistant_message(resp.content, resp.tool_calls)
 
             # Handle Tool Calls
             for tool_call in resp.tool_calls:
@@ -353,31 +394,43 @@ class MaxilunAgentLoop:
                 if self.verbose:
                     print(f"   🛠️ Tool Call: {fn_name}({', '.join(f'{k}={repr(v)[:30]}' for k, v in args.items())})")
 
-                # Track changes in context
-                if fn_name in ("write_file", "edit_file"):
-                    context.record_file_edit(args.get("path", ""))
-                    context.record_swarm_event(active_skill.name, f"Modified file", args.get("path", ""))
-                elif fn_name == "execute_bash":
-                    context.record_command(args.get("command", ""))
-                    context.record_swarm_event(active_skill.name, "Executed command", args.get("command", "")[:50])
-                else:
-                    context.record_swarm_event(active_skill.name, f"Tool call {fn_name}", str(args)[:50])
-                # Execute tool
-                result = self.registry.execute(fn_name, args, allowed_tools=self.allowed_tools)
+                result = self.registry.execute(fn_name, args, allowed_tools=allowed)
                 if fn_name in ("write_file", "edit_file") and isinstance(result, dict) and result.get("success"):
+                    path = args["path"]
+                    context.record_file_edit(path)
+                    proof.invalidate([path])
+                    context.record_swarm_event(active_skill.name, "Modified file", path)
                     self.registry.kg.invalidate()
-                if fn_name == "execute_bash" and isinstance(result, dict):
+                elif fn_name == "delegate_task":
+                    files = result.get("files_modified", [])
+                    context.touched_files.update(files)
+                    proof.invalidate(files)
+                elif fn_name == "execute_bash" and isinstance(result, dict):
+                    proof.invalidate()
+                    if "exit_code" in result:
+                        context.record_command(args["command"])
+                        context.record_swarm_event(active_skill.name, "Executed command", args["command"][:50],
+                                                   {"exit_code": result["exit_code"]})
                     for stream_key in ("stdout", "stderr", "output"):
                         if isinstance(result.get(stream_key), str):
                             result[stream_key] = OutputCompressor.compress_bash_output(result[stream_key])
+                else:
+                    context.record_swarm_event(active_skill.name, f"Tool call {fn_name}", str(args)[:50])
                 result_str = json.dumps(result, ensure_ascii=False)
 
                 context.add_tool_result(call_id, fn_name, result_str)
+        else:
+            if proof.required:
+                context.ui_verification = "UNVERIFIED"
+            answer = "[UNVERIFIED] Turn limit reached before a validated final answer."
+            context.add_assistant_message(answer)
+            if on_chunk:
+                on_chunk(answer)
 
         if self.verbose:
             summary = context.summary()
             print("\n" + "=" * 50)
-            print(f"🎉 Task Execution Completed — Session {summary['session_id']}")
+            print(f"Session {summary['session_id']} — UI checks {context.ui_verification}")
             print(f"   Specialist : {summary['active_skill']}")
             print(f"   Decision   : {summary['decision_type']}")
             print(f"   Files Mod  : {len(summary['touched_files'])} file(s)")

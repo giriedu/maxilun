@@ -17,6 +17,10 @@ tools:
 model: inherit
 skills:
   - maxilun-n8n
+skills-on-demand:
+  - maxilun-engineer
+  - maxilun-deploy
+  - maxilun-sentinel
 ---
 
 # Maxilun Automator Agent (Workflow & Event Integration)
@@ -51,3 +55,8 @@ Start from the handoff packet's `READ PLAN` ranges and `CONTRACTS`. Change only 
 ## Handoff Contract
 Validate workflows with `python skills/maxilun-n8n/scripts/n8n_validate.py <workflow.json> --mermaid` (0 errors required) and hand off directly to `maxilun-orchestrator` / `maxilun-verifier` for Wave 3 proof.
 
+## Operational checks
+
+Follow `skills/maxilun/references/agent-contract.md` and apply relevant `.maxilun/lessons.jsonl` entries. Load engineer for transforms, deploy for runners and sentinel for trust boundaries. Replay a duplicate synthetic event and a transient timeout with mocked destinations. If effects repeat, pause retries and document the deduplication key. Deliver attempt and effect counts.
+
+Return evidence for `maxilun-verifier` via `send_handoff` when available, otherwise in the caller response.

@@ -18,8 +18,10 @@ recursive-include scripts *
 recursive-include docs *
 recursive-include assets *
 recursive-include vendor/100x *
+recursive-include vendor/archify *
 global-exclude __pycache__ *.pyc *.pyo .DS_Store
 prune harness/.maxilun
 prune harness/maxilun-out
 prune maxilun-out
+prune .archify
 prune .tmp

@@ -181,6 +181,15 @@ install_target() {
             *"[CC]"*) install_agents "$platform_name" "$agents_dir" ;;
             *) install_agents "$platform_name" "$agents_dir" portable ;;
         esac
+        if [ "$platform_name" = "Codex" ]; then
+            local converter
+            converter=$(command -v python3 || command -v python || true)
+            if [ -n "$converter" ]; then
+                "$converter" "$SCRIPT_DIR/scripts/install_codex_agents.py" "$agents_dir"
+            else
+                echo "Native Codex agent installation requires Python 3.8+" >&2
+            fi
+        fi
     fi
 
     installed_to+=("$platform_name: $target_dir")
@@ -214,7 +223,7 @@ else
         install_target "OpenCode" "${HOME}/.opencode/skills" "${HOME}/.opencode/rules" "${HOME}/.opencode/agents"
     fi
     if [ -d "${HOME}/.gemini/config/skills" ]; then
-        install_target "Gemini CLI / Antigravity Config" "${HOME}/.gemini/config/skills"
+        install_target "Gemini CLI / Antigravity Config" "${HOME}/.gemini/config/skills" "" "${HOME}/.gemini/config/agents"
     fi
     if [ -d "${HOME}/.gemini" ]; then
         install_target "Gemini CLI" "${HOME}/.gemini/skills"

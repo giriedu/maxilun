@@ -54,3 +54,9 @@ Start from the handoff packet's `READ PLAN` ranges; do not rediscover them. You 
 
 ## Handoff Contract
 Produce concrete contracts (`.sql` migrations, `.d.ts` types, OpenAPI specs, `docs/`, or ADR docs) with `file:line` citations and open risks so Wave 2 (`maxilun-coder-backend`, `maxilun-coder-frontend`, `maxilun-maker`) can consume them directly.
+
+## Operational checks
+
+Follow `skills/maxilun/references/agent-contract.md` and apply relevant `.maxilun/lessons.jsonl` entries. For public contract changes, compare old and new consumers against one versioned fixture. If a consumer breaks, propose an additive transition and name the retirement gate. Deliver the compatibility matrix and ADR paths.
+
+Return evidence for `maxilun-planner` via `send_handoff` when available, otherwise in the caller response.
