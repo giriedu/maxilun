@@ -9,7 +9,8 @@ description: >
   Triggers: "/maxilun-docsmith", "/msal-docs", "tulis README", "write a README",
   "buat PRD fitur", "tulis RFC", "write an RFC", "spesifikasi teknis", "dokumentasi API",
   "API documentation", "buat changelog", "panduan migrasi", "buat runbook", "llms.txt",
-  "laporan bisnis", "laporan KPI", "KPI report", "slide deck", "presentation", "pitch deck", "buat PPT", "bikin presentasi".
+  "laporan bisnis", "laporan KPI", "KPI report", "slide deck", "presentation", "pitch deck", "buat PPT", "bikin presentasi",
+  "roadmap", "SOP", "handover", "serah terima".
 metadata:
   version: "1.3.0"
   ecosystem: maxilun
@@ -33,6 +34,7 @@ metadata:
     - references/business-reporting.md
     - references/slide-deck-pipeline.md
     - references/pdf-production-pipeline.md
+    - references/roadmap-sop-handover.md
 ---
 
 # Maxilun Docsmith: Technical Specifications, Business Reports & API Contracts
@@ -41,7 +43,7 @@ Write evidence-based technical specifications and business reports: **Feature PR
 
 ## Skill Contract
 
-- **Owns**: Evidence-based business reports, Feature PRDs/RFCs, technical design specifications, `README.md`, API specifications (OpenAPI/AsyncAPI/TypeSpec), ADR presentation, changelogs, operational runbooks, migration guides, and `llms.txt` / `llms-full.txt` for engineers, operators, and AI agents.
+- **Owns**: Evidence-based business reports, Feature PRDs/RFCs, technical design specifications, `README.md`, API specifications (OpenAPI/AsyncAPI/TypeSpec), ADR presentation, changelogs, operational runbooks, roadmaps, SOPs, handover documents, migration guides, and `llms.txt` / `llms-full.txt` for engineers, operators, and AI agents.
 - **Does not own**: 10-file initial project folder bootstrap (`maxilun-scaffold`), user-facing marketing copy (`maxilun-content`), unverified architecture decisions (`maxilun-architect`), or undocumented claims.
 - **Inputs**: repository facts (manifests, schemas, routes, tests), verified behavior, architecture decisions, `references/index.md`, and (only when specifying user-facing UI flows) up to two relevant design references from `../maxilun-craft/references/design-md/index.md` (read `../maxilun-craft/references/design-md/README.md` for selection rules).
 - **Outputs**: authoritative, evidence-backed technical specifications, business reports, and documentation with explicit certainty labels (`[CONFIRMED]`, `[INFERRED]`, `[UNCERTAIN]`, `[UNVERIFIED]`); deterministic acceptance criteria, state machines or 6-state UI matrices as appropriate to the surface, and version boundaries.
@@ -64,7 +66,7 @@ Explicit user instructions and project rule files take precedence; no section of
 
 - **Purity**: Reject promotional marketing fluff in technical specifications and engineering reports. Source every metric, parameter name, and command from repository truth (`[CONFIRMED]`) or tag `[UNCERTAIN: reason]`.
 - **Surface Proportionality**: Do not force UI matrices onto headless services or CLI tools. Bind UI matrices and `../maxilun-craft/references/design-md/index.md` tokens only when documenting visual interfaces.
-- **Reference Catalog**: Read `references/index.md` before composing: `references/prd-rfc-specs.md`, `references/openapi-contracts.md`, `references/runbooks-adr.md`, `references/llms-txt-spec.md`, `references/business-reporting.md`, `references/slide-deck-pipeline.md` (slide decks and PPTX export, including CJK content), or `references/pdf-production-pipeline.md` (visual-verified PDF generation and extraction).
+- **Reference Catalog**: Read `references/index.md` before composing: `references/prd-rfc-specs.md`, `references/openapi-contracts.md`, `references/runbooks-adr.md`, `references/llms-txt-spec.md`, `references/business-reporting.md`, `references/slide-deck-pipeline.md` (slide decks and PPTX export, including CJK content), or `references/pdf-production-pipeline.md` (visual-verified PDF generation and extraction), or `references/roadmap-sop-handover.md` (roadmaps, operating procedures, handover). Metric formulas come from `../maxilun-data/references/kpi-metric-contracts.md`.
 
 ## 2. Disambiguation: `maxilun-docsmith` vs `maxilun-scaffold`
 
@@ -91,6 +93,7 @@ Apply `references/openapi-contracts.md`, `references/runbooks-adr.md`, and `refe
 ## 5. Documentation Verification & Readiness Criteria
 
 Before publishing any technical document:
+- Run `<python> "<skill-dir>/../maxilun-content/scripts/prose_scan.py" <file>` on READMEs, reports, proposals, and slide text; clear errors and fix or justify warnings. In specifications a `bold-label-list` warning is usually justified: reference lists are meant to be scanned.
 - Verify all file paths, CLI commands, and environment variables against the real repository.
 - Ensure no unresolved `TODO` placeholders remain without context and assigned owner.
 - Validate that mutative API contracts define authentication and schema limits.

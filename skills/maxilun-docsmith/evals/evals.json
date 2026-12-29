@@ -36,6 +36,18 @@
         "retains technical accuracy",
         "uses factual evidence"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Buat roadmap 6 bulan lengkap dengan PIC dan tanggal.",
+      "expected_output": "Writes phases with checkable evidence, uses relative periods where dates are unknown and marks missing owners instead of inventing them.",
+      "assertions": [
+        "no invented owners or dates",
+        "evidence per phase",
+        "dependencies listed",
+        "open decisions listed",
+        "small useful slice first"
+      ]
     }
   ]
 }

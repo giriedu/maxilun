@@ -312,8 +312,10 @@ Use `python scripts/spring_linear.py --stiffness 260 --damping 24 --mass 1 --jso
 | **Chromatic Impact** | Brief `text-shadow` / RGB channel split (`<= 150ms`) on the peak beat | Only for the *High-Velocity* / *Audio-Synced* styles; never left on continuously |
 
 ### 5.3 Bundled Interactive Starter Templates (`assets/`)
-- `assets/starter-opener.html`: responsive `1920x1080` stage canvas with 5 layers (`bg`, `mid`, `fg`, `text`, `overlay`), a virtual camera rig, and Brand DNA CSS variable injection.
-- `assets/starter-explainer.html`: multi-scene explainer template with camera transitions and timeline controls.
+- `assets/starter-opener.html`: one title scene on a `1920x1080` stage that scales to the window.
+- `assets/starter-explainer.html`: three scenes where the movement is the explanation (stock drops as receipts print).
+
+Both run without a library. Every frame depends on time only: `window.motion.seek(2.5)` or `?t=2.5` gives a still for capture. Reduced motion turns the scenes into a readable page. Tokens, words, and story are samples: replace all three. No particles, glow, drifting camera, or per-letter bounce is included, because none of them explains anything.
 
 ## 6. Native CSS Scroll-Driven Animations (Zero JS Runtime)
 

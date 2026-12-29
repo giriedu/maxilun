@@ -75,6 +75,30 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def isolate_local(page, url: str) -> None:
+    """Keep a harness run on its own fixture. Standalone use keeps normal network behaviour."""
+    origin = urlparse(url)
+
+    def local_request(route):
+        request = route.request
+        dest = urlparse(request.url)
+        if request.method not in ("GET", "HEAD") or (dest.scheme, dest.netloc) != (origin.scheme, origin.netloc):
+            route.abort()
+        elif dest.scheme == "file" and dest.path.startswith(origin.path.rsplit("/", 1)[0] + "/"):
+            route.continue_()
+        elif dest.scheme in ("http", "https"):
+            response = route.fetch(max_redirects=0, timeout=10000)
+            if 300 <= response.status < 400:
+                route.abort()
+            else:
+                route.fulfill(response=response)
+        else:
+            route.abort()
+
+    page.route("**/*", local_request)
+    page.route_web_socket("**/*", lambda ws: ws.close())
+
+
 def to_url(target: str) -> str:
     if "://" in target:
         return target
@@ -205,25 +229,7 @@ def with_playwright(
             local = os.environ.get("MAXILUN_LOCAL_PROBE") == "1"
             page = browser.new_page(viewport={"width": w, "height": h}, service_workers="block" if local else "allow")
             if local:
-                # The harness uses isolated, read-only fixtures. Standalone render keeps its normal network behavior.
-                def local_request(route):
-                    request = route.request
-                    dest = urlparse(request.url)
-                    origin = urlparse(url)
-                    if request.method not in ("GET", "HEAD") or (dest.scheme, dest.netloc) != (origin.scheme, origin.netloc):
-                        route.abort()
-                    elif dest.scheme == "file" and dest.path.startswith(origin.path.rsplit("/", 1)[0] + "/"):
-                        route.continue_()
-                    elif dest.scheme in ("http", "https"):
-                        response = route.fetch(max_redirects=0, timeout=10000)
-                        if 300 <= response.status < 400:
-                            route.abort()
-                        else:
-                            route.fulfill(response=response)
-                    else:
-                        route.abort()
-                page.route("**/*", local_request)
-                page.route_web_socket("**/*", lambda ws: ws.close())
+                isolate_local(page, url)
             vp_page_errors: List[str] = []
             vp_console_errors: List[str] = []
             page.on("pageerror", lambda err, store=vp_page_errors: store.append(str(err)))

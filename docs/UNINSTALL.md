@@ -1,6 +1,6 @@
 # Uninstaller Maxilun
 
-Uninstaller menghapus 28 skill dan 21 agen Maxilun dari semua target installer secara selektif. Hanya item milik Maxilun yang dihapus: folder skill yang `SKILL.md`-nya bertanda `ecosystem: maxilun`, file agen `maxilun-*.md`, file aturan v1 yang membawa penanda Maxilun, dan folder cadangan `_maxilun_backup_*` yang dibuat installer. Skill dan agen lain milik Anda tidak disentuh.
+Uninstaller menghapus 32 skill dan 21 agen Maxilun dari semua target installer secara selektif. Hanya item milik Maxilun yang dihapus: folder skill yang `SKILL.md`-nya bertanda `ecosystem: maxilun`, file agen `maxilun-*.md`, file aturan v1 yang membawa penanda Maxilun, dan folder cadangan `_maxilun_backup_*` yang dibuat installer. Skill dan agen lain milik Anda tidak disentuh.
 
 ## macOS / Linux
 

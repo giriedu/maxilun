@@ -1,6 +1,6 @@
 # Maxilun Autonomous Agents Architecture
 
-Maxilun menyediakan **21 Autonomous Agents**: **1 orchestrator** (`maxilun-orchestrator`) dan **20 agen spesialis** yang membungkus 26 skill spesialis. Orchestrator berjalan sebagai sesi utama (memimpin dan mendelegasikan lewat tool subagent milik host); bila dipanggil sebagai subagent, ia mengembalikan rencana dan paket handoff tanpa mendelegasikan. Arsitektur agen ini memecah eksekusi tugas ke dalam subagent dengan konteks terisolasi, hak akses tool terikat (*Principle of Least Privilege*), dan gating verifikasi faktual.
+Maxilun menyediakan **21 Autonomous Agents**: **1 orchestrator** (`maxilun-orchestrator`) dan **20 agen spesialis** yang membungkus 31 skill spesialis. Orchestrator berjalan sebagai sesi utama (memimpin dan mendelegasikan lewat tool subagent milik host); bila dipanggil sebagai subagent, ia mengembalikan rencana dan paket handoff tanpa mendelegasikan. Arsitektur agen ini memecah eksekusi tugas ke dalam subagent dengan konteks terisolasi, hak akses tool terikat (*Principle of Least Privilege*), dan gating verifikasi faktual.
 
 ---
 

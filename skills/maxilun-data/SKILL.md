@@ -3,9 +3,11 @@ name: maxilun-data
 description: >
   Designs schemas, zero-downtime migrations, ORM and query boundaries, indexes backed by
   EXPLAIN evidence, database selection, and multi-tenant RLS isolation across PostgreSQL,
-  SQLite/libSQL, MySQL, Redis, and ClickHouse. Use it for any data layer task. Triggers:
+  SQLite/libSQL, MySQL, Redis, and ClickHouse, plus ETL and sync pipelines and KPI metric
+  definitions. Use it for any data layer task. Triggers:
   "/maxilun-data", "skema database", "database schema", "migrasi", "migration", "indeks query",
-  "query index", "ORM", "optimasi database", "database optimization", "desain tabel", "table design".
+  "query index", "ORM", "optimasi database", "database optimization", "desain tabel", "table design",
+  "ETL", "data pipeline", "backfill", "sinkronisasi database", "definisi KPI", "rumus KPI", "KPI definition".
 metadata:
   version: "1.3.0"
   ecosystem: maxilun
@@ -26,6 +28,8 @@ metadata:
     - references/query-optimization-explain.md
     - references/multi-tenant-isolation-rls.md
     - references/convex-reactive-patterns.md
+    - references/data-pipelines.md
+    - references/kpi-metric-contracts.md
 ---
 
 # Maxilun Data: Database & Data Layer Engineering
@@ -34,7 +38,7 @@ Engineer the data layer: relational schemas that enforce integrity inside the da
 
 ## Skill Contract
 
-- **Owns**: database schemas, DDL/DML migrations, indexing plans, ORM/query-builder boundaries, transaction scoping, query optimization, and database-level tenant isolation (RLS).
+- **Owns**: database schemas, DDL/DML migrations, indexing plans, ORM/query-builder boundaries, transaction scoping, query optimization, database-level tenant isolation (RLS), ingestion and sync pipelines, and KPI metric definitions.
 - **Does not own**: service-boundary decomposition (`maxilun-architect`), application auth/encryption policy (`maxilun-sentinel`), general runtime profiling outside data access (`maxilun-insight`), or infrastructure provisioning (`maxilun-deploy`).
 - **Inputs**: domain entities and invariants, read/write access patterns, existing schema and migrations (`maxilun-knowledge-graph`), query plans, and uptime/consistency constraints.
 - **Outputs**: normalized or evidence-backed schemas, reversible/zero-downtime migration steps, measured index/query remedies, and explicit rollback plans.
@@ -137,6 +141,11 @@ CREATE POLICY tenant_isolation ON invoices FOR ALL
 ```
 
 Use idempotent reference *seeds* and deterministic *test fixtures* built entirely from synthetic data. Never copy production PII.
+
+## 6. Pipelines & Business Metrics
+
+- **ETL/ELT, CDC, streaming, or syncing two databases**: follow `references/data-pipelines.md`. Commit the checkpoint after the data, make reruns idempotent, and quarantine rejected rows with a reason.
+- **KPI dashboards and reports**: write the metric contract in `references/kpi-metric-contracts.md` (formula, grain, period, source, owner) before `maxilun-craft` designs the screen or `maxilun-docsmith` writes the report. Aggregate to the grain before joining.
 
 ## Related Skills
 

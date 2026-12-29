@@ -9,7 +9,7 @@ description: >
   "3D scene", "immersive website", "Three.js", "React Three Fiber", "R3F", "WebGL experience",
   "GSAP", "ScrollTrigger", "Framer Motion", "React Spring", "Babylon.js", "PlayCanvas", "PixiJS",
   "Spline", "Rive", "Blender web pipeline", "Substance 3D", "Web 3D", "web visual reference", "scroll storytelling",
-  "ui-motion-prompts", "micro-interactions", "text animation", "motion audit",
+  "ui-motion-prompts", "micro-interactions", "mikro interaksi", "belajar interaktif", "drag and drop lesson", "simulator", "text animation", "motion audit",
   "motion review", "transition review", "refine interface motion".
 metadata:
   version: "1.3.0"
@@ -48,6 +48,7 @@ metadata:
     - references/isometric-svg-motion.md
     - references/composable-motion-primitives.md
     - references/motion-performance-budget.md
+    - references/hands-on-interaction.md
 ---
 
 # Maxilun Motion: Interactive Motion, 3D Scenes & Frame Choreography
@@ -83,6 +84,8 @@ Explicit user instructions and project rule files take precedence; no section of
 
 **Motion workflow**: For a transition request, inspect the changed state and trigger, then select the lightest fit from `references/motion-direction-audit.md` and `references/css-transition-recipes.md`. Review for purpose, interruption, touch and keyboard access, reduced motion, and implementation cost before applying changes. Re-check the same interaction after implementation; report source or capture observations separately from measured performance. Route executable performance and regression checks to `maxilun-verify`, and framework lifecycle wiring to `maxilun-frontend`.
 
+**Hands-on screens.** When people should do something on the page (lesson, simulator, configurator, try-before-you-buy, "interactive", "micro interaction"), read `references/hands-on-interaction.md` first and build on `assets/touch-kit.js`: ask, lift, consequence while moving, settle, name it. Every micro-interaction answers one question the user has; a wrong answer explains the mistake.
+
 **Interactive and scroll choreography.** Open `references/interaction-proof.md` for an interactive control and `references/scroll-spines-and-transitions.md` for requested scroll animation. Choose cues that explain the actual change. For a full animated screen, pair feedback with a meaningful state or layout transition and run `slopscan.py --require-motion`. Add `--require-scroll` for requested scroll choreography. Verify interruption and reduced motion in a browser. A single control can use one purposeful transition. Preserve its surrounding layout.
 
 ```mermaid
@@ -110,7 +113,7 @@ Read `references/index.md` and `references/choreography-styles.md` before design
 
 ## 3. Catalog of Motion Primitives, Text Kinetics & Components
 
-Implementation detail lives in `references/motion-components.md`. The scaffolds in `assets/starter-opener.html` and `assets/starter-explainer.html` are a technical foundation only. Always replace their palette, typography, copy, and choreography to match the project brief:
+Implementation detail lives in `references/motion-components.md`. The scaffolds in `assets/starter-opener.html` and `assets/starter-explainer.html` supply timing and seeking only. Replace their tokens, words, and story from the brief, and let the thing being explained be the thing that moves:
 
 | Category | Capabilities & Primitives | Target Runtime & Accessibility Rule |
 |---|---|---|

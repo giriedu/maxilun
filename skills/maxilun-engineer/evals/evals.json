@@ -36,6 +36,18 @@
         "cites Simplicity Ladder",
         "no speculative wrappers"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Webhook pembayaran kadang hilang waktu server restart.",
+      "expected_output": "Stores the event durably before acknowledging, processes by event ID and tests restart with work in progress.",
+      "assertions": [
+        "store before acknowledging",
+        "deduplicate by event ID",
+        "signature over raw bytes",
+        "restart test",
+        "hands signature design to maxilun-sentinel"
+      ]
     }
   ]
 }

@@ -93,6 +93,7 @@ Splitting one page or one feature across four or five specialists dilutes contex
    - *Automation, n8n, webhook workflow* → load `../maxilun-n8n/SKILL.md`. Validate workflows with `n8n_validate.py`.
    - *Animation, spring physics, Three.js, WebGL* → load `../maxilun-motion/SKILL.md`. Animate composite properties only and respect `prefers-reduced-motion`.
    - *Mobile (Android, iOS, RN, Flutter)* → load `../maxilun-mobile/SKILL.md`. Keep touch targets at 44pt/48dp and respect safe-area insets.
+   - *Web app with a requested mascot or a character-led, living screen* → load `../maxilun-mascot-ui/SKILL.md` and its `references/living-character.md`; `maxilun-craft` stays visual owner.
    - *Android app with a requested mascot* → load `../maxilun-mascot-ui/SKILL.md` for the character and route matrix; keep `maxilun-craft` as visual owner and `maxilun-mobile` as native implementation owner. Load the mascot skill only for positive mascot requests, not web pages or requests that exclude a mascot.
    - *RAG, vector search, prompt evals, LLM judge* → load `../maxilun-ai/SKILL.md`. Choose retrieval from the eval: hybrid dense+BM25 when exact terms matter, and measure before adding a reranker.
    - *Refactor, module boundaries, system architecture* → load `../maxilun-architect/SKILL.md`. Write an OpenAPI contract when a public API changes and an ADR when a decision is expensive to reverse; an internal refactor needs neither.
@@ -165,6 +166,7 @@ A quality gate is not a `- [ ]` checklist or a self-awarded `PASS` badge. Every 
 | Bug fix | A failing reproduction before the fix and a pass after it | "Fixed" with no script or test |
 | Code-structure claim | A `file:line` citation from `locate`, a graph query, or a range read | Symbol names guessed from memory |
 | UI/UX change | `<python> "<skill-dir>/../maxilun-craft/scripts/slopscan.py" <changed paths>` with zero errors and every warning fixed or justified, plus contrast, data states, and 320 (reflow) / 360 / 768 / 1440 widths checked; rendered measurements per `../maxilun-craft/references/measured-design-gates.md` when a browser exists | A cosmetic radius/colour patch over a stock layout |
+| Text for readers | `<python> "<skill-dir>/../maxilun-content/scripts/prose_scan.py" <file>` with zero errors, each figure and quote traced to a source, and the missing facts listed | "Sounds human", "passes AI detectors", invented examples |
 | Schema migration | Migration applied and rolled back on a disposable database, plus the expand-contract step it belongs to (`maxilun-data`) | A migration file nobody ran |
 | Security finding | A reproducible PoC or a cited code path, rated `confirmed` / `needs_validation` / `rejected` (`maxilun-hunt`) | Scanner output pasted without triage |
 | Deploy / CI change | The pipeline or `docker build` run with its exit code, and the rollback path named (`maxilun-deploy`) | A YAML edit that never ran |

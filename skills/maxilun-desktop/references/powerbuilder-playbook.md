@@ -2,6 +2,24 @@
 
 Engineering guide for maintaining, refactoring, and modernizing PowerBuilder applications (Appeon / Sybase PB 9 through 2022+), the DataWindow engine, PowerScript, and enterprise integration.
 
+## 0. Identify the Version First
+
+"PowerBuilder" covers more than twenty years of incompatible capabilities. Read the version and build from the IDE, the runtime DLL names, or the project before writing code.
+
+| Topic | PB 9 | PB 11.5 | Appeon releases (2017 R2 onward) |
+|---|---|---|---|
+| Strings | ANSI; code page matters | Unicode | Unicode |
+| Built-in `HTTPClient`, `JSONParser`, `JSONGenerator` | No | No | Yes; confirm in that build's help |
+| Process | 32-bit | 32-bit | 32-bit or 64-bit |
+| Extra targets | Classic | Classic plus .NET targets with their own limits | See that release's notes |
+
+- On PB 9 or 11.5, reach a modern API through an existing component or an adapter service (`../../maxilun-engineer/references/go-services-and-api-connectors.md`). Do not paste sample code from a newer release.
+- A `.pbl` is a binary library. Work on exported source (`.srw`, `.sru`, `.srd`, `.srf`, `.sra`), and keep its encoding, object names, and ancestor. If only the PBL exists and no IDE is available, ask for an export.
+- When overriding an event, check whether the ancestor script must still run.
+- Report source review, import, regenerate, build, and a DataWindow retrieve/update test as separate results.
+
+---
+
 ## 1. PowerBuilder Object Architecture & Transactions
 
 ### 1.1 Transaction Lifecycle & `SQLCA`
@@ -66,7 +84,7 @@ The `.srd` file format is an internal declarative specification. When auditing o
 ## 3. Modern Integration & Interoperability
 
 1. **REST API & JSON**:
-   Use the native Appeon PB components `HTTPClient`, `JSONParser`, and `JSONGenerator` to connect a legacy application to modern microservices.
+   On Appeon releases that include them, use `HTTPClient`, `JSONParser`, and `JSONGenerator`. PB 9 and 11.5 do not have these objects; use an adapter service (section 0).
 2. **Native DLL calls (C/C++)**:
    Declare external libraries with the correct calling convention (`alias for ...` and exact parameter types: 32-bit `long` vs 64-bit `longlong` on 64-bit PB).
 3. **PFC (PowerBuilder Foundation Class)**:

@@ -7,6 +7,7 @@ This directory is a bundled reference library for `maxilun-motion`. It covers na
 | File | Purpose | When to Read |
 |---|---|---|
 | `references/motion-components.md` | Native CSS custom properties, spring physics approximations, Web Animations API (WAAPI) primitives, and GSAP/Canvas composition APIs | Always read before implementing interactive browser animations, micro-interactions, or SVG/Lottie motion |
+| `references/hands-on-interaction.md` | The mission loop for screens people operate, one meaning per micro-interaction, touch traps, and proof (`assets/touch-kit.js`) | Read first for lessons, simulators, configurators, try-it-here pages, and any request for "interactive" or "micro-interactions" |
 | `references/choreography-styles.md` | Brand DNA -> Motion DNA mapping, 14 Motion Style Signatures, 22 Opener/Promo Hooks, Virtual Camera System, Text Kinetics, and Audio Reactivity | Read when planning motion direction, storyboard choreography, kinetic typography, or handing off a motion spec to `maxilun-cinecode` |
 | `references/3d-scenes.md` | Scene contract, renderer selection, complete 3D world structure, accessible interaction, loading/fallback, and performance gates | Read when the requested website/app includes a full navigable or interactive 3D environment |
 | `references/web3d-engine-playbook.md` | Three.js, R3F, Babylon.js, PlayCanvas, WebXR, and PixiJS architectures, WebGL context loss, and deep GPU memory disposal | Read when designing or optimizing production WebGL applications, custom shaders, or multi-engine 3D runtimes |

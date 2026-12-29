@@ -165,6 +165,8 @@ def _is_safe_read_cmd(cmd: str) -> bool:
         return bool(rest) and rest[0].lower() in _KG_READ_SUBS and not _has_bad_flag(rest[1:], block_view=True)
     if script == "skills/maxilun-craft/scripts/slopscan.py" or script.endswith("/maxilun-craft/scripts/slopscan.py"):
         return not _has_bad_flag(rest)
+    if script == "skills/maxilun-content/scripts/prose_scan.py" or script.endswith("/maxilun-content/scripts/prose_scan.py"):
+        return not _has_bad_flag(rest)
     if script == "scripts/test-suite.py" or script.endswith("/scripts/test-suite.py"):
         return not _has_bad_flag(rest, block_fix=True)
     if script == "scripts/ui-purity-linter.py" or script.endswith("/scripts/ui-purity-linter.py"):

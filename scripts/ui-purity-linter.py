@@ -865,7 +865,7 @@ def format_report(result: ScanResult, verbose: bool = False) -> str:
             lines.append(f"      Code:   `{v.snippet}`")
             lines.append(f"      Remedy: {v.remedy}")
     else:
-        lines.append("\n  Zero AI design tells detected. Surface is clean and authentic.")
+        lines.append("\n  No known pattern matched. This does not judge layout, taste, or facts: look at the render.")
 
     return "\n".join(lines)
 

@@ -77,6 +77,7 @@ Before reporting a growth strategy, CRO audit, or tracking plan complete, confir
 - Every baseline number is either `[CONFIRMED]` from user/repo data or explicitly marked `[UNCERTAIN]` with how to measure it.
 - Every recommended tactic ties directly to one target metric, an owner, a time horizon, and a stop/rollback condition.
 - Every CRO hypothesis follows the falsifiable format: *If we change `[X]` for `[segment]`, `[primary metric]` will move because `[evidence/mechanism]`, verified over `[sample/window]` without degrading `[guardrail metric]`*.
+- Every line a customer will read (ads, emails, landing copy) passes `<python> "<skill-dir>/../maxilun-content/scripts/prose_scan.py" <file>` with zero errors, and every figure or testimonial in it names its source.
 - Every tracking spec defines exact event names (`snake_case`), required properties, PII exclusion rules, and canonical `utm_source` / `utm_medium` / `utm_campaign` / `utm_content` naming conventions.
 
 ## Related Skills

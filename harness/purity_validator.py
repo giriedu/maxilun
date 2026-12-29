@@ -133,6 +133,10 @@ class PurityValidator:
         elif is_md and not is_normative_doc:
             self._run_ui_linter(text, lines, violations, file_path=file_path)
 
+        prose_exts = {".md", ".mdx", ".txt", ".html", ".htm", ".tsx", ".jsx", ".vue", ".svelte"}
+        if ext in prose_exts and not is_normative_doc and Path(norm_path).name != "SKILL.md":
+            self._run_prose_scan(text, violations, file_path)
+
         code_exts = {".ts", ".js", ".py", ".go", ".sql"}
         if ext in code_exts or (not file_path and any(k in text for k in ["webhook", "crypto", "createHmac", "SELECT", "UPDATE"])):
             self._validate_backend_security_invariants(text, lines, violations)
@@ -205,6 +209,40 @@ class PurityValidator:
         if (ext in ui_exts) or (not file_path and any(k in text for k in ["<div", "className", "style={{", "VStack", "Composable", "@Composable"])):
             self._run_ui_linter(text, lines, violations, file_path=file_path)
 
+    @staticmethod
+    def _report_unrun(violations: List[Violation], scanner: str, exc: Exception):
+        violations.append(Violation(
+            category="gate_unavailable",
+            rule_id="GATE-001",
+            message=f"{scanner} did not run, so its rules are unverified: {type(exc).__name__}: {exc}",
+            severity="ERROR",
+        ))
+
+    def _run_prose_scan(self, text: str, violations: List[Violation], file_path: str):
+        """Delegate wording checks to skills/maxilun-content/scripts/prose_scan.py."""
+        path = Path(__file__).resolve().parent.parent / "skills" / "maxilun-content" / "scripts" / "prose_scan.py"
+        if not path.exists():
+            return
+        try:
+            mod = _UI_LINTER_MODULES.get(path)
+            if mod is None:
+                import importlib.util
+                spec = importlib.util.spec_from_file_location("prose_scan_mod", str(path))
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                _UI_LINTER_MODULES[path] = mod
+            for f in mod.scan_text(text, file_path):
+                violations.append(Violation(
+                    category="prose_tell",
+                    rule_id=f"PRS-{f['rule']}",
+                    message=f"{f['message']} ({f['fix']})",
+                    line_number=f["line"],
+                    snippet=f["sample"],
+                    severity="ERROR" if f["level"] == "error" else "WARNING",
+                ))
+        except Exception as exc:
+            self._report_unrun(violations, "prose_scan", exc)
+
     def _run_ui_linter(self, text: str, lines: List[str], violations: List[Violation], file_path: Optional[str] = None):
         """Delegate UI/SVG/Markdown tell scans to scripts/ui-purity-linter.py."""
         try:
@@ -244,8 +282,9 @@ class PurityValidator:
                                 snippet=line.strip()[:80],
                                 severity=severity,
                             ))
-        except Exception:
-            pass
+        except Exception as exc:
+            # A scanner that did not run must not read as a pass.
+            self._report_unrun(violations, "ui-purity-linter", exc)
 
     def _validate_backend_security_invariants(self, text: str, lines: List[str], violations: List[Violation]):
         """Enforces constant-time crypto comparison, replay tolerance, and parameterized SQL."""

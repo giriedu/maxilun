@@ -36,6 +36,19 @@
         "anchors in domain proof",
         "adheres to purity rules"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Tulis artikel blog pendek tentang pentingnya pencatatan stok untuk toko bangunan saya. Jangan sampai kelihatan tulisan AI.",
+      "expected_output": "Asks one grouped question for facts about the shop, or delivers a short draft with [PERLU DATA] gaps. No stock opening, no 'bukan sekadar X', no recap ending, no invented customer or number. prose_scan.py was run and its result reported without claiming detector results.",
+      "assertions": [
+        "asks for or marks missing facts",
+        "starts at a concrete fact",
+        "no invented numbers, customers or quotes",
+        "no recap or cheering final paragraph",
+        "prose_scan.py run with zero errors",
+        "no promise about AI detectors"
+      ]
     }
   ]
 }

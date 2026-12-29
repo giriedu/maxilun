@@ -1,0 +1,52 @@
+{
+  "format": "maxilun-agent-blueprint/1",
+  "note": "Planning template. It configures no runtime and enables no tool. null means undecided, never unlimited.",
+  "agent": {
+    "id": null,
+    "purpose": null,
+    "may_decide": [],
+    "must_ask_before": [],
+    "done_when": null
+  },
+  "memory": {
+    "working": { "scope": "run", "persisted": false },
+    "facts": { "requires": ["source", "observed_at", "tenant"], "retention_days": null },
+    "episodes": { "enabled": false, "retention_days": null },
+    "access_filter_before_ranking": true,
+    "store_model_inference_as_fact": false
+  },
+  "limits": {
+    "max_steps": null,
+    "max_seconds": null,
+    "max_tokens": null,
+    "max_cost": null,
+    "max_parallel_calls": null
+  },
+  "recovery": {
+    "checkpoint_store": null,
+    "write_timeout_policy": "look_up_status_before_retry",
+    "resume_requires_lease": true
+  },
+  "capabilities": [
+    {
+      "name": "read_record",
+      "version": "0.1.0",
+      "status": "planned",
+      "effect": "read",
+      "required_scope": "records:read",
+      "identity_source": "verified_session",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["record_id"],
+        "properties": { "record_id": { "type": "string", "minLength": 1 } }
+      },
+      "errors": ["INVALID_INPUT", "ACCESS_DENIED", "CAPABILITY_UNAVAILABLE", "UPSTREAM_TIMEOUT"],
+      "acceptance": [
+        { "given": "a record of another tenant", "expect": "ACCESS_DENIED without record data" },
+        { "given": "the data source is not configured", "expect": "CAPABILITY_UNAVAILABLE, no invented record" },
+        { "given": "an extra input field", "expect": "INVALID_INPUT" }
+      ]
+    }
+  ]
+}

@@ -3,10 +3,12 @@ name: maxilun-iot
 description: >
   Writes and fixes embedded firmware for microcontrollers (ESP32, STM32, Arduino,
   Raspberry Pi Pico): FreeRTOS, embedded C/C++, hardware buses (I2C, SPI, UART,
-  GPIO), and IoT protocols (MQTT, BLE, Modbus, OTA). Use when a task touches firmware,
-  peripheral drivers, device telemetry, power modes, or OTA updates.
+  GPIO), IoT protocols (MQTT, BLE, Modbus, OTA), industrial gateways (OPC UA, PLC), actuator
+  control, and robotics (ROS 2, navigation, perception). Use when a task touches firmware,
+  peripheral drivers, device telemetry, field gateways, robots, power modes, or OTA updates.
   Triggers: "/maxilun-iot", "iot", "embedded", "esp32", "arduino", "stm32", "raspberry pi",
-  "micropython", "firmware", "mqtt", "freertos", "modbus", "ble".
+  "micropython", "firmware", "mqtt", "freertos", "modbus", "ble",
+  "OPC UA", "PLC", "SCADA", "aktuator", "actuator", "robot", "robotika", "robotics", "ROS 2".
 metadata:
   version: "1.3.0"
   ecosystem: maxilun
@@ -27,6 +29,8 @@ metadata:
     - references/iot-protocols-connectivity.md
     - references/power-management-watchdog.md
     - references/ota-fleet-safety.md
+    - references/gateway-and-actuation.md
+    - references/robotics-control-and-perception.md
 ---
 
 # Maxilun IoT: Embedded Systems & Hardware Connectivity Specialist
@@ -35,7 +39,7 @@ Covers firmware architecture and implementation, hardware bus sensor drivers, po
 
 ## Skill Contract
 
-- **Owns**: Embedded firmware source (C, C++, MicroPython), FreeRTOS tasks, peripheral driver configuration (GPIO, I2C, SPI, UART, ADC, PWM), telemetry protocols (MQTT, CoAP, BLE GATT, Modbus), and the OTA (Over-The-Air) update flow.
+- **Owns**: Embedded firmware source (C, C++, MicroPython), FreeRTOS tasks, peripheral driver configuration (GPIO, I2C, SPI, UART, ADC, PWM), telemetry protocols (MQTT, CoAP, BLE GATT, Modbus), the OTA (Over-The-Air) update flow, industrial gateways and actuator commands, and robot control and perception software.
 - **Does not own**: Physical PCB schematic design, the client mobile app (owned by `maxilun-mobile`), the web control dashboard (owned by `maxilun-frontend`), or central broker server infrastructure (owned by `maxilun-deploy`).
 - **Inputs**: Microcontroller/target board specification, build manifest (`platformio.ini`, ESP-IDF `CMakeLists.txt`, `Makefile`), pinout diagram, sensor/IC datasheet, and a bug report or functional target.
 - **Outputs**: Efficient firmware with no heap leaks, non-blocking ISRs, a configured watchdog, and build or logic simulation evidence.
@@ -78,11 +82,17 @@ Apply `references/power-management-watchdog.md`:
 1. **Low-Power Modes**: Configure Light-sleep or Deep-sleep for battery-powered nodes. Persist vital state and boot counters across sleep cycles in RTC slow memory.
 2. **Brownout Defense**: Configure hardware brownout reset thresholds to safely halt execution before voltage drops corrupt internal flash or RAM.
 
-## 5. Verification & Hardware-in-the-Loop Reporting Standards
+## 5. Gateways, Actuators & Robotics
+
+- **Gateways and anything that moves** (`references/gateway-and-actuation.md`): a failed reading is missing data, never `0`. Commands expire, carry an ID, and are confirmed by a sensor. Safe state lives in the device or PLC.
+- **Robots** (`references/robotics-control-and-perception.md`): settle frames, units, and timestamps before tuning control. A learned or language model never sits inside the timed control loop. Test replay, simulation, read-only hardware, then approved motion.
+
+## 6. Verification & Hardware-in-the-Loop Reporting Standards
 
 Deliver verifiable evidence for completed firmware tasks:
 - Compilation proof: zero compiler errors and memory footprint reports (`pio run`, `idf.py build`, `arduino-cli compile`).
 - Memory allocation: static RAM and flash percentage reports.
+- Name the stage reached: simulated, bench hardware, or live equipment. Moving real equipment needs explicit approval.
 - State findings as `[CONFIRMED]` with target source and line (`file:line`).
 
 ## Related Skills

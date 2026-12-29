@@ -10,7 +10,8 @@ description: >
   asks to run or coordinate work across the Maxilun specialists.
   Triggers: "maxilun", "/maxilun", "maxilun mode", "mode maxilun", "activate maxilun",
   "aktifkan maxilun", "maxilun lite", "maxilun full", "maxilun ultra", "maxilun terse", "maxilun council",
-  "roundtable", "diskusi agent", "rembug", "rapat agent", "meeting agent", "tanya tim".
+  "roundtable", "diskusi agent", "rembug", "rapat agent", "meeting agent", "tanya tim",
+  "menu skill", "daftar skill", "pilihan skill".
 metadata:
   version: "1.3.0"
   ecosystem: maxilun
@@ -86,11 +87,13 @@ Explicit user instructions and project rule files take precedence; no section of
 
 Activate with `/maxilun <mode>` (council aliases: `roundtable`, `diskusi agent`, `rembug`, `rapat agent`, `meeting agent`); stop with `"stop maxilun"`, `"stop council"`, or `"normal mode"`. Council persists through the marker `.maxilun/council`: `<python> "<skill-dir>/scripts/council_hook.py" --on` / `--off` from the project root (`references/agent-council.md` §0). Coding follows `references/surgical-discipline.md`; harness, hook, and swarm work loads `references/harness-hooks-memory.md`, `references/plugin-harness-architecture.md`, or `references/swarm-coordination.md`.
 
-## 2. Domain Map (30 Specialists)
+## 2. Domain Map (31 Specialists)
 
 Route by the **final artifact that changes**, not a noun mentioned in passing. `/msal-*` aliases map to `/maxilun-*`. Full triggers: `references/orchestration.md` §2; agent personas and tie-breakers: `references/routing.md`.
 
-`engineer` code changes and root-cause fixes · `architect` boundaries, contracts, ADRs · `craft` everything rendered (Brief, tokens, states, slopscan) · `frontend` Next.js RSC/Server Actions · `data` schema, migrations, query plans, RLS · `sentinel` auth, crypto, trust boundaries · `hunt` offensive audit and PoC · `verify` tests, build, E2E, scan gate · `insight` root cause and profiling · `deploy` CI/CD, Docker, SLO, backups · `docsmith` PRD/RFC/OpenAPI/README · `content` product copy and scripts · `motion` web motion and 3D · `blender` Blender 5.x staged 3D synthesis and manifold renders · `cinecode` Remotion video · `diagrams` Mermaid/SVG · `seo-audit` crawlability and Core Web Vitals · `growth` marketing strategy, CRO, pricing, attribution · `studio` campaign graphics, product discovery, proposals, webinars · `knowledge-graph` symbol map and blast radius · `scaffold` project context in `docs/` · `desktop` Win32/WPF/AppKit/Qt/PowerBuilder · `mobile` Android/iOS/Flutter/RN · `iot` firmware and MQTT · `network` RouterOS, Linux net, WireGuard · `ai` RAG and prompt evals · `game` Godot/Unreal/Unity · `n8n` workflows and webhook HMAC · `figcraft` FigCraft live canvas · `100x` verified prototype workflow. Every name is prefixed `maxilun-`.
+`engineer` code changes and root-cause fixes · `architect` boundaries, contracts, ADRs · `craft` everything rendered (Brief, tokens, states, slopscan) · `frontend` Next.js RSC/Server Actions · `data` schema, migrations, query plans, RLS, ETL, KPI definitions · `sentinel` auth, crypto, trust boundaries · `hunt` offensive audit and PoC · `verify` tests, build, E2E, scan gate · `insight` root cause and profiling · `deploy` CI/CD, Docker, VPS, mail servers, SLO, backups · `docsmith` PRD/RFC/OpenAPI/README, roadmaps, SOPs · `content` product copy and scripts · `motion` web motion and 3D · `blender` Blender 5.x staged 3D synthesis and manifold renders · `cinecode` Remotion video · `diagrams` Mermaid/SVG · `seo-audit` crawlability and Core Web Vitals · `growth` marketing strategy, CRO, pricing, attribution · `studio` campaign graphics, product discovery, proposals, webinars · `knowledge-graph` symbol map and blast radius · `scaffold` project context in `docs/` · `desktop` Win32/WPF/VB.NET/AppKit/Qt/PowerBuilder and their modernization · `mobile` Android/iOS/Flutter/RN · `iot` firmware, MQTT, industrial gateways, robotics · `network` RouterOS, Linux net, WireGuard · `ai` RAG, prompt evals, agent runtimes, model gateways, machine learning · `game` Godot/Unreal/Unity · `n8n` workflows and webhook HMAC · `figcraft` FigCraft live canvas · `100x` verified prototype workflow. Every name is prefixed `maxilun-`.
+
+When the user invokes Maxilun with no task, or asks for the list ("menu skill", "daftar skill", "pilihan skill"), show this map grouped by area in the user's language, one line each, and ask what they want to make. Do not start work.
 
 ### 2.1 Agents
 
@@ -142,13 +145,13 @@ Run a meeting only when `council` mode is on, the user asks for the team's view 
 
 Before reporting a web UI change complete, review the current scan, renders and applicable interaction results under Craft §7. Record the actual target, command, exit code and observed result. After edits rerun affected checks. A failed assertion requires repair and retest. Missing, stale or mismatched evidence leaves that claim `[UNVERIFIED]`. For advice or skill-only changes verify the requested artifact separately, without claiming the example app changed.
 
-"Done" requires re-runnable evidence: the test/typecheck/build command and its real result; for a bug, a failing reproduction before and a pass after; for UI, `slopscan.py` with zero errors plus widths and states checked; for structure claims, a `file:line` from the graph. When the environment blocks a command, write `[UNVERIFIED]` with the exact command. Report what changed (`file:line`), why, which verification ran, and residual risk. Per-work-type table (migrations, security, deploy, video, diagrams, docs, store, meetings): `references/orchestration.md` §6.
+"Done" requires re-runnable evidence: the test/typecheck/build command and its real result; for a bug, a failing reproduction before and a pass after; for UI, `slopscan.py` with zero errors plus widths and states checked; for text people will read, `../maxilun-content/scripts/prose_scan.py` with zero errors and every fact traced; for structure claims, a `file:line` from the graph. When the environment blocks a command, write `[UNVERIFIED]` with the exact command. Report what changed (`file:line`), why, which verification ran, and residual risk. Per-work-type table (migrations, security, deploy, video, diagrams, docs, store, meetings): `references/orchestration.md` §6.
 
 ## 7. "Generic AI" or Wrong Results
 
 For UI complaints, inspect the actual route first. A sign-in screen's composition, hero and control feedback belong to Craft even when the prompt mentions login or SSO. Preserve the auth contract and route security changes to Sentinel. Read `../maxilun-craft/references/hero-and-feedback.md` for first-viewport and browser evidence. A missing-motion complaint requests motion unless the user asks to keep it static. Keep a skill repair scoped to the generator when the page is supplied as evidence.
 
-Do not defend or patch cosmetics. Route to `maxilun-craft` Repair mode, measure with the scan and `../maxilun-craft/references/tells.md`, name the lock (`SYS-001`..`SYS-005` in `references/purity-catalog.md`), and rebuild from the product domain. Full protocol: `references/orchestration.md` §7.
+Do not defend or patch cosmetics. Generic wording goes to `maxilun-content` (`../maxilun-content/references/human-prose-discipline.md`): get the missing facts first, then rewrite. For the interface, route to `maxilun-craft` Repair mode, measure with the scan and `../maxilun-craft/references/tells.md`, name the lock (`SYS-001`..`SYS-005` in `references/purity-catalog.md`), and rebuild from the product domain. Full protocol: `references/orchestration.md` §7.
 
 ## Related Skills
 

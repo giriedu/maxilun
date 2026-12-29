@@ -33,7 +33,7 @@ it happens and the decision that replaces it.
 | Everything centred in a narrow column | Landing-page reflex applied to apps | Real app proportions; left-aligned reading edge |
 | Hero = badge, headline, subtext, two buttons, screenshot, all centred | The canonical template | Composition decided by the content: split, full-bleed product view, or text only |
 | Three feature cards with icon + title + one vague line | Fills a section without saying anything | Fewer, concrete claims with evidence; or delete the section |
-| ⌕ Symmetrical 3-card triad with identical boxes (LAY-008) | Default equal-grid reflex | Asymmetric Bento grid (2:1 anchor), Operational List Ledger, or Master-Detail |
+| ⌕ Symmetrical 3-card triad with identical boxes (LAY-008) | Default equal-grid reflex | Whatever the content is: a list to compare, one large item with support, or a paragraph |
 | Sections that all have the same height and padding | Loop output | Vary by importance |
 | Mobile is the desktop scaled down | No separate decision made | Re-rank for the narrow screen |
 
@@ -64,7 +64,7 @@ it happens and the decision that replaces it.
 | Tell | Why | Replace with |
 |---|---|---|
 | ⌕ Emoji as icons, bullets or status | Cheapest icon available | One line-icon family, or words |
-| ⌕ Breadcrumb-like header slop on flat views (HDR-001) | Fakes deep hierarchy | Operational Status Masthead with live indicator or Editorial Masthead |
+| ⌕ Breadcrumb-like header slop on flat views (HDR-001) | Fakes deep hierarchy | The page name, and the period or place it covers |
 | ⌕ Everything fully rounded | Pill reflex | One radius decision; nested radius math |
 | Badges everywhere (New, Pro, Beta, AI) | Fake liveliness | Remove; one quiet label only if it changes a decision |
 | Sparkline or mini chart in every stat | Fills the card | Number, label, comparison |
@@ -81,6 +81,10 @@ it happens and the decision that replaces it.
 | ⌕ Greeting headline (`Welcome back, …` / `Selamat datang kembali, …`) | Friendly by default | The name of the page or period |
 | ⌕ Hype verbs: supercharge, unlock, seamless, effortless, elevate, revolutionise; `solusi terbaik`, `tingkatkan produktivitas`, `revolusioner` | Marketing average | What it does, for whom, in the user's words |
 | ⌕ Exclamation marks in interface text | Enthusiasm filler | Plain statement |
+| ⌕ "Not just X, it's Y" / `bukan sekadar X, melainkan Y`; `Di era digital...`; `Kesimpulannya, ...` | Sentence templates | Say Y. Start at the first fact, stop at the last one |
+| ⌕ `System nominal`, `100% verified`, `Node sync: Normal`, P95 on a school or shop screen | Imitates a serious product | Remove, or show a value something measures |
+| Triplets of nouns or verbs in every sentence (`cepat, aman, dan andal`) | Rhythm without content | Keep the one that is true and say how |
+| The same five sample names on every project | Most frequent names in training data | Names that fit the region and age of the real users, marked `Data contoh` |
 | `Lorem ipsum`, `John Doe`, `123,456`, `example@email.com` | Placeholder never replaced | Plausible local data |
 | Buttons named `Submit`, `OK`, `Click here` | Generic verb | Verb + object |
 | Formal-and-casual mix (`Anda` in one place, `kamu` in another) | Generated in pieces | One register for the whole product |

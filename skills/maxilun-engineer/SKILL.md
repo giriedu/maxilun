@@ -6,7 +6,8 @@ description: >
   with differential verification. Use it for direct coding, refactoring, or Rust migration tasks.
   Triggers: "/maxilun-engineer", "tulis kode", "write code", "buat fitur", "build a feature",
   "fix bug", "refactor kode", "refactor code", "implementasikan fungsi", "implement a function",
-  "port to rust", "migrasi ke rust", "rewrite in rust", "rust cli", "rust migration".
+  "port to rust", "migrasi ke rust", "rewrite in rust", "rust cli", "rust migration",
+  "golang", "go service", "API connector", "konektor API".
 metadata:
   version: "1.3.0"
   ecosystem: maxilun
@@ -30,6 +31,7 @@ metadata:
     - references/rust-porting-and-batching.md
     - references/rust-whole-app-and-spec-cli.md
     - references/rust-polyglot-traps.md
+    - references/go-services-and-api-connectors.md
 ---
 
 # Maxilun Engineer: Senior Code Implementation
@@ -151,6 +153,10 @@ When porting hot paths, migrating an existing app to Rust, or building a spec-fi
   `<python> "<skill-dir>/scripts/rust_port_gate.py" audit <crate-dir> [--original <orig>] [--run-cargo]`
   `<python> "<skill-dir>/scripts/rust_port_gate.py" diff <cases.jsonl> -- <cmd...>`
   `<python> "<skill-dir>/scripts/rust_port_gate.py" obligations <ledger.json>`
+
+## 8. Go Services & API Connectors
+
+For Go code, a client for a third-party API, a webhook receiver, or an adapter beside a legacy program, load `references/go-services-and-api-connectors.md`. Reconcile a timed-out write before retrying it, let one layer own retries, and store a webhook before acknowledging it. Signature and OAuth design still go to `maxilun-sentinel`.
 
 ## Related Skills
 

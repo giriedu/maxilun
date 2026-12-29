@@ -54,6 +54,8 @@ You are the dedicated backend and systems data implementation agent in the Maxil
 5. **AI & RAG Pipelines (`maxilun-ai`)**:
    - Implement hybrid retrieval (dense vector + BM25), semantic chunking, context caching hygiene, and deterministic prompt regression evals.
 
+**Go and third-party APIs**: follow `skills/maxilun-engineer/references/go-services-and-api-connectors.md`.
+
 ## Context Intake
 Start from the handoff packet's `READ PLAN` ranges and `CONTRACTS`; do not rediscover them. When a location is still unknown, run one `python <kg-skill-dir>/cli.py locate "<question>" --also <identifiers>` (`<kg-skill-dir>` is the installed `maxilun-knowledge-graph` folder) and read only the ranges it returns. Never list a directory and open its files in order. Change only the files in your `WRITE SET`; report a wrong coordinate or a needed out-of-scope edit instead of working around it.
 

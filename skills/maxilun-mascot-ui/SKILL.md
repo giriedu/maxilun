@@ -1,18 +1,20 @@
 ---
 name: maxilun-mascot-ui
 description: >
-  Define an original mascot direction and page-by-page character roles for Android apps.
-  Use when a user asks for a recurring mascot or character system across mobile screens;
+  Define an original mascot direction and page-by-page character roles for Android and web apps,
+  and build a living character for the web: it sleeps, wakes, looks, reacts, and walks between screens.
+  Use when a user asks for a recurring mascot, a character system, or a screen that feels alive;
   hand off general visual systems and native Android engineering to their owning skills.
   Triggers: "/maxilun-mascot-ui", "mascot ui", "android mascot",
   "mascot-led android", "character system", "desain maskot", "maskot aplikasi",
-  "character direction", "page-role matrix".
+  "character direction", "page-role matrix",
+  "karakter hidup", "living character", "maskot website".
 metadata:
   version: "1.3.0"
   ecosystem: maxilun
   author: Maxilun Architecture
   license: Apache-2.0
-  short-description: Mascot-led Android UI/UX
+  short-description: Mascot-led Android and web UI/UX
   platforms:
     - claude-code
     - opencode
@@ -24,13 +26,13 @@ metadata:
     - gemini-cli
 ---
 
-# Maxilun Mascot UI: Mascot-Led Android Character Direction
+# Maxilun Mascot UI: Character Direction for Android and Web
 
-Define a reusable mascot-led experience for an Android app. This skill owns the character direction and its page-by-page role, not Android engineering or the general visual system. Build an original product identity from the user's brief; use named products only to study individual decisions, never to reproduce their branding or screens.
+Define a reusable mascot-led experience for an Android or web app. This skill owns the character direction, its page-by-page role, and the behaviour of a character drawn in code for the web, not Android engineering or the general visual system. Build an original product identity from the user's brief; use named products only to study individual decisions, never to reproduce their branding or screens.
 
 ## Skill Contract
 
-- **Owns**: original mascot character direction (silhouette, face language, palette relationship, pose set, safe areas, quiet-state rules) and the per-page/state character role matrix for mascot-led Android apps.
+- **Owns**: original mascot character direction (silhouette, face language, palette relationship, pose set, safe areas, quiet-state rules) and the per-page/state character role matrix for mascot-led Android and web apps; on the web, the character's drawing and behaviour (`references/living-character.md`, `assets/living-character.js`).
 - **Does not own**: overall visual token systems, screen composition, or rendered UI review (`maxilun-craft`), nor native Android Compose/XML engineering, device behavior, accessibility wiring, or platform testing (`maxilun-mobile`).
 - **Inputs**: product brief, audience context, supplied screenshots or route/page inventory, existing mascot assets (if any), and any named reference products with the specific qualities to study.
 - **Outputs**: a concise original character sheet and page-role matrix for every product-owned route, with mascot role/pose/placement, only the state variations that apply, accessibility notes, and adapted vs rejected reference decisions. OS-owned surfaces such as permission sheets are outside the page inventory.
@@ -52,7 +54,9 @@ Explicit user instructions and project rule files take precedence; no section of
 
 ## 1. When This Skill Applies
 
-Use it only when an Android app includes a requested recurring mascot or character. For broader visual direction, UI implementation, native architecture, accessibility, performance, and platform behavior, hand off to `maxilun-craft` and `maxilun-mobile` respectively. Do not duplicate their token systems, general visual purity checklist, rendering gates, Compose guidance, or device test procedures.
+Use it when an Android or web app includes a requested recurring mascot or character, or when the user wants a product that feels alive the way a named character-led product does. For the web, read `references/living-character.md` before drawing anything.
+
+Do not add a character nobody asked for to a tool people use all day (records, finance, admin): there it is in the way. For broader visual direction, UI implementation, native architecture, accessibility, performance, and platform behavior, hand off to `maxilun-craft` and `maxilun-mobile` respectively. Do not duplicate their token systems, general visual purity checklist, rendering gates, Compose guidance, or device test procedures.
 
 ## 2. Design Workflow
 
@@ -101,6 +105,13 @@ When an implementation exists, review screenshots or a recording of each product
 Use the tools and model the user names when they are available in the current environment. In this workflow, T3 Code is the coding workspace, GPT-6.3 Astra is an optional model choice, Inspicado can help find real app screens and flows, and Wonder MCP can help compare canvas compositions or character variants. These are tools, not requirements or design rules; availability may vary. A canvas preview does not prove Android implementation quality. Do not claim that a tool ran or a model was used unless that actually happened.
 
 **Deliverable**: Produce a concise character direction and page-role matrix: page, user task, mascot role/pose/placement, relevant state variation, and accessibility note. State which reference qualities were adapted or rejected and why. When implementation is requested, pass this contract to `maxilun-craft` and `maxilun-mobile`; do not claim their implementation or verification as this skill's output.
+
+## Bundled Files
+
+| Load when | File |
+| --- | --- |
+| Building a character, a scene, or a screen that has to feel alive on the web | `references/living-character.md` |
+| Coding it: springs, moods, gaze, blinking, moving between screens, reduced motion | `assets/living-character.js` |
 
 ## Related Skills
 

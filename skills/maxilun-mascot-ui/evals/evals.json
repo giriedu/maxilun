@@ -33,6 +33,17 @@
         "does not claim unrun tools or canvas previews as Android implementation proof",
         "clearly scopes ownership boundaries between maxilun-mascot-ui, maxilun-craft, and maxilun-mobile"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Buat website catatan jemuran yang hidup seperti aplikasi berkarakter yang saya kagumi, pakai maskot sendiri.",
+      "expected_output": "Picks an object from the laundry world as the character, writes a state-to-mood table before code, draws an original character on assets/living-character.js, puts the main control inside the scene, and checks every mood, reduced motion, and keyboard use without copying the admired product.",
+      "assertions": [
+        "the character is an object from the product's own world and would not fit an unrelated product",
+        "every mood is caused by product data or a user action",
+        "the same facts are present in page text and controls are real buttons or inputs",
+        "states which decisions were taken from the admired product and which traits were left alone"
+      ]
     }
   ]
 }

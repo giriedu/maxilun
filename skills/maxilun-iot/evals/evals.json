@@ -36,6 +36,30 @@
         "volatile variable hygiene",
         "zero missed interrupts"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Dashboard suhu menampilkan 0 derajat setiap sensor putus, dan pompa ikut menyala.",
+      "expected_output": "Treats the failed reading as missing data, separates telemetry from commands and defines a safe state for the pump in the device.",
+      "assertions": [
+        "failed reading is not zero",
+        "quality flag on the reading",
+        "safe state in device or PLC",
+        "interlock checks sensor validity",
+        "no live actuator test without approval"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Robot ROS 2 kami subscribe ke topic kamera tapi callback tidak pernah jalan.",
+      "expected_output": "Checks QoS compatibility on both ends before rewriting code, then namespace and executor blocking.",
+      "assertions": [
+        "checks QoS on both ends",
+        "uses ros2 topic info -v",
+        "checks namespace",
+        "checks blocked executor",
+        "matches the installed distribution"
+      ]
     }
   ]
 }

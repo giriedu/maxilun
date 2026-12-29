@@ -93,11 +93,13 @@ Choose tier depth in proportion to the changed code surface and the release targ
   - **Slopscan gate (Anti-Selective Scanning Mandate)**: For any task that touched UI source files or requested visual redesign, run `<python> "<skill-dir>/../maxilun-craft/scripts/slopscan.py" <changed paths>` across ALL target files named in the user prompt or the full UI source tree (`src/` / `src/pages/`). Cherry-picking single newly created files while skipping requested surface components is STRICTLY PROHIBITED.
   - **Target Deliverable Audit Gate**: Verify that every target screen/module requested in Turn 1 exists in `git status`/`git diff`. If a requested target has a zero-line diff, return `[FAIL] Target Evasion Detected: '<target>' was requested but untouched!`.
   - Exit code 1 (errors > 0) means the task is not done; return the work to `maxilun-craft`. Fix every warning or justify it in the report.
+  - **Rendered design gate**: With a runnable page, run `<python> "<skill-dir>/../maxilun-craft/scripts/design_engine.py" gate <file-or-url> --sources <changed paths>`. Exit 1 returns the work to `maxilun-craft`; exit 2 is reported as `[UNVERIFIED]`.
+  - **Prose gate**: When the change contains text for readers (copy, articles, README, reports, narration), run `<python> "<skill-dir>/../maxilun-content/scripts/prose_scan.py" <file>` on it. Exit 1 returns the work to `maxilun-content`. Report it as a wording check, never as proof of authorship or accuracy.
   - `--contrast <fg> <bg>` checks one WCAG contrast pair. A clean scan is necessary, not sufficient: the manual checks above still apply.
 - **Programmatic Video & Motion**: For Remotion compositions or interactive animation, verify that sample frames render intact, timeline math is deterministic, audio is in sync, and the `prefers-reduced-motion` fallback works, per `../maxilun-cinecode/references/index.md` and `maxilun-motion`.
 
 ### Tier 6: Autonomous Live Browser Verification (Visual & Console Gate)
-When a task modifies or creates user-facing web screens and local server scripts exist (`npm run dev`, `php -S`, `vite`, `next dev`, or `local_preview.html`):
+When a task modifies or creates user-facing web screens and local server scripts exist (`npm run dev`, `php -S`, `vite`, `next dev`, or a page that opens as a file):
 1. **Start the local server** as a background process (`run_command` with `IsDaemon: true`).
 2. **Invoke the `browser` subagent** to navigate directly to `http://localhost:<port>` (e.g. 3000, 5173, or 8000).
 3. **Verify real visual rendering**: run `<python> "<skill-dir>/../maxilun-craft/scripts/render.py" <target> --widths 320,360,768,1440 --json` (or `verify_engine.py`), confirm layout geometry matches the Brief, zero horizontal scrollbar leaks at `320px/360px/768px/1440px` (`LAY-016`), zero flashing unstyled content (FOUC), and zero unhandled browser errors (`console.error`).

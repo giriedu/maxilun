@@ -2,13 +2,13 @@
 
 <div align="center">
 
-<img src="assets/banner.svg" alt="Maxilun — 31 Skill · 21 Agen Otonom · Shared Agent Bus · Knowledge Graph MCP · Purity Gate" width="100%">
+<img src="assets/banner.svg" alt="Maxilun — 32 Skill · 21 Agen Otonom · Shared Agent Bus · Knowledge Graph MCP · Purity Gate" width="100%">
 
 <br/>
 
 [![CI](https://github.com/giriedu/maxilun/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/giriedu/maxilun/actions/workflows/validate-skills.yml)
 [![Version](https://img.shields.io/badge/version-1.3.0-e59a3a?style=flat-square)](CHANGELOG.md)
-[![Skills](https://img.shields.io/badge/skills-31_skills-141411?style=flat-square)](docs/SKILLS.md)
+[![Skills](https://img.shields.io/badge/skills-32_skills-141411?style=flat-square)](docs/SKILLS.md)
 [![Agents](https://img.shields.io/badge/agents-21_autonomous-2b2a25?style=flat-square)](docs/AGENTS.md)
 [![License](https://img.shields.io/badge/license-Apache_2.0-34d399?style=flat-square)](LICENSE)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub_Sponsors-c2410c?style=flat-square)](https://github.com/sponsors/giriedu)
@@ -23,7 +23,7 @@
 
 ---
 
-**Maxilun** adalah ekosistem 31 skill AI untuk tim rekayasa perangkat lunak, desain, produksi 3D, dan growth: satu orchestrator dan 30 spesialis. Setiap skill membawa blok **Core Rules** yang sama dan protokol degradasi lintas-host, sehingga empat engine kualitas berjalan andal di Claude Code, Antigravity, Cursor, Codex, OpenCode, Zed, Gemini CLI, maupun bot/orchestrator eksternal. Orchestrator menegakkan triase keputusan berbasis reversibilitas (eksekusi dari bukti repositori lebih dulu; tanyakan hanya keputusan yang mahal dibalik), kohesi satu pemilik per permukaan kerja, koordinasi wave saat benar-benar lintas-domain, dan bukti verifikasi nyata tanpa banner HUD seremonial. Materi mendalam (detail engine, katalog purity, higienitas kode, disiplin rekayasa bedah, discovery, dan corpus referensi) ada di `references/` dalam masing-masing skill dan hanya dimuat saat dibutuhkan.
+**Maxilun** adalah ekosistem 32 skill AI untuk tim rekayasa perangkat lunak, desain, produksi 3D, dan growth: satu orchestrator dan 31 spesialis. Setiap skill membawa blok **Core Rules** yang sama dan protokol degradasi lintas-host, sehingga empat engine kualitas berjalan andal di Claude Code, Antigravity, Cursor, Codex, OpenCode, Zed, Gemini CLI, maupun bot/orchestrator eksternal. Orchestrator menegakkan triase keputusan berbasis reversibilitas (eksekusi dari bukti repositori lebih dulu; tanyakan hanya keputusan yang mahal dibalik), kohesi satu pemilik per permukaan kerja, koordinasi wave saat benar-benar lintas-domain, dan bukti verifikasi nyata tanpa banner HUD seremonial. Materi mendalam (detail engine, katalog purity, higienitas kode, disiplin rekayasa bedah, discovery, dan corpus referensi) ada di `references/` dalam masing-masing skill dan hanya dimuat saat dibutuhkan.
 
 ## Dua Cara Menggunakan Maxilun
 
@@ -47,11 +47,11 @@ python harness/cli.py chat --provider openrouter  # Claude 3.5 Sonnet
 ```
 
 ### Opsi B: Pasang sebagai Skill Pack di Editor AI Anda
-Pasang seluruh 31 skill ke Claude Code, Cursor, Codex, OpenCode, Zed, Gemini CLI, atau Antigravity:
+Pasang seluruh 32 skill ke Claude Code, Cursor, Codex, OpenCode, Zed, Gemini CLI, atau Antigravity:
 ```bash
 npx skills add giriedu/maxilun
 ```
-> Pantau dan jelajahi seluruh 31 skill di [skills.sh/giriedu/maxilun](https://skills.sh/giriedu/maxilun).  
+> Pantau dan jelajahi seluruh 32 skill di [skills.sh/giriedu/maxilun](https://skills.sh/giriedu/maxilun).  
 > **Mode Non-interaktif**: `npx skills add giriedu/maxilun -y` (tambahkan `-g` untuk instalasi global).  
 > **Installer Bawaan**: Gunakan `./scripts/install.sh` (Linux/macOS) atau `.\scripts\install.ps1` (Windows) — lihat [docs/INSTALL.md](docs/INSTALL.md).
 
@@ -71,7 +71,7 @@ Banyak repositori skill AI hanya berisi prompt tipis (*"tulis kode bersih, buat 
 | **Edit Lintas-File Buta** (membaca puluhan file penuh ke context window dan merusak pemanggil fungsi) | **Executable AST Knowledge Graph & 3D WebGL Lens** di [`skills/maxilun-knowledge-graph/`](skills/maxilun-knowledge-graph/SKILL.md) (`cli.py` + AST scanner Python/TS/Polyglot yang mengembalikan `file:line` `defOf:` / `callsIn:` presisi dalam `< 1 detik`) |
 | **Celah Keamanan & Kontrak API Rapuh** (timing attack `!==`, uang memakai `float`, format error acak) | **Playbook Kriptografi & Kontrak OpenAPI 3.1** di [`maxilun-sentinel`](skills/maxilun-sentinel/references/security-playbook.md) & [`maxilun-docsmith`](skills/maxilun-docsmith/references/openapi-contracts.md) (`timingSafeEqual`, Argon2id, `BIGINT` satuan terkecil, RFC 9457 `application/problem+json`) |
 | **Video Programatik Kaku & Tak Terbaca** (drift CSS transition, font kecil 14px, teks paragraf panjang) | **Pipeline Studio Video 5-Spesialis** di [`maxilun-cinecode`](skills/maxilun-cinecode/references/video-production-pipeline.md) + [`maxilun-motion`](skills/maxilun-motion/references/choreography-styles.md) (kompilator frame React, pegas teredam analitik, 14 style signature, 22 hook, FFmpeg `yuv420p`) |
-| **Context Window Bengkak & Seremoni Prompt** (prompt ribuan baris, banner emoji kaku, dan klon tampilan SaaS seragam) | **Batas Ramping `≤ 300 Baris`** di seluruh 31 `SKILL.md`, mode ultra-ringkas `/maxilun terse`, `OutputCompressor`, dan nol checklist centang-sendiri — diverifikasi otomatis oleh [`scripts/test-suite.py`](scripts/test-suite.py) |
+| **Context Window Bengkak & Seremoni Prompt** (prompt ribuan baris, banner emoji kaku, dan klon tampilan SaaS seragam) | **Batas Ramping `≤ 300 Baris`** di seluruh 32 `SKILL.md`, mode ultra-ringkas `/maxilun terse`, `OutputCompressor`, dan nol checklist centang-sendiri — diverifikasi otomatis oleh [`scripts/test-suite.py`](scripts/test-suite.py) |
 
 ---
 
@@ -112,7 +112,7 @@ flowchart LR
 
 ---
 
-## 31 Skill: 1 Orchestrator + 30 Spesialis
+## 32 Skill: 1 Orchestrator + 31 Spesialis
 
 Disusun berdasarkan siklus rekayasa perangkat lunak dari fondasi arsitektur hingga eksekusi produksi:
 
@@ -130,7 +130,7 @@ Disusun berdasarkan siklus rekayasa perangkat lunak dari fondasi arsitektur hing
 | 10 | `maxilun-insight` | Diagnostik Performa — profiling CPU/memori/database, distributed tracing | `/maxilun-insight`, `/msal-audit` |
 | 11 | `maxilun-deploy` | Operasi & Cloud — pipeline CI/CD, Docker multi-stage, rollout zero-downtime | `/maxilun-deploy` |
 | 12 | `maxilun-docsmith` | Spesifikasi & Dokumentasi Teknis — Feature PRD/RFC, OpenAPI 3.1/AsyncAPI, ADR, runbook, `llms.txt` | `/maxilun-docsmith`, `/msal-docs` |
-| 13 | `maxilun-craft` | Desain Sistem & UI/UX — directional tuning vocabulary (`bolder`, `quieter`, `typeset`, `polish`, `harden`, `shape`), 50 tema estetika Hallmark, model token brand Hue OKLCH, vault ekosistem 220+ komponen, gate pembuktian `slopscan.py`, palet OKLCH, kepatuhan WCAG AAA, grid 4px, 100 referensi brand | `/maxilun-craft`, `/msal-ui`, `bolder`, `quieter`, `typeset`, `polish`, `harden`, `shape`, `hallmark`, `hue` |
+| 13 | `maxilun-craft` | Desain Sistem & UI/UX — directional tuning vocabulary (`bolder`, `quieter`, `typeset`, `polish`, `harden`, `shape`), 50 tema estetika Hallmark, model token brand Hue OKLCH, vault ekosistem 220+ komponen, gate pembuktian `slopscan.py`, `design_engine.py` (ukur hasil render, uji data terburuk, kemiripan dengan template dan proyek lama, memori selera), palet OKLCH, kepatuhan WCAG AAA, grid 4px, 100 referensi brand | `/maxilun-craft`, `/msal-ui`, `bolder`, `quieter`, `typeset`, `polish`, `harden`, `shape`, `hallmark`, `hue` |
 | 14 | `maxilun-motion` | Desain Motion — animasi browser interaktif, scene 3D/WebGL penuh, arah visual berbasis referensi, storyboard motion, review preview, dan fallback aksesibel | `/maxilun-motion`, `scene 3D`, `immersive website`, `Three.js`, `WebGL`, `motion-led website` |
 | 15 | `maxilun-cinecode` | Video Programatik — MP4/WebM/GIF berbasis kode, kompilator frame React, pipeline batch | `/maxilun-cinecode` |
 | 16 | `maxilun-diagrams` | Visualisasi Sistem — diagram alur, sequence, C4 diagram via Mermaid/SVG | `/maxilun-diagram`, `/maxilun-diagrams` |
@@ -149,12 +149,13 @@ Disusun berdasarkan siklus rekayasa perangkat lunak dari fondasi arsitektur hing
 | 29 | `maxilun-blender` | Sintesis Scene 3D Bertahap — lookdev & animasi Blender 4.2+/5.x 10 tahap, topologi manifold watertight, render AgX, dan auditor `scene_gate.py` | `/maxilun-blender`, `blender`, `bpy`, `lookdev` |
 | 30 | `maxilun-growth` | Strategi Growth & Marketing — perencanaan SOSTAC berbasis bukti, ICP/positioning, eksperimen CRO, arsitektur harga, retensi, dan atribusi UTM/GA4 | `/maxilun-growth`, `SOSTAC`, `CRO`, `GTM launch` |
 | 31 | `maxilun-studio` | Produksi Kreatif Komersial — grafis kampanye multi-platform & gate `campaign_qc.py`, discovery produk/penawaran, proposal klien, dan produksi webinar | `/maxilun-studio`, `campaign graphics`, `buat proposal`, `webinar` |
+| 32 | `maxilun-mascot-ui` | Karakter & Maskot Produk — arah karakter orisinal dan matriks peran per halaman/state untuk aplikasi Android dan web | `/maxilun-mascot-ui`, `maskot`, `karakter` |
 
 ---
 
 ## Empat Engine Kualitas yang Selalu Aktif
 
-Digunakan di seluruh 31 skill sebagai blok `CORE-RULES` identik yang diverifikasi oleh CI:
+Digunakan di seluruh 32 skill sebagai blok `CORE-RULES` identik yang diverifikasi oleh CI:
 
 | Mesin | Fungsi Utama |
 |---|---|
@@ -194,7 +195,7 @@ Gunakan `maxilun-knowledge-graph` untuk perubahan kode struktural atau lintas-fi
 Maxilun dilengkapi dengan runtime agen otonom bawaan, inspektor keamanan AST, dan demo kontrak aturan di folder `harness/` (100% zero-dependency Python stdlib):
 
 ```bash
-# Inspeksi 31 skill ekosistem (1 orchestrator + 30 spesialis) dan 21 agen otonom:
+# Inspeksi 32 skill ekosistem (1 orchestrator + 31 spesialis) dan 21 agen otonom:
 python harness/cli.py skills
 
 # Jalankan demo kontrak aturan (sampel tulisan tangan dinilai validator Maxilun sendiri; bukan benchmark model):
@@ -244,7 +245,8 @@ Di OMP/Troupe, agen terpasang ke `~/.omp/agent/agents`.
 | Berkas Panduan | Cakupan Informasi |
 |---|---|
 | [docs/INSTALL.md](docs/INSTALL.md) | Panduan instalasi multi-platform lengkap & integrasi CLI |
-| [docs/SKILLS.md](docs/SKILLS.md) | Detail mendalam, peran teknis, dan pemicu seluruh 31 skill |
+| [docs/SKILLS.md](docs/SKILLS.md) | Detail mendalam, peran teknis, dan pemicu seluruh 32 skill |
+| [docs/MAXILUN_ARCHITECTURE.md](docs/MAXILUN_ARCHITECTURE.md) | Arsitektur, sumber kebenaran tiap informasi, dan tautan ke registry agent serta skill |
 | [docs/AGENTS.md](docs/AGENTS.md) | 21 agen otonom (1 orchestrator + 20 spesialis), hak akses tool & protokol subagent |
 | [docs/ENGINES.md](docs/ENGINES.md) | Empat engine kualitas dan tiga protokol operasi |
 | [docs/EXAMPLES.md](docs/EXAMPLES.md) | Contoh skenario rekayasa nyata & orkestrasi Wave Pattern |
@@ -263,9 +265,9 @@ Di OMP/Troupe, agen terpasang ke `~/.omp/agent/agents`.
 
 ## Tentang Rilis
 
-Maxilun mengikuti [Semantic Versioning](https://semver.org/) dan [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Setiap rilis diverifikasi terhadap seluruh 31 skill, 21 agen otonom, scanner Knowledge Graph, UI Purity Linter, gate Blender/Studio, dan uji integrasi harness melalui `python scripts/test-suite.py`.
+Maxilun mengikuti [Semantic Versioning](https://semver.org/) dan [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Setiap rilis diverifikasi terhadap seluruh 32 skill, 21 agen otonom, scanner Knowledge Graph, UI Purity Linter, gate Blender/Studio, dan uji integrasi harness melalui `python scripts/test-suite.py`.
 
-- **Versi Stabil Terbaru**: `v1.3.0` — lihat [CHANGELOG.md](CHANGELOG.md) untuk catatan rilis lengkap dan pembaruan `[Unreleased]` (`31` skill, `21` agen otonom, `maxilun-blender` + `scene_gate.py`, `maxilun-growth`, `maxilun-studio` + `campaign_qc.py`, protokol portabilitas lintas-bot, gate navbar/hero/font/motion di `slopscan.py`, Shared Agent Bus, `maxilun-kg` MCP, dan `OutputCompressor`).
+- **Versi Stabil Terbaru**: `v1.3.0` — lihat [CHANGELOG.md](CHANGELOG.md) untuk catatan rilis lengkap dan pembaruan `[Unreleased]` (`32` skill, `21` agen otonom, `maxilun-blender` + `scene_gate.py`, `maxilun-growth`, `maxilun-studio` + `campaign_qc.py`, protokol portabilitas lintas-bot, gate navbar/hero/font/motion di `slopscan.py`, Shared Agent Bus, `maxilun-kg` MCP, dan `OutputCompressor`).
 - **Alur Rilis**: Lihat [docs/RELEASE.md](docs/RELEASE.md) dan [GitHub Releases](https://github.com/giriedu/maxilun/releases).
 
 ---

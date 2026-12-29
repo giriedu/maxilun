@@ -14,3 +14,13 @@ Third-Party Notices:
   See vendor/archify/LICENSE, vendor/archify/NOTICE, and
   vendor/archify/THIRD_PARTY_NOTICES.md for full details.
 
+Acknowledgements:
+- The design engine in skills/maxilun-craft was written for Maxilun after studying
+  how these public projects approach generic interfaces. No code or text from them
+  is included: emilkowalski/skills, jakubkrehel/make-interfaces-feel-better,
+  ibelick/ui-skills, Logiaweb/limora-unslop, ryuxdsgn/design-intelligence (MIT),
+  pbakaus/impeccable (Apache-2.0), and vercel-labs/agent-skills.
+- Topic coverage for product agents, model gateways, machine learning, robotics,
+  VB.NET, data pipelines, KPI contracts, and mail servers was compared with
+  Tech-Febri/maxilun-pro, a fork of Maxilun 1.x published without a license file.
+  The text and code added here are original; none was copied from that fork.

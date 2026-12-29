@@ -47,7 +47,7 @@ def run_check(root, script, *args):
     env = scrubbed_env()
     env.update(MAXILUN_LOCAL_PROBE="1", PYTHONUTF8="1")
     result = subprocess.run([exe, str(program), *args], cwd=root, capture_output=True,
-                            encoding="utf-8", errors="replace", timeout=100, env=env)
+                            encoding="utf-8", errors="replace", timeout=300, env=env)
     try:
         report = json.loads(result.stdout)
     except ValueError:
@@ -172,6 +172,11 @@ class UIProof:
             scan = run_check(self.root, "slopscan.py", *map(str, sorted(paths)), *self.flags, "--json")
             if scan["counts"]["error"] or not scan["files"]:
                 raise ValueError("UI source scan failed")
+            register = ["--register", "showcase"] if "showcase" in self.flags else []
+            engine = run_check(self.root, "design_engine.py", "gate", target, "--sources", *map(str, sorted(paths)),
+                               "--root", str(self.root), *register, "--json")
+            if engine.get("verdict") != "LOOK":
+                raise ValueError("Rendered design measurement failed")
             folder = self.root / "maxilun-out"
             if folder.resolve() != folder:
                 raise ValueError("Unsafe output directory")
@@ -210,7 +215,8 @@ class UIProof:
                 raise ValueError(self.problem)
             return {"ok": True, "target": target, "screenshots": [str(p) for p in shots],
                     "layout_tag_x_y_w_h": layouts, "alternative_layout": comparison,
-                    "interaction": runs, "findings": scan["findings"][:8]}
+                    "interaction": runs, "findings": scan["findings"][:8],
+                    "design_notes": engine.get("findings", [])[:8], "look_at_the_screenshots_and_answer": engine.get("questions", [])}
         except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as exc:
             self.problem = str(exc)[:1000]
             return {"ok": False, "error": self.problem}

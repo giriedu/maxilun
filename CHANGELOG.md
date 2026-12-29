@@ -9,6 +9,38 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **New domains inside existing owners**: `maxilun-ai` gains product agent runtimes, model gateways and local inference, the machine-learning lifecycle, and local fine-tuning; `maxilun-data` gains pipelines and KPI metric contracts; `maxilun-iot` gains industrial gateways, actuators, and robotics; `maxilun-desktop` gains VB.NET and legacy modernization; `maxilun-engineer`, `maxilun-deploy`, and `maxilun-docsmith` gain Go services and API connectors, VPS and mail servers, and roadmaps, SOPs, and handover. The skill and agent counts stay at 32 and 21. See `docs/MAXILUN_INTEGRATION_REPORT.md`.
+- **`DOMAIN_ROUTES` in `harness/router.py`**: a table of domain, owner, companions, and the reference to open first. Requests whose result belongs to another specialist are excluded.
+- **`scripts/skill_security.py`**: static scan of `skills/` and `agents/` for embedded secrets, dangerous commands, instruction hijacking, hidden characters, and binaries.
+- **`scripts/build_registry.py`**: generates the agent and skill registries from frontmatter and checks ownership, delegation, and catalogue rules.
+- **Skill menu**: invoking `maxilun` without a task lists the specialists.
+- **Hands-on interaction (`maxilun-motion/assets/touch-kit.js`, `references/hands-on-interaction.md`)**: dependency-free springs, drag, gesture hint, material scatter, word swap, interruptible sequences, and opt-in sound, plus the method: ask, lift, consequence while moving, settle, name it; wrong answers explain the mistake.
+- **`design_engine.py feel` (`design_feel.py`)**: presses every control of the rendered page and reports dead controls, controls without a press state, invisible focus, mouse-only elements, and motion that ignores the reduced-motion setting. Part of `gate` for the showcase register.
+- **Living characters for the web (`maxilun-mascot-ui/assets/living-character.js`, `references/living-character.md`)**: a dependency-free behaviour engine (springs, moods, gaze, blinking, landing, walking between screens, still under reduced motion, paused when hidden) and the method for choosing a character from the product's own world. No ready-made character is included on purpose. The router now loads the skill for web requests too.
+- **`design_engine.py --click <selector>`**: measures the screen behind an intro, tab, or dialog.
+- **`slopscan.py`**: colours used to paint on a canvas no longer count as `colour-sprawl`.
+- **Design engine (`maxilun-craft/scripts/design_engine.py`, `design_probe.js`, `references/design-engine.md`)**: `world` (whose screen this is, checked for vagueness), `look` (computed-style measurement at 1440 and 390 px), `stress` (worst-case data on the rendered page), `same` (likeness to four stock templates and to looks recorded across projects), `taste` (the user's corrections as enforced rules), and `gate` (one verdict). The harness `verify_ui` tool, `maxilun-verify`, and `maxilun-ui-reviewer` run it. Ideas studied from public design skills are credited in `NOTICE`; the code and text are original.
+- **Prose gate (`maxilun-content/scripts/prose_scan.py`)**: finds stock phrasing and shapes in Indonesian and English (openings, announcements, "bukan sekadar X, melainkan Y", recap endings, label lists, connector chains, even rhythm, status theatre, unsourced claims) in Markdown, markup, and locale files. `slopscan.py` runs it on visible words as `prose-*`, `PurityValidator` as `PRS-*`. It reports wording, not authorship.
+- **`slopscan.py` rule `starter-tokens`**: warns while the scaffold's stand-in palette is still in place.
+- **`maxilun new --lang id|en`**.
+
+### Fixed
+- `powerbuilder-playbook.md` no longer recommends `HTTPClient` and the JSON objects for PB 9 and 11.5, which lack them.
+- Skill counts in the docs, manifests, dashboard, and `doctor` now match the 32 skills on disk, and a test keeps them equal.
+- An agent's "token budget" is no longer routed to security.
+
+### Changed
+- **`human-prose-discipline.md` rewritten** around collecting facts before drafting, with a section on natural Indonesian.
+- **`greenfield.py` rewritten**: one working screen per stack (list, filter, change status) with real states and labelled sample data. Removed invented telemetry, dead buttons, `Alpha/Beta/Gamma` rows, a hard-coded latency in `/health`, wildcard CORS, `innerHTML` rendering, and public Apps Script access. Added the missing `tsconfig.json` and PostCSS config. `--title` now reaches the page. `local_preview.html` is gone: `index.html` opens on its own.
+- **Motion starters rewritten** (`starter-opener.html`, `starter-explainer.html`): no library, every frame computed from time, one scene visible at a time, readable page under reduced motion. The old explainer threw a `ReferenceError` once GSAP loaded and stacked all scenes without it.
+- **Dashboard labels**: scripted statuses ("Engine Operational", "EXIT 0", "Zero Slop") removed; the page says which log lines are real.
+- **`PurityValidator` no longer passes when a scanner crashes**; it reports `GATE-001`.
+- **Next.js pinned to `^15.5.7` and React to `^19.2.3`**: the previous 15.0.0 / 19.0.0 pair is affected by CVE-2025-66478.
+
+### Removed
+- Copy-paste blueprints in `hero-section-archetypes.md` and the dark dashboard recipe in `bento-dashboard-recipes.md`. They carried the patterns the catalog bans (P95 on school screens, sync status, hashes, `+12%` with no baseline), and Blueprint B did not parse.
+
+### Added
 - **Polyglot Rust Migration & Spec-First Rust CLI (`maxilun-engineer`)**: Added original `rust-porting-and-batching.md`, `rust-whole-app-and-spec-cli.md`, `rust-polyglot-traps.md` (11 source runtimes), and zero-dependency `scripts/rust_port_gate.py` (`audit`, workspace-confined `diff`, `obligations`), plus cleaned & linked `maxilun-desktop/references/rust-systems-migration.md`.
 - **Design-Engineering Canvases, Composable Motion, AI Chat Primitives & 3 Executable Auditors**: Added original references (`design-engineering-canvases.md` in `maxilun-craft`, `composable-motion-primitives.md` & `motion-performance-budget.md` in `maxilun-motion`, `ai-interface-primitives.md` in `maxilun-frontend`, `accessibility-remediation.md` in `maxilun-verify`, `metadata-remediation-checklist.md` in `maxilun-seo-audit`, `software-films-and-reels.md` in `maxilun-cinecode`, `software-photography-frames.md` in `maxilun-studio`) and 3 executable static auditors (`motion_perf_audit.py`, `a11y_audit.py`, `metadata_audit.py`) with deterministic test coverage in `scripts/test-suite.py`.
 

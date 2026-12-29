@@ -2,11 +2,12 @@
 name: maxilun-desktop
 description: >
   Builds, fixes, and modernizes native desktop applications: Windows (Win32, WPF,
-  WinUI, C++), macOS (Swift, AppKit), cross-platform GUI (Qt, Tauri), and
+  WinUI, WinForms/VB.NET, C++), macOS (Swift, AppKit), cross-platform GUI (Qt, Tauri), and
   PowerBuilder enterprise systems (DataWindow, PowerScript, SQLCA, PFC).
   Use when a task touches desktop UI code, UI threading, native handles, or PowerBuilder.
   Triggers: "/maxilun-desktop", "aplikasi desktop", "desktop app", "windows desktop", "macos desktop",
-  "powerbuilder", "datawindow", "powerscript", "c++ desktop", "qt", "win32", "wpf", "winui".
+  "powerbuilder", "datawindow", "powerscript", "c++ desktop", "qt", "win32", "wpf", "winui",
+  "vb.net", "winforms", "visual basic", "migrasi aplikasi lama", "legacy modernization".
 metadata:
   version: "1.3.0"
   ecosystem: maxilun
@@ -28,6 +29,7 @@ metadata:
     - references/cross-platform-qt-tauri.md
     - references/rust-systems-migration.md
     - references/config-manager-patterns.md
+    - references/vbnet-and-legacy-modernization.md
 ---
 
 # Maxilun Desktop: Native Desktop & Enterprise GUI Specialist
@@ -36,7 +38,7 @@ Covers architecture, implementation, bug fixing, and modernization of native des
 
 ## Skill Contract
 
-- **Owns**: Desktop UI logic (Win32, WinUI, WPF, AppKit, Qt, Tauri), UI/worker thread architecture, desktop window and sandbox permissions, PowerBuilder scripts (PowerScript), DataWindow definitions (`.srd`), `SQLCA` database transactions, and native resource handle management.
+- **Owns**: Desktop UI logic (Win32, WinUI, WPF, WinForms, AppKit, Qt, Tauri), staged modernization of legacy desktop systems, UI/worker thread architecture, desktop window and sandbox permissions, PowerBuilder scripts (PowerScript), DataWindow definitions (`.srd`), `SQLCA` database transactions, and native resource handle management.
 - **Does not own**: Browser web UI (owned by `maxilun-frontend`), native mobile (owned by `maxilun-mobile`), physical database schema (owned by `maxilun-data`), or microcontroller firmware (owned by `maxilun-iot`).
 - **Inputs**: Desktop application manifest, project files (CMakeLists.txt, .vcxproj, .csproj, .pbt, .pbl, Xcode project), source code (C++, C#, Swift, PowerScript), and a bug report or feature target.
 - **Outputs**: Clean desktop code, thread handling that never freezes the UI, balanced memory/handle allocation, and build or runtime test evidence.
@@ -65,7 +67,7 @@ Explicit user instructions and project rule files take precedence; no section of
 
 ## 2. PowerBuilder & DataWindow Engineering Standards
 
-Apply `references/powerbuilder-playbook.md`:
+Apply `references/powerbuilder-playbook.md`. Identify the PB version first (section 0): PB 9 and 11.5 lack the HTTP and JSON objects of later releases.
 1. **`SQLCA` Transactions**: Use `dw_1.SetTransObject(SQLCA)` to maintain continuous connections. Check update status: `IF dw_1.Update() = 1 THEN COMMIT ... ELSE ROLLBACK ...`.
 2. **4 DataWindow Buffers**: Respect `Primary!`, `Filter!`, `Delete!`, and `Original!` buffer transaction semantics.
 3. **`ItemChanged` Invariants**: Return `0` to accept, `1` to reject and hold focus, or `2` to reject and discard input.
@@ -84,7 +86,13 @@ Apply `references/cross-platform-qt-tauri.md`:
 3. **Packaging Standards**: Build signed, clean-uninstalling installers (WiX MSI, InnoSetup, notarized macOS DMG, Linux AppImage).
 4. **Apps that edit other programs' config or hold secrets**: apply `references/config-manager-patterns.md` (key ownership classes, format-preserving patchers, atomic write with first-write backup, multi-file journal, OS keychain, per-window Tauri capabilities for app commands, signed opt-in updates).
 
-## 5. Verification, Packaging & Diagnostic Reporting Standards
+## 5. VB.NET & Legacy Modernization
+
+Apply `references/vbnet-and-legacy-modernization.md`:
+1. **VB.NET**: keep the language and the designer files, move I/O off the UI thread, use `Decimal` for money, and match process bitness to drivers.
+2. **Modernization**: capture present behaviour with real examples, move one accepted module at a time, and name one writer per table in each phase.
+
+## 6. Verification, Packaging & Diagnostic Reporting Standards
 
 Verify completed desktop features with concrete evidence:
 - Build output: confirm error-free native builds (`cmake --build`, `msbuild`, `cargo tauri build`, PB compile).

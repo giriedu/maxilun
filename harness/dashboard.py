@@ -261,9 +261,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     .canvas-stage {
       position: relative;
       background: var(--canvas);
-      background-image: 
-        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-      background-size: 20px 20px;
       border: 1px solid var(--hairline);
       border-radius: 8px;
       height: 620px;
@@ -679,37 +676,27 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <header>
     <div class="brand-title">
       <span class="brand-mark" aria-hidden="true"></span>
-      <span>Maxilun Orchestrator <span style="color:var(--ink-muted); font-weight:400;">/ Swarm Telemetry Control Center</span></span>
+      <span>Maxilun Orchestrator <span style="color:var(--ink-muted); font-weight:400;">/ Dashboard</span></span>
     </div>
     <div style="display:flex; gap:8px;">
       <button type="button" class="badge" onclick="toggleCmdK()" style="cursor:pointer; display:flex; align-items:center; gap:5px; background:var(--surface-2); border-color:var(--primary); color:var(--ink);" title="Open Command Palette (Cmd+K / Ctrl+K)">
         <span style="color:var(--primary-ink); font-family:var(--font-mono); font-weight:700;">Ctrl/Cmd+K</span> Command Palette
       </button>
-      <span class="badge" id="ecosystem-count-badge" style="color:var(--success)">20 Specialists + 1 Orchestrator (28 Skills)</span>
-      <span class="badge">Linear · Railway Design MD Calibrated</span>
+      <span class="badge" id="ecosystem-count-badge" >32 skills</span>
     </div>
   </header>
 
-  <!-- TELEMETRY STATUS BAR (Compact & Pure) -->
+  <!-- The stage replays a scripted example. Only the entries logged by "harness" come from a real session. -->
   <div class="telemetry-bar">
-    <div class="status-pill">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span style="color:var(--ink)">Multi-Wave Orchestration Engine Operational</span>
-    </div>
-    <div style="display:flex; gap:16px;">
-      <span>Wave 1: Contracts [LOCKED]</span>
-      <span>Wave 2: Implementation [ISOLATED]</span>
-      <span>Wave 3: Proof [EXIT 0]</span>
-      <span style="color:var(--primary-ink); font-weight:700;">Zero Slop</span>
-    </div>
+    <span style="color:var(--ink)">The diagram replays a written example of a three-wave task. Its statuses are not live results. Log lines marked [harness] come from the last real session in this repository.</span>
   </div>
 
   <!-- NAVIGATION TABS -->
   <div class="nav-tabs" role="tablist" aria-label="Dashboard sections" onkeydown="onTabKeyDown(event)">
-    <button type="button" class="tab-btn active" id="tabbtn-swarm" role="tab" aria-selected="true" aria-controls="tab-swarm" data-tab="swarm" onclick="showTab('swarm', this)">Swarm Topology</button>
+    <button type="button" class="tab-btn active" id="tabbtn-swarm" role="tab" aria-selected="true" aria-controls="tab-swarm" data-tab="swarm" onclick="showTab('swarm', this)">Example run</button>
     <button type="button" class="tab-btn" id="tabbtn-benchmarks" role="tab" aria-selected="false" aria-controls="tab-benchmarks" data-tab="benchmarks" onclick="showTab('benchmarks', this)">Benchmarks & Purity Gate</button>
-    <button type="button" class="tab-btn" id="tabbtn-agents" role="tab" aria-selected="false" aria-controls="tab-agents" data-tab="agents" onclick="showTab('agents', this)">21 Autonomous Agents</button>
-    <button type="button" class="tab-btn" id="tabbtn-skills" role="tab" aria-selected="false" aria-controls="tab-skills" data-tab="skills" onclick="showTab('skills', this)">27 Production Skills</button>
+    <button type="button" class="tab-btn" id="tabbtn-agents" role="tab" aria-selected="false" aria-controls="tab-agents" data-tab="agents" onclick="showTab('agents', this)">Agents</button>
+    <button type="button" class="tab-btn" id="tabbtn-skills" role="tab" aria-selected="false" aria-controls="tab-skills" data-tab="skills" onclick="showTab('skills', this)">Skills</button>
     <button type="button" class="tab-btn" id="tabbtn-triage" role="tab" aria-selected="false" aria-controls="tab-triage" data-tab="triage" onclick="showTab('triage', this)">Triage Simulator</button>
   </div>
 
@@ -777,7 +764,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <span style="color:var(--architect)">WAVE 1: CONTRACTS</span>
             <span class="badge">Seam Locked</span>
           </div>
-          <div class="node-title">Architect · Data · Sentinel</div>
+          <div class="node-title">Architect, Data, Sentinel</div>
           <div class="node-body">3NF schema, UUIDv7, timingSafeEqual rule</div>
         </div>
 
@@ -787,7 +774,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <span style="color:var(--engineer)">WAVE 2: CODING</span>
             <span class="badge">Convergent</span>
           </div>
-          <div class="node-title">Engineer · Craft · Frontend</div>
+          <div class="node-title">Engineer, Craft, Frontend</div>
           <div class="node-body">Surgical implementation & 6 UI states</div>
         </div>
 
@@ -797,7 +784,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <span style="color:var(--verify)">WAVE 3: PROOF</span>
             <span class="badge" style="color:var(--success)">Exit Code 0</span>
           </div>
-          <div class="node-title">Verify · Deploy</div>
+          <div class="node-title">Verify, Deploy</div>
           <div class="node-body">Playwright E2E & AST proof</div>
         </div>
 
@@ -820,7 +807,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="telemetry-drawer">
         <div class="drawer-title">
           <span>ORCHESTRATOR HANDOFF DRAWER</span>
-          <span class="badge" style="color:var(--primary)">Live Log</span>
+          <span class="badge" style="color:var(--primary)">Log</span>
         </div>
         <div class="drawer-content" id="drawer-feed">
           <div class="handoff-box" id="active-handoff">
@@ -1450,8 +1437,8 @@ export function verifyWebhookSignature(rawBody: Buffer, ts: string, sig: string,
         { label: "Toggle Audio Synthesizer", group: "Actions", kbd: "A", run: () => toggleSound() },
         { label: "Switch Tab: Multi-Wave Swarm Topology", group: "Navigation", kbd: "1", run: () => showTab('swarm') },
         { label: "Switch Tab: Benchmarks & Purity Gate", group: "Navigation", kbd: "2", run: () => showTab('benchmarks') },
-        { label: `Switch Tab: ${agentCount} Autonomous Agents`, group: "Navigation", kbd: "3", run: () => showTab('agents') },
-        { label: `Switch Tab: ${skillCount} Production Skills Directory`, group: "Navigation", kbd: "4", run: () => showTab('skills') },
+        { label: `Switch Tab: ${agentCount} agents`, group: "Navigation", kbd: "3", run: () => showTab('agents') },
+        { label: `Switch Tab: ${skillCount} skills`, group: "Navigation", kbd: "4", run: () => showTab('skills') },
         { label: "Switch Tab: Live Reversibility Triage Simulator", group: "Navigation", kbd: "5", run: () => showTab('triage') },
         { label: "Test Scenario: Payment Webhook + DB Balance", group: "Triage", kbd: "Enter", run: () => { showTab('triage'); applyPreset(0); } },
         { label: "Test Scenario: Zero-Downtime DB Migration", group: "Triage", kbd: "Enter", run: () => { showTab('triage'); applyPreset(1); } },
@@ -1612,13 +1599,12 @@ export function verifyWebhookSignature(rawBody: Buffer, ts: string, sig: string,
     function syncDynamicCounts() {
       const sc = (skillsData || []).length;
       const ac = (agentsData || []).length;
-      const specCount = Math.max(0, ac - 1);
       const badge = document.getElementById('ecosystem-count-badge');
-      if (badge && sc && ac) badge.innerText = `${specCount} Specialists + 1 Orchestrator (${sc} Skills)`;
+      if (badge && sc && ac) badge.innerText = `${ac} agents, ${sc} skills`;
       const ab = document.getElementById('tabbtn-agents');
-      if (ab && ac) ab.innerText = `${ac} Autonomous Agents`;
+      if (ab && ac) ab.innerText = `${ac} agents`;
       const sb = document.getElementById('tabbtn-skills');
-      if (sb && sc) sb.innerText = `${sc} Production Skills`;
+      if (sb && sc) sb.innerText = `${sc} Skills`;
     }
 
     // Initialize

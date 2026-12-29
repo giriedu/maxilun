@@ -15,11 +15,15 @@ Usage:
   slopscan.py --contrast <fg> <bg>         WCAG contrast of two hex colours
 
 Scans .html .htm .css .scss .jsx .tsx .js .ts .vue .svelte .astro .gs.html .svg
+Visible words in markup are also checked by maxilun-content/scripts/prose_scan.py when
+that skill is installed next to this one (rules named prose-*). Locale .json files, and any
+.md or .txt file named directly, get the prose rules only.
 No dependencies. Exit code 1 when errors are found (or warnings with --strict).
 
 It only finds what can be found by pattern. Structure, hierarchy and taste
 need a person or a screenshot: see references/tells.md.
 """
+import importlib.util
 import json
 import os
 import re
@@ -31,6 +35,8 @@ SKIP_DIRS = {"node_modules", ".git", "dist", "build", ".next", "out",
              "vendor", "coverage", ".turbo", ".cache"}
 
 E, W, I = "error", "warn", "info"
+PROSE_EXT = (".html", ".htm", ".jsx", ".tsx", ".vue", ".svelte", ".astro")
+TEXT_EXT = (".md", ".mdx", ".txt", ".json")
 WEIGHT = {E: 6, W: 2, I: 1}
 
 COOL = r"(?:purple|violet|indigo|fuchsia|pink|blue|sky|cyan)"
@@ -106,7 +112,7 @@ LINE_RULES = [
      re.compile(r"lorem ipsum|john doe|jane doe|example@(?:email|example)\.com|\b123[,.]456\b|"
                 r"\bcontoh\s+(?:siswa|alumni|wali|pengguna|user|guru|sekolah|warga|pasien|pelanggan)\s+[a-z0-9]\b|"
                 r"\(placeholder\)|\b08\d{2}-x{3,}-x{3,}\b", re.I),
-     "robotic placeholder data left in", "use realistic locale-authentic names (e.g. Raka Pratama, Nadia Kusuma) and a real geometric mark; place sample disclaimer in doc metadata if needed"),
+     "robotic placeholder data left in", "use names that fit the region and age of the real users, different ones on each project, and label the data as sample once on screen"),
     ("generic-button", I,
      re.compile(r">\s*(?:Submit|Click here|OK)\s*</(?:button|a)>", re.I),
      "generic button label", "verb + object, e.g. 'Simpan data siswa'"),
@@ -181,6 +187,15 @@ TW_HUE = re.compile(r"(?:bg|text|border|from|to|via|ring|fill|stroke)-"
 TOKEN_OPEN = re.compile(
     r"(?::root|@theme(?:\s+[\w-]+)*|(?:html|body)?(?:\.(?:dark|light)|\[data-(?:theme|mode)[^\]]*\])+)\s*\{", re.I)
 COLOUR_LIT = re.compile(r"#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b|\b(?:oklch|hsla?)\([^)]*\)", re.I)
+
+
+def _strip_drawings(text: str) -> str:
+    """Remove scripts that paint on a canvas: a drawn shirt or sky has its own colours, like an image file."""
+    if re.search(r"<script\b", text, re.I):
+        return re.sub(r"<script\b[^>]*>(?:(?!</script>).)*?\.getContext\((?:(?!</script>).)*</script>", "", text, flags=re.I | re.S)
+    if ".getContext(" in text and not re.search(r"className\s*=|<style\b", text):
+        return ""
+    return text
 
 
 def _strip_token_blocks(text: str) -> str:
@@ -371,6 +386,32 @@ def _showcase_pass(text, lines, findings, add):
             "oversize display type", SHOWCASE_HINT)
 
 
+def _load_prose():
+    """The prose rules belong to maxilun-content; without that skill the UI rules run alone."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    target = os.path.join(here, "..", "..", "maxilun-content", "scripts", "prose_scan.py")
+    if not os.path.isfile(target):
+        return None
+    spec = importlib.util.spec_from_file_location("maxilun_prose_scan", target)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+PROSE = _load_prose()
+
+
+def scan_prose(path):
+    if PROSE is None:
+        return []
+    try:
+        with open(path, encoding="utf-8", errors="ignore") as fh:
+            text = fh.read()
+    except OSError:
+        return []
+    return [dict(f, rule="prose-" + f["rule"]) for f in PROSE.scan_text(text, path)]
+
+
 def scan_file(path, register="utility", require_motion=False, require_scroll=False):
     findings, stats = [], {}
     try:
@@ -432,7 +473,12 @@ def scan_file(path, register="utility", require_motion=False, require_scroll=Fal
             "%d spacing values off the 4px grid (first: %s)" % (len(offgrid), offgrid[0][1]),
             "use steps from the spacing tokens")
 
-    used = {re.sub(r"\s+", "", c.lower()) for c in COLOUR_LIT.findall(_strip_token_blocks(text))}
+    if "MAXILUN-STARTER-TOKENS" in raw_text:
+        ln = raw_text[:raw_text.index("MAXILUN-STARTER-TOKENS")].count("\n") + 1
+        add("starter-tokens", W, ln, "the scaffold's stand-in palette is still in place",
+            "write the Brief, replace the token block from it, then delete the marker comment")
+
+    used = {re.sub(r"\s+", "", c.lower()) for c in COLOUR_LIT.findall(_strip_token_blocks(_strip_drawings(text)))}
     if len(used) > 14:
         add("colour-sprawl", W, 1, "%d distinct colours hard-coded outside token blocks" % len(used),
             "reduce to ramp roles + one accent + status; declare colours as tokens; do not delete tokens to pass")
@@ -861,7 +907,9 @@ def collect(paths):
             for root, dirs, names in os.walk(p):
                 dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
                 for nm in names:
-                    if nm.lower().endswith(EXT) and not nm.endswith(".min.js") \
+                    wording = PROSE and nm.lower().endswith(".json") and PROSE.is_wording_file(
+                        os.path.join(os.path.relpath(root, p), nm))
+                    if (wording or nm.lower().endswith(EXT)) and not nm.endswith(".min.js") \
                             and not nm.endswith(".min.css"):
                         files.append(os.path.join(root, nm))
         else:
@@ -931,44 +979,58 @@ def main(argv):
         print("no UI source files found")
         return 2
 
+    text_files = [f for f in files if f.lower().endswith(TEXT_EXT)]
+    files = [f for f in files if f not in text_files]
+    if text_files and PROSE is None:
+        print("prose rules unavailable: install maxilun-content next to maxilun-craft", file=sys.stderr)
+        if not files:
+            return 2
+
     findings, agg = [], {"motion": False, "tactile_motion": False, "motion_choreo": False,
                          "motion_stateful": False, "motion_tactile_ctrl": False, "motion_scroll": False,
                          "reduced": False, "interactive": False, "focus": False, "tokens": False}
     for f in files:
         fs, st = scan_file(f, register, require_motion=require_motion, require_scroll=require_scroll)
         findings += fs
+        if f.lower().endswith(PROSE_EXT) or (PROSE and PROSE.is_wording_file(f)):
+            # The older hype rule covers some of the same phrases; report each line once.
+            hype = {x["line"] for x in fs if x["rule"] == "hype"}
+            findings += [x for x in scan_prose(f) if not (x["rule"] == "prose-hype" and x["line"] in hype)]
         for k in agg:
             agg[k] = agg[k] or st.get(k, False)
+
+    for f in text_files:
+        findings += scan_prose(f)
 
     def project(rule, level, msg, fix):
         findings.append({"file": "(project)", "line": 0, "rule": rule, "level": level,
                          "message": msg, "fix": fix, "sample": ""})
-    all_svg = all(f.lower().endswith(".svg") for f in files)
+    no_ui = all(f.lower().endswith(".svg") for f in files)
     has_per_file_rm_warn = any(f["rule"] == "no-reduced-motion" for f in findings)
     has_project_deep_motion = agg["motion_tactile_ctrl"] and (agg["motion_choreo"] or agg["motion_stateful"])
-    if not all_svg and require_motion and agg["interactive"] and not has_project_deep_motion:
+    if not no_ui and require_motion and agg["interactive"] and not has_project_deep_motion:
         if not any(f["rule"] in ("shallow-motion", "insufficient-motion-depth") for f in findings):
             project("missing-requested-motion", E,
                     "screen motion requested but missing tactile feedback or state/entrance motion",
                     "pair control feedback with a meaningful transition, then replay both with reduced motion")
-    if not all_svg and require_scroll and not agg["motion_scroll"]:
+    if not no_ui and require_scroll and not agg["motion_scroll"]:
         project("missing-scroll-motion", E,
                 "user requested scroll animations (--require-scroll) but no scroll-driven or viewport-reveal primitives were found",
                 "add scroll progress / sticky header morph (useScroll/useTransform or animation-timeline: scroll()) and viewport-triggered section/list reveals (whileInView / IntersectionObserver / ScrollTrigger) with prefers-reduced-motion")
-    if not all_svg and agg["motion"] and not agg["reduced"] and not has_per_file_rm_warn:
+    if not no_ui and agg["motion"] and not agg["reduced"] and not has_per_file_rm_warn:
         project("no-reduced-motion", W, "motion present but no reduced-motion handling",
                 "add the global prefers-reduced-motion guard")
-    if not all_svg and agg["interactive"] and not agg["focus"]:
+    if not no_ui and agg["interactive"] and not agg["focus"]:
         project("no-focus-style", W, "interactive elements but no focus styles found",
                 "add a visible :focus-visible ring")
-    if not all_svg and not agg["tokens"]:
+    if not no_ui and not agg["tokens"]:
         project("no-tokens", W, "no design tokens found (custom properties or theme)",
                 "lock tokens before components: references/tokens.md")
 
     counts = {lvl: sum(1 for f in findings if f["level"] == lvl) for lvl in (E, W, I)}
     score = max(0, 100 - sum(WEIGHT[f["level"]] for f in findings))
     if as_json:
-        print(json.dumps({"files": len(files), "score": score, "counts": counts,
+        print(json.dumps({"files": len(files) + len(text_files), "score": score, "counts": counts,
                           "findings": findings}, indent=2, ensure_ascii=True))
     else:
         order = {E: 0, W: 1, I: 2}
@@ -978,7 +1040,7 @@ def main(argv):
             print("      %s%s" % (f["message"], ("  [" + f["sample"] + "]") if f["sample"] else ""))
             print("      -> %s" % f["fix"])
         print("\n%d files | %d errors, %d warnings, %d notes | score %d/100" % (
-            len(files), counts[E], counts[W], counts[I], score))
+            len(files) + len(text_files), counts[E], counts[W], counts[I], score))
         if not findings:
             print("Nothing mechanical found. Now do the tests that need eyes: "
                   "squint, swap, greyscale, keyboard, narrow, states.")

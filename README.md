@@ -130,7 +130,7 @@ Structured by real-world software engineering lifecycle — from foundational ar
 | 10 | `maxilun-insight` | Performance Diagnostics — CPU/memory/DB profiling, distributed tracing, leak detection | `/maxilun-insight`, `/msal-audit` |
 | 11 | `maxilun-deploy` | Cloud & Operations — CI/CD pipelines, multi-stage Docker, zero-downtime rollouts | `/maxilun-deploy` |
 | 12 | `maxilun-docsmith` | Technical Specs & Documentation — Feature PRDs/RFCs, OpenAPI 3.1/AsyncAPI contracts, ADRs, runbooks, `llms.txt` | `/maxilun-docsmith`, `/msal-docs` |
-| 13 | `maxilun-craft` | UI/UX Craft & Brand Identity — directional tuning vocabulary (`bolder`, `quieter`, `typeset`, `polish`, `harden`, `shape`), 50 Hallmark aesthetic themes, Hue OKLCH brand token model, 220+ component ecosystem vault, `slopscan.py` proof gate, OKLCH ramps, WCAG contrast, 100 design references, SVG logo suite | `/maxilun-craft`, `/msal-ui`, `bolder`, `quieter`, `typeset`, `polish`, `harden`, `shape`, `hallmark`, `hue` |
+| 13 | `maxilun-craft` | UI/UX Craft & Brand Identity — directional tuning vocabulary (`bolder`, `quieter`, `typeset`, `polish`, `harden`, `shape`), 50 Hallmark aesthetic themes, Hue OKLCH brand token model, 220+ component ecosystem vault, `slopscan.py` proof gate, `design_engine.py` (rendered-page measurement, worst-case data, likeness to templates and past projects, saved taste rules), OKLCH ramps, WCAG contrast, 100 design references, SVG logo suite | `/maxilun-craft`, `/msal-ui`, `bolder`, `quieter`, `typeset`, `polish`, `harden`, `shape`, `hallmark`, `hue` |
 | 14 | `maxilun-motion` | Motion Design — interactive browser animation, complete WebGL 3D scenes, camera choreography, reference-led art direction, motion storyboards, preview review, and accessible fallbacks | `/maxilun-motion`, `3D scene`, `immersive website`, `Three.js`, `WebGL`, `motion-led website` |
 | 15 | `maxilun-cinecode` | Programmatic Video — code-driven MP4/WebM/GIF, React frame compiler, data-driven batch pipelines | `/maxilun-cinecode` |
 | 16 | `maxilun-diagrams` | System Visualization — C4, sequence, Event Storming, data-flow diagrams via Mermaid | `/maxilun-diagram`, `/maxilun-diagrams` |
@@ -149,7 +149,7 @@ Structured by real-world software engineering lifecycle — from foundational ar
 | 29 | `maxilun-blender` | Staged 3D Scene Synthesis — 10-pass Blender 4.2+/5.x lookdev & animation, watertight manifold topology, AgX renders, headless CLI/MCP safety, and `scene_gate.py` auditor | `/maxilun-blender`, `blender`, `bpy`, `lookdev` |
 | 30 | `maxilun-growth` | Growth & Marketing Strategy — evidence-based SOSTAC planning, ICP/positioning, CRO funnel experiments, pricing tiers, retention loops, and canonical UTM/GA4 attribution | `/maxilun-growth`, `SOSTAC`, `CRO`, `GTM launch` |
 | 31 | `maxilun-studio` | Commercial Creative Production — multi-platform campaign graphics & `campaign_qc.py` gate, product/offer discovery, tailored client proposals, and webinar run-of-shows | `/maxilun-studio`, `campaign graphics`, `client proposal`, `webinar` |
-| 32 | `maxilun-mascot-ui` | Mascot-Led Android UI/UX — original mascot character direction, pose/safe-area system, and per-page/state role matrix with handoff to `maxilun-craft` and `maxilun-mobile` | `/maxilun-mascot-ui`, `mascot ui`, `android mascot`, `character system` |
+| 32 | `maxilun-mascot-ui` | Mascot-Led Android and Web UI/UX — original mascot character direction, living web characters, pose/safe-area system, and per-page/state role matrix with handoff to `maxilun-craft` and `maxilun-mobile` | `/maxilun-mascot-ui`, `mascot ui`, `android mascot`, `character system` |
 
 ---
 
@@ -244,6 +244,7 @@ On OMP/Troupe, the agents install to `~/.omp/agent/agents`.
 |---|---|
 | [docs/INSTALL.md](docs/INSTALL.md) | Comprehensive installation guides, one-line scripts & verification |
 | [docs/SKILLS.md](docs/SKILLS.md) | Triggers, capabilities, and parameters for all 32 skills |
+| [docs/MAXILUN_ARCHITECTURE.md](docs/MAXILUN_ARCHITECTURE.md) | Architecture, the source of truth for each fact, and links to the agent and skill registries (Indonesian) |
 | [docs/AGENTS.md](docs/AGENTS.md) | 21 autonomous agents (1 orchestrator + 20 specialists), tool permissions & subagent protocols |
 | [docs/ENGINES.md](docs/ENGINES.md) | Four Always-On Engines and three Operating Protocols |
 | [docs/EXAMPLES.md](docs/EXAMPLES.md) | Real-world engineering scenarios & multi-specialist Wave Patterns |
@@ -264,7 +265,7 @@ On OMP/Troupe, the agents install to `~/.omp/agent/agents`.
 
 Maxilun follows [Semantic Versioning](https://semver.org/) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every release is validated against all 32 skills, 21 autonomous agents, Knowledge Graph scanners, UI Purity Linter, Blender/Studio gates, and harness integration tests via `python scripts/test-suite.py`.
 
-- **Latest Stable**: `v1.3.0` — see [CHANGELOG.md](CHANGELOG.md) for full release notes and `[Unreleased]` additions (`31` skills, `21` autonomous agents, `maxilun-blender` + `scene_gate.py`, `maxilun-growth`, `maxilun-studio` + `campaign_qc.py`, cross-bot portability contract, navbar/hero/font/motion `slopscan.py` gates, Shared Agent Bus, `maxilun-kg` MCP, and `OutputCompressor`).
+- **Latest Stable**: `v1.3.0` — see [CHANGELOG.md](CHANGELOG.md) for full release notes and `[Unreleased]` additions (`32` skills, `21` autonomous agents, `maxilun-blender` + `scene_gate.py`, `maxilun-growth`, `maxilun-studio` + `campaign_qc.py`, cross-bot portability contract, navbar/hero/font/motion `slopscan.py` gates, Shared Agent Bus, `maxilun-kg` MCP, and `OutputCompressor`).
 - **Release Pipeline**: See [docs/RELEASE.md](docs/RELEASE.md) and [GitHub Releases](https://github.com/giriedu/maxilun/releases).
 
 ---

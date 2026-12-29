@@ -5,7 +5,8 @@ description: >
   observability, zero-downtime releases, ingress/TLS hardening, and database backup and
   disaster recovery. Use it for any DevOps or infrastructure task.
   Triggers: "/maxilun-deploy", "CI/CD", "Docker", "pipeline", "monitoring", "deployment",
-  "SSL", "backup database", "database backup", "environment variables".
+  "SSL", "backup database", "database backup", "environment variables", "VPS", "systemd",
+  "mail server", "server email", "DKIM", "DMARC".
 metadata:
   version: "1.3.0"
   ecosystem: maxilun
@@ -24,6 +25,7 @@ metadata:
     - references/index.md
     - references/container-pipeline-hardening.md
     - references/release-dr-observability.md
+    - references/vps-and-mail-server.md
 ---
 
 # Maxilun Deploy: Deployment & Operations Engineering
@@ -32,7 +34,7 @@ Design and maintain deterministic CI/CD pipelines, minimal container images, saf
 
 ## Skill Contract
 
-- **Owns**: CI/CD workflows, container builds, runtime environment configuration, ingress/TLS/WAF operations, observability, release/rollback orchestration, and backup/recovery procedures.
+- **Owns**: CI/CD workflows, container builds, runtime environment configuration, ingress/TLS/WAF operations, observability, release/rollback orchestration, backup/recovery procedures, VPS host operations, and self-hosted mail servers.
 - **Does not own**: application authentication/authorization logic, product feature code, or search-engine crawl directives.
 - **Inputs**: runtime topology, build/test scripts, hosting constraints, secret store interfaces, and SLO/RTO/RPO targets.
 - **Outputs**: executable pipeline definitions, hardened container configs, operational runbooks, and rollback/recovery verification steps.
@@ -157,6 +159,10 @@ CMD ["node", "server.js"]
 - **Backup architecture**: Combine a daily *full backup*, *encrypted at rest*, with continuous transaction log archiving (WAL/binlog) for *Point-in-Time Recovery* (PITR), stored in a separate region/account.
 - **Automated restore verification**: A backup with no restore-test evidence counts as no backup. Schedule a periodic automated *restore* test into an isolated instance to validate backup integrity and measure whether **RTO** (*Recovery Time Objective*) and **RPO** (*Recovery Point Objective*) are met.
 - **Incident runbook & failover**: Document the primary-to-replica failover steps, the post-recovery consistency verification, and the incident communication path together with `maxilun-docsmith`.
+
+## 8. VPS Hosts & Mail Servers
+
+For a single Linux host or a domain's own mail server, follow `references/vps-and-mail-server.md`. Keep a working SSH session while changing SSH or the firewall. Check outbound port 25 and reverse DNS before installing mail, publish exactly one SPF record, and start DMARC at `p=none`. Changing DNS or sending a test message needs the user's approval.
 
 ## Related Skills
 

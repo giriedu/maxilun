@@ -30,7 +30,7 @@ metadata:
 
 # Maxilun Content: Product Copywriting, UX Microcopy & Scriptwriting
 
-Owns long-form product and technical marketing copy, a brand voice free of AI clichés, and evidence-based video narration/TTS scripts. Interface words (labels, buttons, empty states, error text) belong to `maxilun-craft`.
+Owns long-form product and technical marketing copy, brand voice, and evidence-based video narration/TTS scripts. Text starts from facts only this product has; without them it gets shorter, not vaguer. Interface words (labels, buttons, empty states, error text) belong to `maxilun-craft`.
 
 ## Skill Contract
 
@@ -56,6 +56,8 @@ Explicit user instructions and project rule files take precedence; no section of
 ## 1. Domain Overrides & Purity Gate
 
 - **Purity & Identity Swap Test**: Read `references/index.md` and `../maxilun/references/purity-catalog.md`. Replace empty superlative claims with concrete facts and real mechanisms. Run every draft through the **Identity Swap Test**: swap the product name for a competitor's; if the sentence still reads as generic, rewrite it with a specific feature or a verified number (`[CONFIRMED]`), or mark a metric that is not yet available with `[UNCERTAIN: needs actual data]`.
+- **Facts before sentences**: Collect the facts in `references/human-prose-discipline.md` §1 before drafting. Fewer than three means asking in one grouped message, or delivering a shorter text with `[NEEDS DATA: ...]` gaps listed. Never invent a number, customer, quote, or anecdote to make copy feel human.
+- **Prose gate**: Before delivery run `<python> "<skill-dir>/scripts/prose_scan.py" <file>` (`-` reads stdin). Errors block delivery; each warning is fixed or justified. Then do the read-aloud, swap, and fact checks in §7 of that file. The scan judges wording, not truth or authorship, so never report it as proof that text is "human" or will pass an AI detector.
 - **Surface-based length calibration**: A brevity target is a clarity guideline calibrated to the screen context, not a rigid mechanical word limit. Prefer a short verb + object on CTA buttons, a clear problem + recovery step in error messages/toasts, and headlines and narration that scan easily within the visual space or reading duration.
 - **Copy systems**: For end-of-article CTAs, opening hooks and titles, house prose guides (`PROSE.md`), and tone-of-voice guides (`TONE.md`), read `references/copywriting-systems.md`; sentence-level cleanup stays in `references/human-prose-discipline.md`.
 
@@ -84,6 +86,7 @@ flowchart LR
 ### 3.1 Localization Calibration by Audience & Technical Context
 - **i18n system**: Follow the project's existing localization architecture. Do not mix English into error messages in an Indonesian-language interface, except for technical terms/code symbols that are intentionally left untranslated.
 - **Form of address & tone**: Match the product segment. In Indonesian, use *"Anda"* (formal "you") for B2B/enterprise/financial products and *"kamu"* (informal "you") for consumer/creative products when it fits the brand character.
+- **Natural Indonesian**: `references/human-prose-discipline.md` §5 covers nominalised verbs (`melakukan pembayaran`), translated English (`memiliki`, `merupakan sebuah`), particles, and register. Slang added to look human is rejected as well.
 - **Currency, time zone, payments & phone numbers**: Format for the target market and technical context. For a domestic Indonesian audience, use familiar local formats (`Rp 150.000/bulan`, time zones `WIB/WITA/WIT`, local payment methods the product actually supports, and the display format `0812-xxxx-xxxx`). For a global product, an E.164 input form, or a `wa.me/` link, use international formats (`+62812...`, `UTC`/ISO-8601, or the relevant market currency) through `Intl.NumberFormat` and `Intl.DateTimeFormat`.
 
 ### 3.2 Translation Cliché Filter → Natural Indonesian
@@ -92,7 +95,7 @@ The copy below is example UI copy for an Indonesian-language product; the Englis
 
 | Generic Cliché (Rejected) | Natural Alternative (Use) | Reason for the Fix |
 |---|---|---|
-| "Solusi mutakhir untuk optimalisasi produktivitas tim" ("An advanced solution for optimizing team productivity") | "Pangkas waktu review kode tim dari 2 hari menjadi 30 menit" ("Cut team code review time from 2 days to 30 minutes") | Replaces abstract jargon with a measurable outcome |
+| "Solusi mutakhir untuk optimalisasi produktivitas tim" ("An advanced solution for optimizing team productivity") | "Pangkas waktu review kode tim dari 2 hari menjadi 30 menit" ("Cut team code review time from 2 days to 30 minutes") | A measurable outcome, usable only when the team really measured it |
 | "Platform terintegrasi yang memberdayakan bisnis Anda" ("An integrated platform that empowers your business") | "Kelola stok, pesanan, dan faktur pajak di satu dasbor" ("Manage stock, orders, and tax invoices in one dashboard") | Names real work objects, not a corporate verb |
 | "Pengiriman laporan dapat dilakukan secara otomatis" ("Report delivery can be performed automatically") | "Laporan terkirim otomatis setiap Senin pukul 08.00 WIB" ("Reports send automatically every Monday at 08.00 WIB") | Active voice is more direct than a passive nominalization |
 | "Untuk informasi lebih lanjut, silakan hubungi kami" ("For further information, please contact us") | "Tanyakan skema enterprise via WhatsApp" ("Ask about the enterprise plan via WhatsApp") | States the channel and the purpose of contact directly |

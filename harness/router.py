@@ -46,6 +46,109 @@ class RoutingDecision:
         return "\n".join(lines)
 
 
+def _words(*terms: str) -> "re.Pattern[str]":
+    return re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(t) for t in terms) + r")(?![\w-])")
+
+
+# Another specialist owns the result even when a word from DOMAIN_ROUTES appears.
+_OTHER_OWNER = _words(
+    "n8n", "figcraft", "archify", "100x", "diagram", "mermaid", "rust", "android", "ios", "flutter",
+    "godot", "unity", "unreal", "game", "blender", "video", "remotion", "poster", "carousel", "proposal",
+    "webinar", "copywriting", "mikrotik", "rag", "webhook", "font", "tipografi",
+)
+_SECURITY = _words(
+    "security", "keamanan", "hardening", "oauth", "jwt", "csrf", "xss", "enkripsi", "secret", "totp",
+    "login", "sso", "password", "auth", "autentikasi", "otorisasi",
+)
+_SCREEN = _words(
+    "dashboard", "landing page", "website", "halaman", "halaman web", "tampilan", "redesign", "redesain",
+    "rombak", "ui", "ux", "hero", "slide", "presentasi",
+)
+_OPERATE = _words("deploy", "pasang", "setup", "install", "konfigurasi", "hosting", "rilis")
+_METRIC = _words("kpi", "oee", "lintas divisi", "metrik bisnis", "business metric", "business metrics")
+
+# (pattern, owner, companions, reference, rationale, first check). First match wins.
+DOMAIN_ROUTES = [
+    (_words("mail server", "email server", "server email", "server mail", "postfix", "dovecot", "mailcow", "dkim", "dmarc"),
+     "maxilun-deploy", ("maxilun-sentinel",), "vps-and-mail-server.md",
+     "Self-hosted mail: DNS, TLS, relay policy, and delivery diagnosis.",
+     "Confirm outbound port 25, reverse DNS, and existing senders before installing."),
+    (_words("opc ua", "opc-ua", "plc", "scada", "iot gateway", "gateway iot", "modbus gateway", "gateway modbus", "aktuator", "actuator"),
+     "maxilun-iot", (), "gateway-and-actuation.md",
+     "Industrial gateway mapping or actuator commands with a safe state.",
+     "Start read-only; confirm register map, units, limits, and safe state."),
+    (_words("robot", "robotika", "robotics", "ros 2", "ros2", "slam", "urdf", "nav2", "moveit"),
+     "maxilun-iot", (), "robotics-control-and-perception.md",
+     "Robot control, navigation, or perception software.",
+     "Settle frames, units, timestamps, and QoS before tuning control."),
+    (_words("lora", "qlora", "fine-tuning", "fine tuning", "finetuning", "fine-tune", "finetune", "melatih model", "latih model"),
+     "maxilun-ai", (), "local-model-training.md",
+     "Changing language-model weights with a measured comparison to the base.",
+     "Confirm training beats retrieval or prompting for this need; score the base model first."),
+    (_words("machine learning", "deep learning", "mlops", "xgboost", "scikit-learn", "pytorch", "tensorflow", "forecasting",
+            "anomaly detection", "deteksi anomali", "model registry", "drift model", "model drift"),
+     "maxilun-ai", (), "machine-learning-lifecycle.md",
+     "Training, evaluating, or operating a model built on project data.",
+     "Define the decision, split by time or group, and build a baseline."),
+    (_words("9router", "openrouter", "litellm", "ollama", "vllm", "llama.cpp", "gemini api", "vertex ai", "model lokal",
+            "local model", "llm gateway", "model gateway", "provider ai"),
+     "maxilun-ai", (), "model-gateways-and-local-inference.md",
+     "Model provider adapter, gateway, or local inference runtime.",
+     "Identify the access path and installed version; name one owner for retries."),
+    (_words("runtime agen", "agent runtime", "memori agen", "agent memory", "brain agen", "agent brain", "mcp server", "server mcp",
+            "tool calling", "function calling", "orkestrasi agen", "agent orchestration"),
+     "maxilun-ai", (), "agent-runtime-and-memory.md",
+     "Runtime, memory, or tools of an agent that is part of the product.",
+     "Separate policy, memory, planner, runtime, and executor; decide how a timed-out write is reconciled."),
+    (_words("vb.net", "vbnet", "winforms", "visual basic"),
+     "maxilun-desktop", (), "vbnet-and-legacy-modernization.md",
+     "VB.NET desktop maintenance.",
+     "Read TargetFramework, platform bitness, and drivers before editing."),
+    (re.compile(r"(?:migrasi|modernisasi|migrate|moderni[sz]e|pindah)\b.*\b(?:powerbuilder|aplikasi lama|legacy|foxpro|delphi)\b"),
+     "maxilun-desktop", ("maxilun-architect",), "vbnet-and-legacy-modernization.md",
+     "Staged replacement of a legacy desktop system.",
+     "Capture present behaviour with real examples and name one writer per table."),
+    (_words("etl", "elt", "cdc", "data pipeline", "pipeline data", "backfill", "data warehouse", "sinkronisasi database"),
+     "maxilun-data", (), "data-pipelines.md",
+     "Ingestion, incremental load, backfill, or database sync.",
+     "Fix grain, key, cursor, and delete handling before writing the load."),
+    (_words("definisi kpi", "rumus kpi", "kpi definition", "rumus oee", "definisi metrik", "metric definition"),
+     "maxilun-data", (), "kpi-metric-contracts.md",
+     "Business metric definition and reconciliation.",
+     "Write formula, grain, period, source, and owner for each metric."),
+    (_words("vps", "systemd", "ufw"),
+     "maxilun-deploy", (), "vps-and-mail-server.md",
+     "Linux host operation for a small team.",
+     "Confirm the host, back up its configuration, and keep the SSH session open."),
+    (_words("golang", "go service", "service go", "layanan go", "konektor api", "api connector"),
+     "maxilun-engineer", (), "go-services-and-api-connectors.md",
+     "Go service or third-party API client.",
+     "Read go.mod or the provider contract; decide timeout, retry owner, and idempotency."),
+    (_words("roadmap", "peta jalan", "sop", "standard operating procedure", "handover", "serah terima"),
+     "maxilun-docsmith", (), "roadmap-sop-handover.md",
+     "Roadmap, operating procedure, or handover document.",
+     "Collect owners, capacity, and fixed dates; mark unknowns instead of inventing them."),
+]
+
+
+def match_domain(p: str):
+    """Return the DOMAIN_ROUTES entry that owns the lower-cased request, or None."""
+    if _OTHER_OWNER.search(p):
+        return None
+    for entry in DOMAIN_ROUTES:
+        if not entry[0].search(p):
+            continue
+        owner = entry[1]
+        # Mail and host setup mention passwords and hardening routinely; an audit of them does not stay there.
+        if _SECURITY.search(p) and (owner != "maxilun-deploy" or "audit" in p):
+            return None
+        # A screen about robots is still a screen; a website being put on a server is not.
+        if _SCREEN.search(p) and not (owner == "maxilun-desktop" or (owner == "maxilun-deploy" and _OPERATE.search(p))):
+            return None
+        return entry
+    return None
+
+
 class MaxilunRouter:
     """Deterministic routing and decision reversibility classifier."""
 
@@ -106,9 +209,11 @@ class MaxilunRouter:
         ))
         mascot_requested = mascot_mentioned and not mascot_negated
         mascot_skill_named = "maxilun-mascot-ui" in p
+        living_screen = not mascot_negated and any(k in p for k in [
+            "karakter hidup", "maskot hidup", "living character", "living mascot", "character-led"])
+        mascot_requested = mascot_requested or living_screen
         mascot_direction_only = (
-            android_request
-            and mascot_requested
+            mascot_requested
             and any(k in p for k in [
                 "character direction", "page-role matrix", "character system",
                 "mascot system", "mascot ui", "desain maskot", "sistem karakter",
@@ -128,6 +233,11 @@ class MaxilunRouter:
                 companions.append("maxilun-engineer")
             elif any(k in p for k in ["defensif", "crypto", "hardening", "dpop"]):
                 companions.append("maxilun-sentinel")
+
+        elif match_domain(p):
+            _, owner, extra, reference, rationale, first_check = match_domain(p)
+            companions.extend(extra)
+            pre_flight = f"Read {owner}/references/{reference}. {first_check}"
 
         elif (
             security_work or (not auth_ui and (auth_surface or "auth" in p))
@@ -213,9 +323,11 @@ class MaxilunRouter:
 
         elif mascot_skill_named or mascot_direction_only:
             owner = "maxilun-mascot-ui"
-            rationale = "Original mascot character direction and per-page/state character role matrix for mascot-led Android apps."
-            companions.extend(["maxilun-craft", "maxilun-mobile"])
+            rationale = "Original mascot character direction and per-page/state character role matrix for mascot-led Android and web apps."
+            companions.extend(["maxilun-craft", "maxilun-mobile"] if android_request or mascot_skill_named else ["maxilun-craft", "maxilun-motion", "maxilun-frontend"])
             pre_flight = "Inspect existing app screens/assets first; define one original character sheet and page-role matrix with state variations and accessibility semantics, then hand off visual system to maxilun-craft and Android engineering to maxilun-mobile."
+            if not android_request:
+                pre_flight = "Read maxilun-mascot-ui/references/living-character.md; choose an object from the product's own world, write the state-to-mood table, then draw it on assets/living-character.js. Visual system stays with maxilun-craft."
 
         elif match_tokens(["campaign graphics", "social carousel", "poster layout", "desain poster", "konten sosmed", "multi-platform export", "client proposal", "buat proposal", "proposal proyek", "freelance proposal", "webinar", "buat webinar", "digital product plan", "product discovery"]):
             owner = "maxilun-studio"
@@ -226,7 +338,7 @@ class MaxilunRouter:
             if any(k in p for k in ["utm", "launch", "funnel", "pricing"]):
                 companions.append("maxilun-growth")
 
-        elif auth_ui or hero or ui_review or micro or any(k in p for k in ["landing page", "desain ui", "redesign", "redesain", "rombak", "revamp", "overhaul", "ganti ui", "komponen ui", "sistem desain", "tampilan", "dashboard", "halaman web", "website", "company profile", "portofolio", "portfolio", "logo svg", "brand identity", "ganti tema", "ubah tema", "tema baru"]):
+        elif auth_ui or hero or ui_review or micro or any(k in p for k in ["belajar interaktif", "pembelajaran interaktif", "interactive lesson", "landing page", "desain ui", "redesign", "redesain", "rombak", "revamp", "overhaul", "ganti ui", "komponen ui", "sistem desain", "tampilan", "dashboard", "halaman web", "website", "company profile", "portofolio", "portfolio", "logo svg", "brand identity", "ganti tema", "ubah tema", "tema baru"]):
             owner = "maxilun-craft"
             rationale = "Domain-authentic visual design, OKLCH tokens, 6 UI states, or brand assets."
             pre_flight = "Select Archetype from references/design-archetypes.md, select matching design systems from references/design-md/, and verify tokens."
@@ -237,7 +349,7 @@ class MaxilunRouter:
             is_website_intent = not auth_ui and (match_tokens(["landing page", "company profile",
                 "portofolio", "portfolio"]) or (not operational and match_tokens(["website", "halaman web"])))
             is_ui_intent = auth_ui or hero or ui_review or is_website_intent or any(k in p for k in [
-                "redesign", "redesain", "rombak", "revamp", "overhaul",
+                "belajar interaktif", "pembelajaran interaktif", "interactive lesson", "redesign", "redesain", "rombak", "revamp", "overhaul",
                 "ganti ui", "tampilan baru", "ganti tema", "ubah tema",
                 "tema baru", "desain ulang", "buat ui", "bikin ui",
                 "buat halaman", "bikin halaman", "dashboard baru"
@@ -265,10 +377,15 @@ class MaxilunRouter:
                 companions.append("maxilun-mobile")
                 if mascot_requested:
                     companions.append("maxilun-mascot-ui")
+            elif mascot_requested:
+                companions.append("maxilun-mascot-ui")
+                pre_flight += " Load maxilun-mascot-ui/references/living-character.md: the character comes from the product's own world and reacts to its data."
             if local_feedback:
                 pre_flight = "Keep the existing layout, tokens and register."
             if wants_motion:
                 companions.append("maxilun-motion")
+                if micro or match_tokens(["interactive", "interaktif"]):
+                    pre_flight += " Follow maxilun-motion/references/hands-on-interaction.md: a working task first, a consequence while moving, one meaning per micro-interaction."
                 pre_flight += " Test interruption, keyboard, touch and reduced motion with maxilun-motion/references/interaction-proof.md."
             if is_ui_intent or wants_motion:
                 companions.append("maxilun-verify")
@@ -292,7 +409,7 @@ class MaxilunRouter:
                 if wants_motion and wants_scroll:
                     pre_flight += " Load maxilun-motion/references/scroll-spines-and-transitions.md."
                     flags += " --require-scroll"
-                pre_flight += f" Gate with slopscan.py{flags}."
+                pre_flight += f" Gate with slopscan.py{flags}, then design_engine.py gate on the rendered page."
 
         elif any(k in p for k in ["app router", "rsc", "server component", "server action", "next.js", "nextjs", "hydration", "flight"]):
             if any(k in p for k in ["halaman", "landing", "tampilan", "ui", "dashboard", "web", "desain"]):
@@ -420,6 +537,10 @@ class MaxilunRouter:
             owner = "maxilun-knowledge-graph"
             rationale = "Codebase symbol lookup, call hierarchy mapping, or dependency graph generation."
             pre_flight = "Query maxilun-out/graph.json cache or run python cli.py scan."
+
+        if owner == "maxilun-craft" and _METRIC.search(p) and "maxilun-data" not in companions:
+            companions.insert(0, "maxilun-data")
+            pre_flight += " Define each metric first with maxilun-data/references/kpi-metric-contracts.md."
 
         # Council Mode Detection
         fullstack = bool(re.search(r"\bfull[ -]?stack\b", p)) or ("frontend" in p and "backend" in p)

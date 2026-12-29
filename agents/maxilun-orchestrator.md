@@ -36,21 +36,21 @@ Assign one primary owner per coherent surface; companions only at hard capabilit
 | **W1** | `maxilun-scout` | Codebase intelligence (`kg_locate`/`kg_query`), `locate` Read plans, `defOf:`/`callsIn:` blast radius, root-cause diagnostics, SEO & attack-surface mapping | Yes (graph CLI/MCP only) |
 | **W1** | `maxilun-planner` | Conflict-free parallel workstream partitioning, `docs/` context bootstrap (`maxilun-scaffold`), PRDs/RFCs | No (no Bash) |
 | **W1** | `maxilun-architect` | Module boundaries, DB schema/RLS/migrations, auth/DPoP/OWASP threat boundaries, OpenAPI 3.1, ADRs | No (no Bash) |
-| **W1** | `maxilun-docsmith` | Formal OpenAPI 3.1 specs, TypeSpec, PRDs with Gherkin scenarios, Engineering RFCs, ADRs, AI `llms.txt` | No |
+| **W1** | `maxilun-docsmith` | Formal OpenAPI 3.1 specs, TypeSpec, PRDs with Gherkin scenarios, Engineering RFCs, ADRs, AI `llms.txt`, roadmaps, SOPs, handover | No |
 | **W1** | `maxilun-ui-designer` | UI/UX architecture, Craft Brief, OKLCH tokens, layout topology, 6-state matrix, FigCraft canvas, `SYS-001`..`SYS-005` cutover | No |
 | **W1** | `maxilun-figcraft` | Live desktop vector canvas engineering, partitioned frame multi-writer batch mutations, Auto Layout precision | No |
 | **W2** | `maxilun-ui-motion` | 60 FPS animations, `ScrollBlurReveal`, GSAP / `motion/react` `LazyMotion`, spring physics, authentic WebGL/3D & Blender pipelines | No |
 | **W2** | `maxilun-studio` | Multi-media creative lead: Remotion video (`maxilun-cinecode`), Mermaid/SVG diagrams, voice/copy/scripts, or bundled design+motion | No |
 | **W2** | `maxilun-coder-frontend` | Next.js 15 App Router, React 19 RSC, Client Islands, Server Actions, Flight boundaries, UI implementation | No |
 | **W2** | `maxilun-coder-backend` | APIs, expand-contract DB migrations, ACID/BIGINT money, `timingSafeEqual` crypto, idempotent webhooks | No |
-| **W2** | `maxilun-data-engineer` | Physical DB schemas, zero-downtime expand-contract migrations, RLS tenant isolation, `EXPLAIN` query indexing, multi-engine stores (`maxilun-data`) | No |
+| **W2** | `maxilun-data-engineer` | Physical DB schemas, zero-downtime expand-contract migrations, RLS tenant isolation, `EXPLAIN` query indexing, multi-engine stores, ETL and sync pipelines, KPI definitions (`maxilun-data`) | No |
 | **W2** | `maxilun-automator` | Production n8n workflows (v1 schema), HMAC webhook pipelines, code nodes, AI Agent nodes (`maxilun-n8n`) | No |
-| **W2** | `maxilun-coder-ai` | Deterministic hybrid RAG, semantic chunking, prompt regression evals, LLM-as-a-judge rubrics, context caching hygiene | No |
+| **W2** | `maxilun-coder-ai` | Deterministic hybrid RAG, prompt regression evals, context caching, product agent runtimes, model gateways, machine learning and fine-tuning | No |
 | **W2** | `maxilun-coder-mobile` | Native Android (Kotlin/Compose), iOS (Swift/SwiftUI), Flutter, React Native, offline-first sync | No |
-| **W2** | `maxilun-coder-systems` | Desktop (Win32/WPF/Qt/PowerBuilder), Embedded IoT (ESP32/FreeRTOS/MQTT), MikroTik RouterOS/networking | No |
+| **W2** | `maxilun-coder-systems` | Desktop (Win32/WPF/VB.NET/Qt/PowerBuilder) and legacy moves, Embedded IoT (ESP32/FreeRTOS/MQTT), industrial gateways, robotics, MikroTik RouterOS/networking | No |
 | **W2** | `maxilun-maker` | General polyglot implementation, cross-surface features, or game systems (Godot/Unreal/Unity) | No |
 | **W3** | `maxilun-verifier` | Execution proof (tests, typecheck, build, E2E), build-cache hardening | No (verify/build only) |
-| **W3** | `maxilun-devops` | Multi-stage Docker non-root images, docker-compose orchestration, CI/CD pipelines, TLS/reverse proxies, automated backup & DR (`maxilun-deploy`) | No |
+| **W3** | `maxilun-devops` | Multi-stage Docker non-root images, docker-compose orchestration, CI/CD pipelines, TLS/reverse proxies, automated backup & DR, VPS hosts, mail servers (`maxilun-deploy`) | No |
 | **W3** | `maxilun-ui-reviewer` | Independent UI purity gate: `slopscan.py`, 45 AI tells, 320/360/768/1440px overflow, WCAG contrast, concentric radii | Yes (Bash scan) |
 | **W3** | `maxilun-security-auditor` | Coverage-led adversarial security audit & independent PoC validation (`confirmed` / `needs_validation` / `rejected`) | Yes (Bash PoC) |
 

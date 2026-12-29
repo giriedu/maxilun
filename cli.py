@@ -67,11 +67,11 @@ def cmd_new(args):
     target_dir = Path(args.target or ".").resolve()
     target_dir.mkdir(parents=True, exist_ok=True)
     if args.stack == "nextjs":
-        module.scaffold_nextjs(target_dir, args.name, args.title, domain=args.domain)
+        module.scaffold_nextjs(target_dir, args.name, args.title, domain=args.domain, lang=args.lang)
     elif args.stack == "vite-php":
-        module.scaffold_vite_php(target_dir, args.name, args.title, domain=args.domain)
+        module.scaffold_vite_php(target_dir, args.name, args.title, domain=args.domain, lang=args.lang)
     elif args.stack == "gas":
-        module.scaffold_gas(target_dir, args.name, args.title, domain=args.domain)
+        module.scaffold_gas(target_dir, args.name, args.title, domain=args.domain, lang=args.lang)
 
     print(f"\nGreenfield project '{args.name}' ({args.stack} / domain: {args.domain}) generated at {target_dir}")
 
@@ -295,12 +295,13 @@ def main():
     verify_parser.add_argument("--json", action="store_true", help="JSON output format")
 
     # new
-    new_parser = subparsers.add_parser("new", help="Scaffold a slop-free greenfield application (Next.js, Vite-PHP, GAS)")
+    new_parser = subparsers.add_parser("new", help="Generate a small working starter project (Next.js, Vite-PHP, GAS)")
     new_parser.add_argument("target", nargs="?", default=".", help="Target project root directory")
     new_parser.add_argument("--stack", choices=["nextjs", "vite-php", "gas"], default="nextjs", help="Technology stack")
     new_parser.add_argument("--domain", choices=["edtech", "saas", "ledger"], default="edtech", help="Domain archetype")
     new_parser.add_argument("--name", default="my-app", help="Project slug name")
-    new_parser.add_argument("--title", default="EduCore Platform", help="Human-readable project title")
+    new_parser.add_argument("--title", default="", help="Product name shown on the page (default: from the domain)")
+    new_parser.add_argument("--lang", choices=["id", "en"], default="id", help="Language of every word on the screen")
 
     # alias
     alias_parser = subparsers.add_parser("alias", help="Manage custom agent personas, callnames, and team presets")

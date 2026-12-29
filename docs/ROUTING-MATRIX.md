@@ -30,6 +30,17 @@ Use this matrix to assign **one cohesive primary owner** per deliverable and pre
 | Audit technical SEO, metadata, sitemap, structured data, or ranking drop | `maxilun-seo-audit` | `maxilun-frontend` (metadata/rendering fix), `maxilun-content` (copy rewrite) | `maxilun-content` as audit owner |
 | Design and automate n8n workflows, webhooks, or ETL pipelines | `maxilun-n8n` | `maxilun-deploy` (queue mode), `maxilun-sentinel` (HMAC security), `maxilun-engineer` (glue-code) | `maxilun-engineer` as n8n workflow owner |
 | Design UI layout or vector components on FigCraft Live Canvas | `maxilun-figcraft` | `maxilun-craft` (visual tokens), `maxilun-content` (copy slots), `maxilun-verify` (screenshot QA) | `maxilun-frontend` as canvas owner |
+| Build a product agent, its memory, or an MCP server | `maxilun-ai` | `maxilun-sentinel` (tool permissions) | `maxilun` (it coordinates Maxilun's own agents) |
+| Connect 9Router, OpenRouter, Gemini, or a local model | `maxilun-ai` | `maxilun-deploy` (exposed host) | `maxilun-network` |
+| Train, evaluate, fine-tune, or operate a model | `maxilun-ai` | `maxilun-data` (feature pipeline) | `maxilun-engineer` |
+| Build ETL, CDC, backfill, or database sync | `maxilun-data` | `maxilun-n8n` (only when the flow lives in n8n) | `maxilun-deploy` |
+| Define KPIs, or show them on a dashboard | `maxilun-data` for the definition, `maxilun-craft` for the dashboard | each other | `maxilun-docsmith` unless a written report is the result |
+| Maintain VB.NET, or replace a legacy desktop system | `maxilun-desktop` | `maxilun-architect` (service split), `maxilun-data` (schema) | `maxilun-engineer` |
+| PLC, OPC UA, actuators, or robots | `maxilun-iot` | `maxilun-ai` (training the perception model) | `maxilun-network` |
+| Operate a VPS or a mail server | `maxilun-deploy` | `maxilun-sentinel` (exposure) | `maxilun-network` |
+| Write a Go service or a third-party API client | `maxilun-engineer` | `maxilun-sentinel` (OAuth, signatures) | `maxilun-architect` |
+| Write a roadmap, SOP, or handover | `maxilun-docsmith` | `maxilun-architect` (technical phases) | `maxilun-scaffold` |
+
 ## Handoff Record
 
 Keep cross-skill handoffs factual and free of ceremonial banners:

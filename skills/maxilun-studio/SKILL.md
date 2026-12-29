@@ -81,7 +81,7 @@ Before delivering any SVG, HTML slide, poster, or multi-platform graphic batch, 
 <python> "<skill-dir>/scripts/campaign_qc.py" --check-dir path/to/campaign_assets --json
 ```
 
-The gate verifies platform aspect-ratio compliance, valid SVG `viewBox` and `<title>` accessibility metadata, zero leftover placeholder markers (`Lorem ipsum`, `TBD`, `INSERT_HERE`), and zero Unicode emoji pollution (`CMP-003`). For HTML/CSS plates, also run `<python> "<skill-dir>/../maxilun-craft/scripts/slopscan.py" <path>` before marking work done.
+The gate verifies platform aspect-ratio compliance, valid SVG `viewBox` and `<title>` accessibility metadata, zero leftover placeholder markers (`Lorem ipsum`, `TBD`, `INSERT_HERE`), and zero Unicode emoji pollution (`CMP-003`). For HTML/CSS plates, also run `<python> "<skill-dir>/../maxilun-craft/scripts/slopscan.py" <path>` before marking work done. Captions, proposals, and webinar text also go through `<python> "<skill-dir>/../maxilun-content/scripts/prose_scan.py" <file>` with zero errors.
 
 ## Related Skills
 

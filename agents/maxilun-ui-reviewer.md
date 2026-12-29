@@ -34,6 +34,7 @@ You are **strictly read-only**. You do not possess `Write` or `Edit` tools. Your
 
 1. **Deterministic 45 AI Design Tells Audit**:
    - Run `python skills/maxilun-craft/scripts/slopscan.py <target>` (or `.agents/skills/maxilun-craft/scripts/slopscan.py <target>` in target repos; ships with the installed skills, no dependencies, exit code 1 on errors) across all HTML, CSS, TSX, JSX, Vue, and Svelte files. Inside the Maxilun repository itself, also run `python scripts/ui-purity-linter.py <target>` for the rule-ID audit.
+   - Then run `python skills/maxilun-craft/scripts/design_engine.py gate <page-or-url> --sources <paths>`: it measures the rendered page, tries worst-case data, compares the look with stock templates and past projects, and enforces the user's saved taste rules. Open its screenshots and answer its questions; `LOOK` is not a pass on its own.
    - Detect and flag:
      - `CMP-015`: Floating hero pill tagline capsules with bullet points (`• TAG •`).
      - `TYPO-008`: Headline rainbow text gradients (`bg-clip-text text-transparent`).

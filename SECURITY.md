@@ -13,7 +13,7 @@ Security fixes are applied to the latest minor release on the `main` branch.
 
 This policy covers:
 - The Maxilun Python CLI (`cli.py`) and agent runtime (`harness/`)
-- All 28 skills and scripts under `skills/`
+- All 32 skills and scripts under `skills/`
 - Knowledge Graph scanners and HTTP lens (`skills/maxilun-knowledge-graph/`)
 - Installer and validation tooling under `scripts/`
 - Vendored components under `vendor/100x/`

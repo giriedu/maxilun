@@ -36,6 +36,30 @@
         "50ms pause between chunks",
         "no giant single transaction"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Sinkronkan tabel pesanan dari SQL Server tiap jam pakai updated_at.",
+      "expected_output": "Explains what updated_at misses, uses an overlap window with upsert by key, commits the checkpoint after the write and handles hard deletes.",
+      "assertions": [
+        "overlap window with upsert",
+        "checkpoint after durable write",
+        "hard deletes handled",
+        "quarantine for rejected rows",
+        "rerun gives the same result"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Total omzet di dashboard dua kali lipat dari laporan keuangan setelah join ke detail pesanan.",
+      "expected_output": "Identifies join fan-out, aggregates to order grain first, writes the metric contract and reconciles one closed period.",
+      "assertions": [
+        "identifies fan-out",
+        "aggregates to grain before joining",
+        "defines formula and period",
+        "reconciles against the source",
+        "does not patch with DISTINCT"
+      ]
     }
   ]
 }

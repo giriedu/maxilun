@@ -343,28 +343,27 @@ Gives the primary task or key artifact the dominant visual area, with supporting
   <!-- Anchor Card: Spans 2 columns, holds primary work artifact -->
   <div class="lg:col-span-2 p-6 rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--surface)] flex flex-col justify-between">
     <div>
-      <span class="text-xs font-mono text-[var(--accent)] tracking-[0.04em]">Live workspace</span>
-      <h3 class="text-xl font-semibold tracking-tight text-[var(--text)] mt-1 text-balance">Primary Operational Stream</h3>
-      <p class="text-sm text-[var(--text-2)] mt-2 max-w-prose">Full-bleed interactive view with live data telemetry.</p>
+      <h3 class="text-xl font-semibold tracking-tight text-[var(--text)] text-balance">Pesanan yang harus dikirim hari ini</h3>
+      <p class="text-sm text-[var(--text-2)] mt-2 max-w-prose">Kurir mengambil paket pukul 15.00.</p>
     </div>
-    <div class="mt-6 border border-[var(--line)] rounded-[var(--r)] bg-[var(--sunken)] p-4 font-mono text-xs">
-      <!-- Live artifact or data visualization -->
+    <div class="mt-6 border border-[var(--line)] rounded-[var(--r)] bg-[var(--sunken)] p-4 text-sm">
+      <!-- The order list itself -->
     </div>
   </div>
 
   <!-- Supporting Rail Card: Spans 1 column, holds secondary actions -->
   <div class="p-5 rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--surface)] flex flex-col justify-between">
     <div>
-      <h4 class="text-sm font-medium text-[var(--text)]">Recent Event Log</h4>
-      <div class="mt-4 space-y-3 font-mono text-xs">
+      <h4 class="text-sm font-medium text-[var(--text)]">Stok hampir habis</h4>
+      <div class="mt-4 space-y-3 text-sm">
         <div class="flex justify-between py-1 border-b border-[var(--line)]/50">
-          <span class="text-[var(--text-2)]">auth.verify</span>
-          <span class="text-[var(--ok)] tabular-nums">12ms</span>
+          <span class="text-[var(--text-2)]">Kopi Gayo 250 g</span>
+          <span class="text-[var(--text)] tabular-nums">4 bungkus</span>
         </div>
       </div>
     </div>
     <button class="mt-4 w-full py-2 px-3 text-xs font-medium rounded-[var(--r)] border border-[var(--line)] hover:bg-[var(--sunken)]">
-      View audit trail
+      Pesan ke pemasok
     </button>
   </div>
 </div>
@@ -374,20 +373,16 @@ Gives the primary task or key artifact the dominant visual area, with supporting
 Replaces bulky cards with clean, high-density row ledgers separated by hairlines.
 ```html
 <div class="border border-[var(--line)] rounded-[var(--r-lg)] bg-[var(--surface)] overflow-hidden">
-  <div class="px-5 py-3 border-b border-[var(--line)] bg-[var(--sunken)] flex justify-between items-center text-xs font-mono">
-    <span class="text-[var(--text-2)] tracking-[0.03em]">Active nodes</span>
-    <span class="text-[var(--text-3)]">12 of 12 healthy</span>
+  <div class="px-5 py-3 border-b border-[var(--line)] bg-[var(--sunken)] flex justify-between items-center text-sm">
+    <span class="text-[var(--text-2)]">Invoice yang lewat jatuh tempo</span>
+    <span class="text-[var(--text-3)] tabular-nums">3 invoice</span>
   </div>
   <div class="divide-y divide-[var(--line)]/60">
     <div class="px-5 py-3 flex items-center justify-between hover:bg-[var(--sunken)] transition-colors">
-      <div class="flex items-center gap-3">
-        <span class="w-2 h-2 rounded-full bg-[var(--ok)]"></span>
-        <span class="font-mono text-sm font-medium text-[var(--text)]">prod-us-east-01</span>
-      </div>
-      <div class="flex items-center gap-6 font-mono text-xs">
-        <span class="text-[var(--text-2)] tabular-nums">CPU 42%</span>
-        <span class="text-[var(--text-2)] tabular-nums">p95 18ms</span>
-        <span class="text-[var(--text-3)]">99.98%</span>
+      <span class="text-sm font-medium text-[var(--text)]">Toko Bangunan Jaya Makmur</span>
+      <div class="flex items-center gap-6 text-sm">
+        <span class="text-[var(--text-2)] tabular-nums">lewat 12 hari</span>
+        <span class="text-[var(--text)] tabular-nums">Rp 4.250.000</span>
       </div>
     </div>
   </div>
@@ -421,18 +416,14 @@ or floating capsule pill badges right above titles. This creates visual clutter 
 ### Approved Domain-Authentic Header Patterns
 
 #### Pattern 1: Operational Status Masthead (Dashboards & Apps)
-Anchors the view with entity name, live status indicator dot, active filters, and primary action verbs.
+Names the page, the period being viewed, and the actions. Add a connection status only when the page can really lose its connection.
 ```html
 <header class="py-4 px-6 border-b border-[var(--line)] bg-[var(--surface)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
   <div class="flex items-center gap-3">
     <h1 class="text-lg font-semibold tracking-tight text-[var(--text)] text-balance">Laporan Transaksi Harian</h1>
-    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-mono bg-[var(--ok)]/10 text-[var(--ok)]">
-      <span class="w-1.5 h-1.5 rounded-full bg-[var(--ok)]"></span>
-      Terkoneksi
-    </span>
   </div>
   <div class="flex items-center gap-2">
-    <span class="text-xs font-mono text-[var(--text-3)] mr-2 tabular-nums">Sinkronisasi: 2 mnt lalu</span>
+    <span class="text-sm text-[var(--text-2)] mr-2 tabular-nums">Senin, 14 Desember 2026</span>
     <button class="py-1.5 px-3 text-xs font-medium rounded-[var(--r)] border border-[var(--line)] text-[var(--text)] hover:bg-[var(--sunken)]">
       Filter
     </button>
@@ -449,13 +440,13 @@ Uses hairline metadata rules, high-contrast serif headlines, and horizontal cate
 <header class="pt-8 pb-6 border-b border-[var(--line)]">
   <div class="flex justify-between items-baseline text-xs font-mono text-[var(--text-3)] pb-2 border-b border-[var(--line)]/40 mb-4">
     <span>Edisi 14 • 19 November 2026</span>
-    <span>Warta Akademik Terpadu</span>
+    <span>Warta SMP 2 Kalibawang</span>
   </div>
   <h1 class="font-['Newsreader',serif] text-4xl sm:text-5xl font-medium tracking-tight text-[var(--text)] text-balance">
-    Transformasi Pembelajaran Berbasis Bukti
+    Kelas pagi pindah ke balai desa sampai atap selesai
   </h1>
   <p class="mt-3 text-base sm:text-lg text-[var(--text-2)] max-w-[65ch]">
-    Dokumentasi komprehensif metrik keterlibatan siswa dan evaluasi formatif semester berjalan.
+    Perbaikan atap tiga ruang kelas dimulai Senin. Kepala sekolah menargetkan siswa kembali sebelum ujian akhir.
   </p>
 </header>
 ```

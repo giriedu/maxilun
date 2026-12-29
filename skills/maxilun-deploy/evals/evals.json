@@ -36,6 +36,18 @@
         "requires runbook link per alert",
         "defines automatic reset condition"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Pasang mail server sendiri di VPS, DMARC langsung reject.",
+      "expected_output": "Checks port 25 and reverse DNS first, inventories existing senders, starts DMARC at p=none and verifies the relay is closed.",
+      "assertions": [
+        "port 25 and PTR checked before install",
+        "starts at p=none",
+        "single SPF record",
+        "open relay test",
+        "asks before sending test mail or changing DNS"
+      ]
     }
   ]
 }

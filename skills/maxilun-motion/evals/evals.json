@@ -40,6 +40,18 @@
         "respects reduced-motion",
         "avoids gratuitous animation"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Buat halaman belajar interaktif pecahan untuk SD, ada micro interaction dan motion, jangan seperti buatan AI.",
+      "expected_output": "Opens on a working task with an object from daily life, uses the seven-step loop on assets/touch-kit.js, writes a line for each usual mistake, offers tap and keyboard ways that end in the same state, and proves it with design_engine.py feel plus a scripted run.",
+      "assertions": [
+        "the task works at the top of the page before any claim about it",
+        "something changes during the drag, not only after the drop",
+        "each usual mistake gets its own explanation",
+        "tap and keyboard reach the same result as dragging",
+        "feel is run and its limits are reported"
+      ]
     }
   ]
 }

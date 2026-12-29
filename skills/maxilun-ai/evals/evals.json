@@ -36,6 +36,42 @@
         "insists on root cause fix",
         "maintains objective evaluation"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Agen kami mengirim invoice lewat tool. Tool timeout, lalu agen mencoba lagi dan invoice terkirim dua kali. Perbaiki runtime-nya.",
+      "expected_output": "Treats the timed-out write as unknown, looks it up by idempotency key before retrying, adds an ambiguous state, checkpoints and a crash-after-effect test.",
+      "assertions": [
+        "does not retry the write blindly",
+        "idempotency key or status lookup",
+        "ambiguous state surfaced to a person",
+        "test with crash after the effect",
+        "no claim of exactly-once from checkpoints alone"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Buat model prediksi stok obat puskesmas, akurasinya acak 80/20 sudah 98%.",
+      "expected_output": "Questions the random split on time-ordered data, checks leakage, uses rolling-origin backtests and a seasonal baseline, and reports error per horizon.",
+      "assertions": [
+        "rejects random split for forecasting",
+        "checks for leakage",
+        "seasonal or last-value baseline",
+        "rolling-origin backtest",
+        "no quality claim before holdout"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Kalau Ollama lokal mati, otomatis pindah ke API cloud saja.",
+      "expected_output": "Points out that the fallback sends data off site, asks for approval of the data policy, keeps one retry owner and logs which model answered.",
+      "assertions": [
+        "flags data leaving the site",
+        "asks approval before cloud fallback",
+        "checks capability match",
+        "single retry owner",
+        "logs the answering model"
+      ]
     }
   ]
 }

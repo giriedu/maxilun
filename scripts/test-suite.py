@@ -888,6 +888,12 @@ def test_harness_functional():
             print(f"  ❌ Android mascot direction routing failed: got {route_mascot_direction.primary_owner}")
             return False
 
+        for prompt, want in (("Buat halaman web toko kopi dengan maskot sendiri", True), ("Buat halaman web toko kopi tanpa maskot", False)):
+            got = router.route(prompt)
+            if ("maxilun-mascot-ui" in [got.primary_owner, *got.companions]) != want:
+                print(f"  ❌ Web mascot routing failed for {prompt!r}: {got.primary_owner} / {got.companions}")
+                return False
+
         route_android_mascot = router.route(
             "Implement a Kotlin Jetpack Compose Android app with a mascot on every page."
         )
@@ -903,8 +909,8 @@ def test_harness_functional():
             return False
 
         route_web_mascot = router.route("Redesign landing page website dengan mascot")
-        if route_web_mascot.primary_owner != "maxilun-craft" or "maxilun-mascot-ui" in route_web_mascot.companions:
-            print(f"  ❌ Web mascot request entered Android mascot skill: {route_web_mascot.primary_owner} / {route_web_mascot.companions}")
+        if route_web_mascot.primary_owner != "maxilun-craft" or "maxilun-mascot-ui" not in route_web_mascot.companions or "maxilun-mobile" in route_web_mascot.companions:
+            print(f"  ❌ Web mascot redesign must load the mascot skill without the Android one: {route_web_mascot.primary_owner} / {route_web_mascot.companions}")
             return False
 
         route_android_without_mascot = router.route("Buat Android app tanpa mascot")
@@ -1163,6 +1169,18 @@ def test_agents_validity():
         passed = False
 
     return passed
+
+def test_domain_integration():
+    print("\n🧪 Validating added domains, packaged-skill security scan, and generated registries...")
+    import subprocess
+    result = subprocess.run([sys.executable, "-B", str(REPO_ROOT / "scripts" / "test_domain_integration.py")],
+                            cwd=REPO_ROOT, capture_output=True, encoding="utf-8", errors="replace", timeout=120)
+    if result.returncode:
+        print(result.stderr)
+        return False
+    print("  ✅ domain routing, neighbours, skill security scan, and registries verified")
+    return True
+
 
 def test_agent_regressions():
     import unittest
@@ -2362,6 +2380,187 @@ def test_motion_cinecode_greenfield_and_verify():
     return not failures
 
 
+def test_prose_gate():
+    print("\n🧪 Validating prose gate (ID/EN stock phrasing, clean text, wiring, honest starters)...")
+    import json
+    failures = []
+    prose_py = SKILLS_DIR / "maxilun-content" / "scripts" / "prose_scan.py"
+    slop_py = SKILLS_DIR / "maxilun-craft" / "scripts" / "slopscan.py"
+    gf_py = SKILLS_DIR / "maxilun-scaffold" / "scripts" / "greenfield.py"
+    if run_py(prose_py, ["--self-test"]).returncode != 0:
+        failures.append("prose_scan.py --self-test failed")
+
+    stock = {
+        "id.md": "Di era digital yang serba cepat ini, toko perlu beradaptasi. Kesimpulannya, tunggu apa lagi?",
+        "en.md": "In today's fast-paced world, teams struggle. Ultimately, the possibilities are endless.",
+        "page.html": "<p>Kami siap <b>membuka</b> potensi Anda.</p>",
+        "locales/en.json": '{"hero": "Unlock your potential today"}',
+    }
+    plain = {
+        "id.md": "Cabang Cicalengka kehabisan beras sejak Selasa. Pak Dedi memesan 40 karung ke Majalaya.",
+        "en.md": "The importer stopped at row 14 because the price column uses commas. Fix the row and retry.",
+    }
+    with tempfile.TemporaryDirectory() as tmpd:
+        root = Path(tmpd)
+        for folder, samples, want in (("stock", stock, 1), ("plain", plain, 0)):
+            for name, body in samples.items():
+                f = root / folder / name
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_text(body, encoding="utf-8")
+                for tool in (prose_py, slop_py):
+                    if run_py(tool, [str(f)]).returncode != want:
+                        failures.append(f"{tool.name} should exit {want} on {folder}/{name}")
+
+        # A starter must be clean in both gates, except for the marker that says its look is undecided.
+        for stack in ("nextjs", "vite-php", "gas"):
+            for domain in ("edtech", "saas", "ledger"):
+                for lang in ("id", "en"):
+                    out = root / f"{stack}-{domain}-{lang}"
+                    tag = f"greenfield {stack}/{domain}/{lang}"
+                    if run_py(gf_py, [str(out), "--stack", stack, "--domain", domain, "--lang", lang]).returncode != 0:
+                        failures.append(f"{tag} failed")
+                        continue
+                    data = json.loads(run_py(slop_py, [str(out), "--json"]).stdout)
+                    rules = {f["rule"] for f in data["findings"] if f["level"] != "info"}
+                    if rules != {"starter-tokens"}:
+                        failures.append(f"{tag} findings: {sorted(rules)}")
+                    text = "\n".join(p.read_text(encoding="utf-8") for p in out.rglob("*") if p.is_file())
+                    for fake in ("nominal", "p95", "telemetry", "Control Plane", "innerHTML", "Access-Control-Allow-Origin"):
+                        if fake.lower() in text.lower():
+                            failures.append(f"{tag} contains '{fake}'")
+
+    for name in ("starter-opener.html", "starter-explainer.html"):
+        starter = SKILLS_DIR / "maxilun-motion" / "assets" / name
+        if "<script src" in starter.read_text(encoding="utf-8"):
+            failures.append(f"{name} must run without an external script")
+        if run_py(slop_py, [str(starter)]).returncode != 0:
+            failures.append(f"{name} fails slopscan")
+
+    sys.path.insert(0, str(REPO_ROOT))
+    import harness.purity_validator as pv
+    res = pv.PurityValidator().validate_text(stock["en.md"], file_path="article.md")
+    if not any(v.rule_id.startswith("PRS-") for v in res.violations):
+        failures.append("PurityValidator does not apply the prose rules to .md deliverables")
+    broken = []
+    pv.PurityValidator()._report_unrun(broken, "x", ValueError("boom"))
+    if not broken or broken[0].severity != "ERROR":
+        failures.append("a scanner that did not run must be reported as an error")
+
+    for x in failures:
+        print(f"  ❌ {x}")
+    if not failures:
+        print("  ✅ stock phrasing blocked, plain text passes, 18 starters honest, scanner failure reported")
+    return not failures
+
+
+def test_design_engine():
+    print("\n🧪 Validating design engine (world, taste, sameness, rendered look, worst-case data)...")
+    import importlib.util
+    import json
+    failures = []
+    scripts = SKILLS_DIR / "maxilun-craft" / "scripts"
+    engine = scripts / "design_engine.py"
+    spec = importlib.util.spec_from_file_location("design_engine_mod", engine)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    neon = {"ground": "dark", "accent": 270, "display": "sans", "family": "Inter", "radius": "round", "alignment": "centred",
+            "navigation": "top", "opening": "hero-centred", "surfaces": "many-boxes", "scale": "large",
+            "sequence": ["hero-centred", "icon-cards", "text"]}
+    ledger = {"ground": "white", "accent": None, "display": "sans", "family": "system-ui", "radius": "square", "alignment": "start",
+              "navigation": "none", "opening": "table", "surfaces": "open", "scale": "quiet", "sequence": ["opening", "table"]}
+    if mod.stock_match(neon)[0] < 85 or mod.stock_match(ledger)[0] >= 60:
+        failures.append("stock_match does not separate a template from a working table")
+    recoloured = dict(neon, ground="white", accent=30)
+    if mod.likeness(neon, neon)[0] != 100 or mod.likeness(neon, recoloured)[0] < 60 or mod.likeness(neon, ledger)[0] > 40:
+        failures.append("likeness must survive a colour swap and drop for a different structure")
+
+    with tempfile.TemporaryDirectory() as tmpd:
+        root = Path(tmpd)
+        opts = ["--root", str(root), "--json"]
+        run_py(engine, ["world", "--init", "--root", str(root)])
+        if run_py(engine, ["world", *opts]).returncode != 1:
+            failures.append("an empty world.json must not pass")
+        world = {"person": "Bendahara koperasi desa yang memakai buku kas folio", "moment": "Senin pagi saat anggota antre bayar simpanan",
+                 "job": "mencatat setoran anggota yang sedang antre", "objects": ["buku kas", "stempel lunas", "kartu anggota"],
+                 "signature": {"what": "garis margin merah buku folio", "selector": "h1"}, "borrowed": [],
+                 "refuse": ["kartu statistik", "sapaan pembuka", "ilustrasi orang"]}
+        (root / ".maxilun" / "design" / "world.json").write_text(json.dumps(world), encoding="utf-8")
+        if run_py(engine, ["world", *opts]).returncode != 0:
+            failures.append("a specific world.json must pass")
+
+        css = root / "a.css"
+        css.write_text(".avatar { background: silver; }\n", encoding="utf-8")
+        if run_py(engine, ["taste", "add", "--rule", "x", "--root", str(root)]).returncode != 2:
+            failures.append("taste add must refuse a rule without the user's words and a reason")
+        run_py(engine, ["taste", "add", "--said", "jangan abu-abu", "--rule", "Avatar memakai inisial", "--why", "terlihat gagal dimuat",
+                        "--forbid", "silver", "--root", str(root)])
+        res = run_py(engine, ["taste", "check", str(css), *opts])
+        if res.returncode != 1 or "taste-T1" not in res.stdout:
+            failures.append("a saved taste rule is not enforced")
+
+        def page(body, style=""):
+            f = root / f"p{len(list(root.glob('p*.html')))}.html"
+            f.write_text('<!doctype html><html lang="id"><meta name="viewport" content="width=device-width"><title>t</title><style>'
+                         "body{font:16px/1.5 system-ui;margin:16px}" + style + "</style>" + body + "</html>", encoding="utf-8")
+            return str(f)
+
+        painted = ";".join(f"g.fillStyle='#{i:02x}{i * 7 % 256:02x}40'" for i in range(20))
+        drawing = page(f"<canvas></canvas><script>const g=document.querySelector('canvas').getContext('2d');{painted}</script>")
+        dom_paint = page(f"<p>x</p><script>const g={{}};{painted}</script>")
+        feel_bad = page('<button id="a">Ekspor</button><div class="k">Kartu</div><p class="p">Aktif</p>',
+                        "@keyframes q{to{opacity:.3}}#a{outline:none}.p{animation:q 1s infinite}.k{cursor:pointer}")
+        feel_good = page('<button id="a" onclick="this.textContent=\'Tersimpan\'">Simpan</button>', "#a:active{transform:translateY(2px)}")
+        res = run_py(engine, ["feel", feel_bad, *opts])
+        if res.returncode != 2:  # 2: no browser on this machine, nothing to judge
+            for rule in ("dead-control", "no-press", "no-focus", "mouse-only", "loops-when-calm"):
+                if rule not in res.stdout:
+                    failures.append(f"feel missed {rule}")
+            good = run_py(engine, ["feel", feel_good, *opts])
+            if good.returncode != 0 or '"rule"' in good.stdout:
+                failures.append("feel blames a button that answers: " + good.stdout[:300])
+
+        scan = scripts / "slopscan.py"
+        if "colour-sprawl" in run_py(scan, [drawing]).stdout or "colour-sprawl" not in run_py(scan, [dom_paint]).stdout:
+            failures.append("colour-sprawl must ignore canvas painting and nothing else")
+
+        slop = page('<section class="s"><div class="c">Now in beta</div><h1>Ship <span class="g">faster</span></h1>'
+                    '<a class="b" href="#">Start</a><a class="b" href="#">Demo</a></section>',
+                    "body{background:#0b0b14;color:#eee}.s{text-align:center;padding:90px}.c{display:inline-block;border:1px solid #555;border-radius:99px;padding:6px 14px}"
+                    ".g{background:linear-gradient(90deg,#8b5cf6,#22d3ee);-webkit-background-clip:text;color:transparent}"
+                    ".b{display:inline-block;padding:14px 24px;margin:6px;background:#7c3aed;color:#fff;box-shadow:0 0 40px #7c3aed}")
+        row = '<div class="r"><div class="t"><div>{}</div><div class="m">{}@example.com</div></div><button>Ubah</button></div>'
+        rows = "<h1>Anggota</h1><div>" + "".join(row.format(n, n.split()[0].lower()) for n in ("Imas Rohaeni", "Teguh Wicaksana", "Rahmad Harahap")) + "</div>"
+        base = ".r{display:flex;gap:12px;padding:12px 0}.t{flex:1}button{min-height:44px}"
+        fragile, sturdy = page(rows, base + ".m{white-space:nowrap}"), page(rows, base + ".t{min-width:0}.m{overflow-wrap:anywhere}")
+
+        res = run_py(engine, ["look", slop, "--json"])
+        if res.returncode == 2:
+            if "UNVERIFIED" not in res.stdout:
+                failures.append("a missing browser must be reported as UNVERIFIED")
+            print("  ⚠️  Rendered design checks skipped: " + json.loads(res.stdout)["unverified"][0])
+        else:
+            rules = {f["rule"] for f in json.loads(res.stdout)["findings"]}
+            missing = {"template-hero", "gradient-text", "dark-neon", "coloured-glow", "dead-link"} - rules
+            if missing:
+                failures.append(f"look missed {sorted(missing)}")
+            got = {f["rule"] for f in json.loads(run_py(engine, ["stress", fragile, "--json"]).stdout)["findings"]}
+            if not {"sideways-scroll", "out-of-reach"} <= got:
+                failures.append(f"stress missed a list that breaks on a long e-mail address: {sorted(got)}")
+            for cmd in ("look", "stress"):
+                res = run_py(engine, [cmd, sturdy, "--json"])
+                if res.returncode != 0 or json.loads(res.stdout)["findings"]:
+                    failures.append(f"{cmd} raised a false alarm on a sound list: {json.loads(res.stdout)['findings'][:2]}")
+        if run_py(engine, ["look", str(root / "missing.html"), "--json"]).returncode != 2:
+            failures.append("a page that does not open must be UNVERIFIED")
+
+    for x in failures:
+        print(f"  ❌ {x}")
+    if not failures:
+        print("  ✅ vague world refused, taste enforced, colour swap still counts as the same look, rendered checks verified")
+    return not failures
+
+
 def test_repo_parity_and_gates():
     print("\n🧪 Validating CI, installers, 3-exit verify gate, hook audit whitelist, and SVG scanning...")
     import importlib.util
@@ -2921,6 +3120,7 @@ def main():
         test_ui_purity_linter(),
         test_agents_validity(),
         test_agent_regressions(),
+        test_domain_integration(),
         test_agent_meeting(),
         test_harness_confinement(),
         test_evals_suites(),
@@ -2929,6 +3129,8 @@ def main():
         test_council_hook(),
         test_slopscan_rules(),
         test_motion_cinecode_greenfield_and_verify(),
+        test_prose_gate(),
+        test_design_engine(),
         test_repo_parity_and_gates(),
         test_eval_runner(),
         test_bash_tool_restricted(),

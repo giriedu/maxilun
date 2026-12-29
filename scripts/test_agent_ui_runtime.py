@@ -34,6 +34,8 @@ class Script:
 def fake_check(root, script, *args):
     if script == "slopscan.py":
         return {"files": 1, "counts": {"error": 0}, "findings": []}
+    if script == "design_engine.py":
+        return {"verdict": "LOOK", "findings": [], "questions": []}
     if script == "render.py":
         rows = []
         out = Path(args[args.index("--out") + 1])

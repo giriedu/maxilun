@@ -36,6 +36,18 @@
         "progress reporting",
         "preserves 60 FPS responsiveness"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Aplikasi PowerBuilder 9 kami harus kirim JSON ke REST API. Pakai HTTPClient ya.",
+      "expected_output": "States that PB 9 has no HTTPClient or JSON objects and proposes an adapter service, covering encoding, 32-bit process and deployment.",
+      "assertions": [
+        "identifies the PB version first",
+        "rejects HTTPClient on PB 9",
+        "proposes an adapter",
+        "mentions ANSI encoding",
+        "does not claim a compile that was not run"
+      ]
     }
   ]
 }

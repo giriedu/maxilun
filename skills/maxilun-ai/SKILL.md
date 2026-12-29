@@ -1,12 +1,14 @@
 ---
 name: maxilun-ai
 description: >
-  Designs LLM applications: deterministic RAG architectures, hybrid retrieval (dense vector + BM25),
-  semantic chunking, prompt regression evaluation, LLM-as-a-judge rubrics, context window caching
-  hygiene, and structured JSON tool schemas. Use it when building or reviewing retrieval pipelines,
-  prompt evals, or model-calling code paths.
+  Builds AI systems: RAG and hybrid retrieval, prompt evals, context caching, tool schemas, agent
+  runtimes with memory and MCP tools, model gateways and local inference, and machine-learning
+  training, evaluation, and MLOps. Use it for retrieval pipelines, prompt evals, model-calling
+  code, product agents, or models trained on project data.
   Triggers: "/maxilun-ai", "/msal-ai", "rag", "retrieval augmented generation",
-  "vector search", "prompt eval", "context caching", "llm application", "embedding", "speech translation", "real-time translation", "live captions", "speech-to-speech".
+  "vector search", "prompt eval", "context caching", "llm application", "embedding", "speech translation", "real-time translation",
+  "live captions", "speech-to-speech", "agent runtime", "agent memory", "MCP server", "9router", "openrouter", "ollama",
+  "gemini api", "model lokal", "machine learning", "deep learning", "forecasting", "fine-tuning", "LoRA", "MLOps".
 metadata:
   version: "1.3.0"
   ecosystem: maxilun
@@ -29,16 +31,20 @@ metadata:
     - references/multimodal-rag-pipeline.md
     - references/agentic-rag-patterns.md
     - references/realtime-speech-translation.md
+    - references/agent-runtime-and-memory.md
+    - references/model-gateways-and-local-inference.md
+    - references/machine-learning-lifecycle.md
+    - references/local-model-training.md
 ---
 
-# Maxilun AI: LLM Application & RAG Engineering
+# Maxilun AI: LLM, Agent & Machine Learning Engineering
 
-Engineer applications built on large language models (LLM): Retrieval-Augmented Generation (RAG), prompt regression evaluation, and context window optimization. Detailed guidance lives in `references/`; load a file only when the task touches its topic.
+Engineer applications built on large language models (LLM), the agents and gateways around them, and models trained on the project's own data. Detailed guidance lives in `references/`; load a file only when the task touches its topic.
 
 ## Skill Contract
 
-- **Owns**: RAG architecture, semantic chunking strategy, hybrid search pipelines (dense embeddings + BM25), reranking, prompt regression evals, LLM-as-a-judge rubrics, context caching optimization, and structured tool schemas.
-- **Does not own**: general table schema implementation (owned by `maxilun-data`), general non-AI application code (owned by `maxilun-engineer`), or visual chat interface design (owned by `maxilun-craft`).
+- **Owns**: RAG architecture, semantic chunking strategy, hybrid search pipelines (dense embeddings + BM25), reranking, prompt regression evals, LLM-as-a-judge rubrics, context caching optimization, structured tool schemas, product agent runtimes and memory, model gateways and local inference, and the machine-learning lifecycle (training, evaluation, serving, drift).
+- **Does not own**: ingestion pipelines and feature tables (owned by `maxilun-data`), Maxilun's own agent coordination (owned by `maxilun`), general table schema implementation (owned by `maxilun-data`), general non-AI application code (owned by `maxilun-engineer`), or visual chat interface design (owned by `maxilun-craft`).
 - **Inputs**: source data (documents, knowledge bases), latency and token cost requirements, the target model specification, and factual grounding criteria.
 - **Outputs**: a deterministic retrieval pipeline, prompt regression evaluation scripts, structured JSON tool call schemas, and answer accuracy metrics.
 - **Handoff**: coordinate vector index storage (pgvector, Qdrant) with `maxilun-data`, integrate API calls into the production application through `maxilun-engineer`, build streaming AI chat/reasoning/tool UI primitives with `maxilun-frontend` (`../maxilun-frontend/references/ai-interface-primitives.md`) and `maxilun-craft`, escalate AI trust-boundary security and prompt injection audits to `maxilun-sentinel`, and send automated tests to `maxilun-verify`.
@@ -86,17 +92,30 @@ Apply the invariants in `references/structured-tool-guardrails.md`:
 2. **Prompt Injection Boundary Isolation**: Wrap retrieved chunks in data delimiters (`<retrieved_context>`). Enforce system rules treating retrieved content strictly as reference data, never as executable instructions.
 3. **Single-Turn Correction Loop**: On parser or schema validation errors, execute at most one correction turn quoting the verbatim parser error. Never loop indefinitely.
 
-## 5. Verification & Grounding Evidence Standards
+## 5. Agents, Model Gateways & Machine Learning
+
+Open the one file that matches the deliverable:
+
+| Deliverable | Read | Rule that is broken most often |
+|---|---|---|
+| Agent loop, memory, checkpoint, MCP or tool server | `references/agent-runtime-and-memory.md` (design sheet: `assets/agent-blueprint.json`) | After a write times out, look up its status before retrying |
+| Several providers, 9Router/OpenRouter, Gemini, Ollama, vLLM | `references/model-gateways-and-local-inference.md` | One layer owns retries; a cloud fallback needs approval to send data |
+| Forecasting, classification, vision, MLOps | `references/machine-learning-lifecycle.md` | Split by time or group, and beat a baseline |
+| LoRA or QLoRA fine-tuning | `references/local-model-training.md` | Score the base model on the same holdout first |
+
+## 6. Verification & Grounding Evidence Standards
 
 Deliver factual evidence for every AI pipeline task:
 - Retrieval metrics: report recall@k and reciprocal rank scores across evaluation benchmarks.
+- Trained models: report the split, baseline, and holdout score. Agents: report crash, timeout, and duplicate-run tests, with mocks labelled.
 - Evaluation verdict: report pass rate, exact error cluster counts, and token cache hit efficiency.
 - Deliver findings labeled `[CONFIRMED]` with target script and line (`file:line`).
 - Real-time speech translation (live captions or speech-to-speech): design the pipeline from `references/realtime-speech-translation.md` and report ear-voice latency p50/p95, revision rate, and word error rate.
 
 ## Related Skills
 
-- **maxilun-data**: Vector table schema design (pgvector), HNSW indexing, and partition isolation.
+- **maxilun-data**: Vector table schema design (pgvector), HNSW indexing, partition isolation, and training-data pipelines.
+- **maxilun-deploy**: Hosts for local inference, model servers, and gateways.
 - **maxilun-engineer**: Integration of model APIs, tool execution handlers, and application streaming endpoints.
 - **maxilun-sentinel**: Threat modeling of prompt injection, SSRF via retrieval, API key security, and output sanitization.
 - **maxilun-verify**: Automated regression test runs across evals test suites and build gates.

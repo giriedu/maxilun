@@ -73,3 +73,6 @@ scripts/compile_content_*.py
 scripts/content_data*.py
 scripts/test_*renderer*.py
 scripts/test_day*.py
+
+# Upstream fork studied for the domain integration; it has no licence, so it stays out of the repository.
+maxilun-pro-main/

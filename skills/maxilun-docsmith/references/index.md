@@ -12,6 +12,7 @@ This directory is a bundled reference library for `maxilun-docsmith`. It contain
 | `references/llms-txt-spec.md` | `llms.txt`, `llms-full.txt`, High-Density READMEs, Context-Window-Optimized AI Documentation | Creating or auditing repository `README.md`, `/llms.txt`, or developer onboarding docs for humans and AI agents |
 | `references/business-reporting.md` | Evidence-based business reports, decision narrative, ranked findings, recommendations, chart selection | Writing a KPI report, performance review, operations diagnosis, or executive summary from supplied data |
 | `references/slide-deck-pipeline.md` | Slide deck pipeline: requirement interview, research, outline, per-slide storyboard, style lock, speaker notes, PPTX export routes, QA rubric, CJK content rules | User asks for a presentation, pitch deck, training slides, or to convert a document into slides |
+| `references/roadmap-sop-handover.md` | Roadmaps, SOPs, handover documents | Planning phases with checkable evidence, writing a procedure people follow, or transferring a system |
 | `../maxilun-craft/references/design-md/index.md` | 100 Production UI/UX Design Systems (Stripe, Linear, Vercel, GitHub, Wise, Figma, etc.) | Specifying UI components, interaction states, visual hierarchy, or design tokens inside a Feature PRD or Technical Spec |
 
 ## Selection & Application Contract
