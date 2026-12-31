@@ -152,7 +152,8 @@ jobs:
             hook_file.rename(backup)
             print(f"Existing non-Maxilun pre-commit hook moved to: {backup}")
 
-        hook_file.write_text(cls.render_hook(), encoding="utf-8", newline="\n")
+        with hook_file.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(cls.render_hook())
         os.chmod(hook_file, 0o755)
         print(f"✅ Maxilun Git pre-commit hook installed to: {hook_file}")
         return True

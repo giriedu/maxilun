@@ -816,7 +816,8 @@ GAS_INDEX = """<!DOCTYPE html>
 
 def write_file(path: Path, content: str):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content.rstrip("\n") + "\n", encoding="utf-8", newline="\n")
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(content.rstrip("\n") + "\n")
     print(f"  [created] {path.name}")
 
 

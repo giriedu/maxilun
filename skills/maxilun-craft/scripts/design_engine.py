@@ -376,7 +376,8 @@ def load_taste(root: Path) -> list[dict]:
 def save_taste(root: Path, rules: list[dict]):
     path = taste_path(root)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(rules, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(rules, ensure_ascii=False, indent=2) + "\n")
 
 
 def source_files(paths) -> list[Path]:
@@ -462,7 +463,8 @@ def cmd_world(args) -> int:
             print(f"{path} already exists")
             return 2
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(WORLD, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        with path.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(WORLD, ensure_ascii=False, indent=2) + "\n")
         print(f"created {path}")
         for field, text in WORLD_HELP.items():
             print(f"  {field:10} {text}")

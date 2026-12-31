@@ -136,7 +136,8 @@ def install_hook(repo_root: Optional[Path] = None) -> bool:
         backup = backup_foreign_hook(hook_file)
         print(f"Existing non-Maxilun pre-commit hook moved to: {backup}")
 
-    hook_file.write_text(render_hook(), encoding="utf-8", newline="\n")
+    with hook_file.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(render_hook())
     os.chmod(hook_file, 0o755)
     print(f"Maxilun pre-commit purity hook installed in: {hook_file}")
     return True
