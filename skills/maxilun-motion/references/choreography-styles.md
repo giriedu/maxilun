@@ -85,7 +85,7 @@ These concepts are idea starters, not requirements or fixed durations. Choose, c
 19. **Security Shield Lock** — An incoming payload is validated and locked with an encryption indicator/green status.
 20. **Social Proof Grid** — Verified metric quotes appear in turn at a calm rhythm.
 21. **CTA Magnetic Focus** — All secondary elements dim (`opacity: 0.35`) while the primary action button gets full-contrast focus.
-22. **Looping Seamless Outro** — The last frame connects back to the frame 0 composition for looped playback on social media.
+22. **Match-Cut Loop Outro** — The last frame connects back to the frame 0 composition for looped playback on social media.
 
 ---
 

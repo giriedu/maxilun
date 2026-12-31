@@ -127,6 +127,7 @@ A title competes for the click; the hook earns the next sentence. Open a gap the
 
 ### 3.4 Hook failure list
 
+<!-- prose-scan: allow stock-opener - quoting rejected hook clichés -->
 Reject: throat-clearing worlds ("in today's fast-paced..."), "have you ever wondered", unsourced "studies show", misattributed quotes, three rhetorical questions in a row, "imagine a world", unrationed vulnerability, and any promise larger than the payoff. For machine-pattern vocabulary see `human-prose-discipline.md` sections 4 and 8. In French or other markets with higher marketing skepticism, lower the promise size and keep roughly 70 percent information, 30 percent mystery.
 
 ---

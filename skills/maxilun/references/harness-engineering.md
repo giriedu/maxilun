@@ -8,7 +8,7 @@ Harness Engineering shifts autonomous agents from speculative prompt loops to de
 
 An autonomous agent must treat the repository state—not the chat context window—as the single source of truth:
 1. **Never Trust Ephemeral Memory**: If an architectural decision, schema contract, or verification result is not committed or written to a state file (`docs/`, `manifest`, or `.maxilun/`), it does not exist.
-2. **Context Compaction Resilience**: Long-running tasks lose continuity when LLM context windows roll over. Persisting active goals into a structured state file allows seamless resumption.
+2. **Context Compaction Resilience**: Long-running tasks lose continuity when LLM context windows roll over. Persisting active goals into a structured state file allows direct resumption.
 
 ---
 

@@ -253,7 +253,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - **Harness & Tooling Hardening**:
   - Fixed Windsurf global target omission in `scripts/install.ps1`, ensuring parity across PowerShell and Bash installers.
   - Upgraded `FSTools.glob_files` in `harness/tools/fs_tools.py` with fast native `Path.glob()` supporting nested directory path patterns (`skills/*/SKILL.md`).
-  - Fixed OS path separator handling in `harness/engine/middleware.py` using `Path(target_path).name` for seamless Windows and POSIX cross-platform compatibility.
+  - Fixed OS path separator handling in `harness/engine/middleware.py` using `Path(target_path).name` for consistent Windows and POSIX cross-platform compatibility.
   - Hardened directory scanner in `harness/cli.py` to skip backup folders (`_maxilun_backup_*`), `.git`, and editor caches, and added normative specification exceptions in `harness/purity_validator.py`.
 - **Generic Scanner AST Patterns**: Added Go method receiver extraction (`func (r *Repo) ...`), Go interface/struct type extraction, and C++ scoped method resolution (`void Class::method(...)`) in `GenericScanner`, verified via functional test suite.
 - **Installer & Uninstaller Parity**: Synchronized `scripts/install.sh` to support `--project`/`-p` mode, fixed macOS BSD `date` non-portable `%N` format with portable timestamps, restricted backup creation strictly to existing Maxilun skills, and added `--project`/`-Project` support and full multi-IDE target coverage (Trae, Windsurf, CodeBuddy) across both `scripts/uninstall.sh` and `scripts/uninstall.ps1`.

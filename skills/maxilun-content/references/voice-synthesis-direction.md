@@ -27,7 +27,7 @@ On-screen kinetic captions and lower-thirds follow strict broadcast legibility m
 | Characters per line | `<= 42` characters (target `34–40` for mobile 9:16) | Prevents mid-phrase line wrap clipping |
 | Simultaneous lines | Max `2` lines per cue | Protects center focal frame |
 | Display duration | Min `1.0s`, Max `6.0s` per caption block | Avoids unreadable flash or stale burn-in |
-| Reading velocity | `<= 18` chars/sec | Keeps comprehension effortless while viewing UI motion |
+| Reading velocity | `<= 18` chars/sec | Keeps captions readable while viewing UI motion |
 | Safe margin | `>= 10%` bottom safe zone (`108px` on `1080p`, `>= 180px` on `1920px` vertical reels) | Clears platform player chrome (YouTube/TikTok/Reels HUD) |
 | Contrast scrim | `>= 4.5:1` (`AA`) text vs translucent pill/backdrop gradient | Preserves readability over bright UI screenshots |
 | Phrase-boundary breaks | Split at prepositions/clauses, never orphan an article or conjunction (`"the /"`, `"di /"`, `"dan /"`) | Natural eye fixation |

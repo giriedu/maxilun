@@ -1,6 +1,6 @@
 # Staged 3D Synthesis Contracts (Pass 0 to Pass 9)
 
-Each pass isolates one visual or structural concern. Complete a pass, save a checkpoint `.blend` (e.g., `checkpoints/pass_02_albedo.blend`), run `scripts/scene_gate.py`, and inspect a render before unlocking the next pass.
+Each pass isolates one visual or structural concern. Complete a pass, save a checkpoint `.blend` (e.g., `checkpoints/pass_02_albedo.blend`), run `scripts/scene_gate.py`, and inspect a render before starting the next pass.
 
 ---
 
